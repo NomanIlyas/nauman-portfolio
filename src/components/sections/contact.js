@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import styled from 'styled-components';
-import { srConfig, email } from '@config';
+import { srConfig, email, phone, phoneHref, whatsapp } from '@config';
 import sr from '@utils/sr';
 import { usePrefersReducedMotion } from '@hooks';
 
@@ -35,9 +35,31 @@ const StyledContactSection = styled.section`
     font-size: clamp(40px, 5vw, 60px);
   }
 
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 50px;
+  }
+
   .email-link {
     ${({ theme }) => theme.mixins.bigButton};
-    margin-top: 50px;
+  }
+
+  .alt-link {
+    ${({ theme }) => theme.mixins.bigButton};
+  }
+
+  .contact-meta {
+    margin-top: 30px;
+    color: var(--slate);
+    font-family: var(--font-mono);
+    font-size: var(--fz-sm);
+
+    a {
+      color: var(--green);
+    }
   }
 `;
 
@@ -60,13 +82,25 @@ const Contact = () => {
       <h2 className="title">Get In Touch</h2>
 
       <p>
-        Although I’m not currently looking for any new opportunities, my inbox is always open.
-        Whether you have a question or just want to say hi, I’ll try my best to get back to you!
+        I’m always open to discussing backend architecture, product engineering, or interesting
+        collaboration opportunities. Whether you have a question or just want to say hi, I’ll try my
+        best to get back to you!
       </p>
 
-      <a className="email-link" href={`mailto:${email}`}>
-        Say Hello
-      </a>
+      <div className="contact-actions">
+        <a className="email-link" href={`mailto:${email}`}>
+          Say Hello
+        </a>
+        <a className="alt-link" href={whatsapp} target="_blank" rel="noreferrer">
+          WhatsApp
+        </a>
+      </div>
+
+      <p className="contact-meta">
+        <a href={phoneHref}>{phone}</a>
+        {' · '}
+        <a href={`mailto:${email}`}>{email}</a>
+      </p>
     </StyledContactSection>
   );
 };

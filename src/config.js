@@ -1,26 +1,25 @@
 module.exports = {
-  email: 'brittany.chiang@gmail.com',
+  email: 'noman.ilyas.software@gmail.com',
+  phone: '+34-637035856',
+  phoneHref: 'tel:+34637035856',
+  whatsapp: 'https://wa.me/34637035856',
 
   socialMedia: [
     {
       name: 'GitHub',
-      url: 'https://github.com/bchiang7',
-    },
-    {
-      name: 'Instagram',
-      url: 'https://www.instagram.com/bchiang7',
-    },
-    {
-      name: 'Twitter',
-      url: 'https://twitter.com/bchiang7',
+      url: 'https://github.com/NomanIlyas',
     },
     {
       name: 'Linkedin',
-      url: 'https://www.linkedin.com/in/bchiang7',
+      url: 'https://www.linkedin.com/in/nauman-ilyas/',
     },
     {
-      name: 'Codepen',
-      url: 'https://codepen.io/bchiang7',
+      name: 'WhatsApp',
+      url: 'https://wa.me/34637035856',
+    },
+    {
+      name: 'Twitter',
+      url: 'https://twitter.com/Nuaman_Malik/',
     },
   ],
 

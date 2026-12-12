@@ -7,6 +7,32 @@
 const path = require('path');
 const _ = require('lodash');
 
+exports.createSchemaCustomization = ({ actions }) => {
+  const { createTypes } = actions;
+  createTypes(`
+    type MarkdownRemarkFrontmatter {
+      title: String
+      description: String
+      slug: String
+      date: Date @dateformat
+      draft: Boolean
+      tags: [String]
+      company: String
+      location: String
+      range: String
+      url: String
+      cover: File @fileByRelativePath
+      github: String
+      external: String
+      cta: String
+      tech: [String]
+      showInProjects: Boolean
+      ios: String
+      android: String
+    }
+  `);
+};
+
 exports.createPages = async ({ actions, graphql, reporter }) => {
   const { createPage } = actions;
   const postTemplate = path.resolve(`src/templates/post.js`);
@@ -15,7 +41,10 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
   const result = await graphql(`
     {
       postsRemark: allMarkdownRemark(
-        filter: { fileAbsolutePath: { regex: "/content/posts/" } }
+        filter: {
+          fileAbsolutePath: { regex: "/content/posts/" }
+          frontmatter: { draft: { ne: true } }
+        }
         sort: { order: DESC, fields: [frontmatter___date] }
         limit: 1000
       ) {
@@ -27,7 +56,7 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
           }
         }
       }
-      tagsGroup: allMarkdownRemark(limit: 2000) {
+      tagsGroup: allMarkdownRemark(limit: 2000, filter: { frontmatter: { draft: { ne: true } } }) {
         group(field: frontmatter___tags) {
           fieldValue
         }
@@ -45,6 +74,9 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
   const posts = result.data.postsRemark.edges;
 
   posts.forEach(({ node }) => {
+    if (!node.frontmatter.slug) {
+      return;
+    }
     createPage({
       path: node.frontmatter.slug,
       component: postTemplate,
