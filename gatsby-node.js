@@ -7,10 +7,15 @@
 const path = require('path');
 const _ = require('lodash');
 
+// Explicit frontmatter types so optional fields (cta/ios/android) stay queryable
+// even when no markdown currently sets them — otherwise develop GraphQL extract fails with 500.
 exports.createSchemaCustomization = ({ actions }) => {
   const { createTypes } = actions;
   createTypes(`
-    type MarkdownRemarkFrontmatter {
+    type MarkdownRemark implements Node {
+      frontmatter: MarkdownRemarkFrontmatter
+    }
+    type MarkdownRemarkFrontmatter @infer {
       title: String
       description: String
       slug: String
