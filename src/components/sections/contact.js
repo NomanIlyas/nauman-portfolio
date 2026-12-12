@@ -82,9 +82,8 @@ const Contact = () => {
       <h2 className="title">Get In Touch</h2>
 
       <p>
-        I’m always open to discussing backend architecture, product engineering, or interesting
-        collaboration opportunities. Whether you have a question or just want to say hi, I’ll try my
-        best to get back to you!
+        Open to freelance, contractor, part-time, or full-time gigs — or just a hello. Drop me a
+        line and I’ll do my best to get back to you!
       </p>
 
       <div className="contact-actions">

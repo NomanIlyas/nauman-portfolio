@@ -142,25 +142,23 @@ const About = () => {
         <StyledText>
           <div>
             <p>
-              Hello! My name is Nauman and I enjoy building the backend systems people only notice
-              when they break — then making sure they don’t. I’m a senior software engineer with
-              over 7 years of experience architecting scalable, high-performance APIs and platforms.
+              Hey — I’m Nauman. I like building backends that stay out of the way until something
+              breaks (and then making sure they don’t). I’ve spent the last 7+ years on APIs,
+              Laravel/Symfony, and cloud-y product work with teams like{' '}
+              <a href="https://www.coeus-solutions.com/">Coeus</a>,{' '}
+              <a href="https://www.techloyce.com/">Techloyce</a>,{' '}
+              <a href="https://www.soinskarisma.com/">Soins Karismä</a>, and right now{' '}
+              <a href="https://www.convert.com/">Convert</a>.
             </p>
 
             <p>
-              Fast-forward to today, and I’ve had the privilege of working across agencies and
-              product teams — from <a href="https://www.coeus-solutions.com/">Coeus Solutions</a>{' '}
-              and <a href="https://www.techloyce.com/">Techloyce</a> to shipping a SaaS product at{' '}
-              <a href="https://www.soinskarisma.com/">Soins Karismä</a> that helped secure $2M in
-              funding, and now building experimentation infrastructure at{' '}
-              <a href="https://www.convert.com/">Convert</a>. My focus is clean system design,
-              HIPAA/GDPR-aware platforms, and technology that delivers measurable business impact.
+              Outside of code, I love exploring different countries and cultures. I’m currently in
+              Spain on an EU Blue Card — and I’m open to more opportunities, whether that’s
+              freelance/contractor work, part-time, or full-time.
             </p>
 
             <p>
-              Based in Cádiz, Spain, I’m always open to collaborating on thoughtful backend and
-              full-stack work. You can also find me on{' '}
-              <a href="https://www.linkedin.com/in/nauman-ilyas/">LinkedIn</a>.
+              Say hi on <a href="https://www.linkedin.com/in/nauman-ilyas/">LinkedIn</a> anytime.
             </p>
 
             <p>Here are a few technologies I’ve been working with recently:</p>

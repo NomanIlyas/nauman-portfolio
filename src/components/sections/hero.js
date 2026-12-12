@@ -65,9 +65,8 @@ const Hero = () => {
   const four = (
     <>
       <p>
-        I’m a senior software engineer specializing in PHP (Laravel &amp; Symfony), API-first
-        platforms, and cloud-native systems across SaaS, healthcare, fintech, and e-commerce.
-        Currently, I’m focused on experimentation and A/B testing infrastructure at{' '}
+        I’m a software engineer who hangs out in PHP (Laravel &amp; Symfony), APIs, and cloud-native
+        backends. These days I’m working on experimentation and A/B testing stuff at{' '}
         <a href="https://www.convert.com/" target="_blank" rel="noreferrer">
           Convert
         </a>
