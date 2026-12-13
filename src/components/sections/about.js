@@ -84,7 +84,6 @@ const StyledPic = styled.div`
     &:focus-within {
       outline: 0;
       transform: translate(-4px, -4px);
-      z-index: 3;
 
       &:after {
         transform: translate(8px, 8px);
@@ -142,6 +141,12 @@ const StyledPic = styled.div`
     height: 404px;
     z-index: 1;
 
+    /* Full-colour on hover is fine; never cover the overlapping headshot */
+    &:hover,
+    &:focus-within {
+      z-index: 1;
+    }
+
     .gatsby-image-wrapper,
     .img {
       height: 404px !important;
@@ -171,6 +176,11 @@ const StyledPic = styled.div`
     right: 0;
     bottom: 0;
     z-index: 2;
+
+    &:hover,
+    &:focus-within {
+      z-index: 3;
+    }
 
     .gatsby-image-wrapper,
     .img {
