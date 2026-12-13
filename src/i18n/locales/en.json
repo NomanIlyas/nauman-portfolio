@@ -99,6 +99,29 @@
       }
     }
   },
+  "highlights": {
+    "title": "Track Record",
+    "freelanceLabel": "Freelancing projects",
+    "experienceLabel": "Professional experience",
+    "certsTitle": "Certifications",
+    "recognitionTitle": "Recognition & feedback",
+    "year": "year",
+    "years": "years",
+    "month": "month",
+    "months": "months",
+    "day": "day",
+    "days": "days",
+    "certGdpr": "GDPR & data processing",
+    "certPci": "PCI data security",
+    "certPrivacy": "Privacy essentials",
+    "certLabels": {
+      "hackerrank": "HackerRank",
+      "coursera": "Coursera"
+    },
+    "recognitionUpwork": "Strong Upwork client feedback across long-running freelance deliveries.",
+    "recognitionProduct": "Trusted by product teams for reliable APIs, auth, and production systems.",
+    "recognitionAgency": "Repeated agency and contractor engagements built on clear communication."
+  },
   "featured": {
     "title": "Some Things I’ve Built",
     "overline": "Featured Project",

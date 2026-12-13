@@ -99,6 +99,29 @@
       }
     }
   },
+  "highlights": {
+    "title": "Trayectoria",
+    "freelanceLabel": "Proyectos freelance",
+    "experienceLabel": "Experiencia profesional",
+    "certsTitle": "Certificaciones",
+    "recognitionTitle": "Reconocimientos y feedback",
+    "year": "año",
+    "years": "años",
+    "month": "mes",
+    "months": "meses",
+    "day": "día",
+    "days": "días",
+    "certGdpr": "GDPR y procesamiento de datos",
+    "certPci": "Seguridad de datos PCI",
+    "certPrivacy": "Fundamentos de privacidad",
+    "certLabels": {
+      "hackerrank": "HackerRank",
+      "coursera": "Coursera"
+    },
+    "recognitionUpwork": "Buen feedback de clientes en Upwork en entregas freelance de larga duración.",
+    "recognitionProduct": "Equipos de producto confían en mí para APIs fiables, auth y sistemas en producción.",
+    "recognitionAgency": "Encargos repetidos con agencias y como contractor, con comunicación clara."
+  },
   "featured": {
     "title": "Algunas cosas que he construido",
     "overline": "Proyecto destacado",
