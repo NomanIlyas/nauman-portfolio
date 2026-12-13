@@ -1,6 +1,6 @@
 ---
 projectId: 'dasey-roofing'
-date: '11'
+date: '10'
 title: 'Dasey Roofing'
 cover: './demo.png'
 github: ''
