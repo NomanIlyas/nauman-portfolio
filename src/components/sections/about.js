@@ -130,6 +130,9 @@ const About = () => {
     'Node.js / TypeScript',
     'Python (FastAPI)',
     'React',
+    'Secure API design',
+    'OAuth / JWT auth',
+    'HIPAA / GDPR practices',
     'LLMs & prompt engineering',
     'Agentic workflows & MCP',
     'Retrieval algorithms',
@@ -158,6 +161,12 @@ const About = () => {
             <p>
               I also work with language models: prompt engineering, agentic workflows, retrieval,
               and MCP, plus TensorFlow, Keras, and OpenCV for the machine-learning side.
+            </p>
+
+            <p>
+              On the security side, I build APIs and systems with modern attacks in mind — auth,
+              privacy controls, the usual hardening. Nothing is 100% secure, but I lock down as much
+              as we can realistically achieve today on my side of the stack.
             </p>
 
             <p>
