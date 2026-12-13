@@ -550,7 +550,6 @@ const TravelMap = () => {
             onPointerOut={onSvgPointerOut}
             onPointerLeave={onSvgPointerLeave}
             onPointerDown={onSvgPointerDown}>
-            <title>{mapAria}</title>
             <defs>
               <pattern id="land-hatch" width="3.5" height="3.5" patternUnits="userSpaceOnUse">
                 <circle cx="0.7" cy="0.7" r="0.4" fill="#0f172a" fillOpacity="0.45" />
