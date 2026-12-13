@@ -1,46 +1,54 @@
-import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import PropTypes from 'prop-types';
-import translations from '../i18n/translations';
+import { detectVisitorLanguage } from '../i18n/detectCountry';
+import { en, isLocale, loadLocale } from '../i18n/loadLocale';
+
+const STORAGE_KEY = 'portfolio-lang';
 
 const LanguageContext = createContext({
   lang: 'en',
   setLang: () => {},
-  t: translations.en,
+  t: en,
 });
-
-const isSpainVisitor = () => {
-  if (typeof window === 'undefined') {
-    return false;
-  }
-  try {
-    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-    if (tz === 'Europe/Madrid' || tz === 'Atlantic/Canary') {
-      return true;
-    }
-  } catch (e) {
-    // ignore
-  }
-  try {
-    const langs = navigator.languages || [navigator.language];
-    if (langs.some(l => /^es-ES\b/i.test(l || ''))) {
-      return true;
-    }
-  } catch (e) {
-    // ignore
-  }
-  return false;
-};
 
 export const LanguageProvider = ({ children }) => {
   const [lang, setLangState] = useState('en');
+  const [t, setT] = useState(en);
 
   useEffect(() => {
-    const stored = window.localStorage.getItem('portfolio-lang');
-    if (stored === 'en' || stored === 'es') {
-      setLangState(stored);
-      return;
+    let cancelled = false;
+
+    const apply = async code => {
+      const next = isLocale(code) ? code : 'en';
+      const strings = await loadLocale(next);
+      if (cancelled) {
+        return;
+      }
+      setLangState(next);
+      setT(strings);
+    };
+
+    try {
+      const stored = window.localStorage.getItem(STORAGE_KEY);
+      if (isLocale(stored)) {
+        apply(stored);
+        return () => {
+          cancelled = true;
+        };
+      }
+    } catch (e) {
+      // ignore storage errors
     }
-    setLangState(isSpainVisitor() ? 'es' : 'en');
+
+    try {
+      apply(detectVisitorLanguage());
+    } catch (e) {
+      apply('en');
+    }
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   useEffect(() => {
@@ -49,21 +57,31 @@ export const LanguageProvider = ({ children }) => {
     }
   }, [lang]);
 
-  const setLang = next => {
-    const value = next === 'es' ? 'es' : 'en';
+  const setLang = useCallback(next => {
+    const value = isLocale(next) ? next : 'en';
     setLangState(value);
-    if (typeof window !== 'undefined') {
-      window.localStorage.setItem('portfolio-lang', value);
+    loadLocale(value)
+      .then(strings => {
+        setT(strings);
+      })
+      .catch(() => {
+        setT(en);
+        setLangState('en');
+      });
+    try {
+      window.localStorage.setItem(STORAGE_KEY, value);
+    } catch (e) {
+      // ignore
     }
-  };
+  }, []);
 
   const value = useMemo(
     () => ({
       lang,
       setLang,
-      t: translations[lang] || translations.en,
+      t,
     }),
-    [lang],
+    [lang, setLang, t],
   );
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;

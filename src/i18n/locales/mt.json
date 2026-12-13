@@ -1,0 +1,60 @@
+{
+  "skipToContent": "Aqbeż għall-kontenut",
+  "nav": {
+    "About": "Dwar",
+    "Experience": "Esperjenza",
+    "Work": "Xogħol",
+    "Contact": "Kuntatt"
+  },
+  "resume": "CV",
+  "hero": {
+    "greeting": "Hi, jien ismi",
+    "headline": "Nibni affarijiet li jibqgħu wieqfa.",
+    "introBefore": "Jien inġinier tas-softwer iffukat fuq APIs affidabbli, sistemi siguri, u prodotti li n-nies jistgħu jiddependu fuqhom. Bħalissa qed naħdem fuq esperimentazzjoni u testijiet A/B għand",
+    "introAfter": ".",
+    "resumeCta": "Ara l-CV tiegħi!"
+  },
+  "about": {
+    "title": "Dwarija",
+    "p1Before": "Hey — jien Nauman. Jimpurtani APIs affidabbli, sistemi siguri, u prodotti li jibqgħu fuq. Dawn l-aħħar 7+ snin fornejt dan it-tip ta’ xogħol ma’ timijiet bħal",
+    "p1After": "— bl-għodda li jaqblu, inklużi Laravel, Symfony, u Django, u ħafna oħrajn.",
+    "p2": "Naħdem ukoll b’mudelli tal-lingwa: prompt engineering, flussijiet agentic, retrieval, u MCP, plus TensorFlow, Keras, u OpenCV fuq in-naħa tal-machine learning. Nagħmel ukoll proġetti sperimentali embedded b’Arduino.",
+    "p3": "Fuq in-naħa tas-sigurtà nibni APIs u sistemi b’attakki moderni f’moħħi — auth, kontrolli tal-privatezza, l-hardening tas-soltu. Xejn mhu 100% sigur, imma nissakkar daqskemm nistgħu niksbu b’mod realistiku llum min-naħa tiegħi tal-stack.",
+    "p4": "Bħalissa fi Spanja b’EU Blue Card — miftuħ għal freelance/contractor, part-time, jew full-time.",
+    "p5Before": "Għid hi fuq",
+    "p5After": "meta trid.",
+    "certsBefore": "Ċertifikati ta’ taħriġ:",
+    "certGdpr": "GDPR u pproċessar tad-data",
+    "certPci": "sigurtà tad-data PCI",
+    "certPrivacy": "bażi tal-privatezza",
+    "skillsIntro": "Hawn xi teknoloġiji li ħdimt magħhom dan l-aħħar:"
+  },
+  "jobs": {
+    "title": "Fejn ħdimt"
+  },
+  "featured": {
+    "title": "Xi affarijiet li bnejt",
+    "overline": "Proġett dehru",
+    "loadMore": "Tagħbija aktar",
+    "showLess": "Uri inqas"
+  },
+  "projects": {
+    "title": "Proġetti oħra notevoli",
+    "archive": "ara l-arkivju",
+    "showMore": "Uri aktar",
+    "showLess": "Uri inqas"
+  },
+  "contact": {
+    "overline": "X’jmiss?",
+    "title": "Ikkuntattjani",
+    "body": "Miftuħ għal freelance, contractor, part-time, jew full-time — jew sempliċiment hello. Ikteb u nagħmel l-almu tiegħi biex inwieġeb!",
+    "sayHello": "Għid hello",
+    "whatsapp": "WhatsApp",
+    "meeting": "Iskeda laqgħa",
+    "upwork": "Upwork"
+  },
+  "footer": {
+    "builtBy": "Mibni minn Nauman Ilyas",
+    "designBy": "Disinn minn Brittany Chiang"
+  }
+}

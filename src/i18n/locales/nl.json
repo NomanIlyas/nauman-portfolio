@@ -1,0 +1,60 @@
+{
+  "skipToContent": "Naar inhoud springen",
+  "nav": {
+    "About": "Over mij",
+    "Experience": "Ervaring",
+    "Work": "Werk",
+    "Contact": "Contact"
+  },
+  "resume": "CV",
+  "hero": {
+    "greeting": "Hoi, ik heet",
+    "headline": "Ik bouw dingen die blijven draaien.",
+    "introBefore": "Ik ben software engineer en focus op betrouwbare API’s, veilige systemen en producten waar mensen op kunnen rekenen. Momenteel werk ik aan experimenten en A/B-testen bij",
+    "introAfter": ".",
+    "resumeCta": "Bekijk mijn CV!"
+  },
+  "about": {
+    "title": "Over mij",
+    "p1Before": "Hey — ik ben Nauman. Ik geef om betrouwbare API’s, veilige systemen en producten die online blijven. De afgelopen 7+ jaar lever ik dat soort werk met teams zoals",
+    "p1After": "— met de tools die passen, waaronder Laravel, Symfony en Django, en nog veel meer.",
+    "p2": "Ik werk ook met taalmodellen: prompt engineering, agentic workflows, retrieval en MCP, plus TensorFlow, Keras en OpenCV aan de machine-learningkant. Ik doe ook embedded experimentele projecten met Arduino.",
+    "p3": "Op het vlak van security bouw ik API’s en systemen met moderne aanvallen in gedachten — auth, privacycontroles, de gebruikelijke hardening. Niets is 100% veilig, maar ik sluit af wat we vandaag realistisch kunnen bereiken aan mijn kant van de stack.",
+    "p4": "Momenteel in Spanje met een EU Blue Card — open voor freelance/contractor, parttime of fulltime.",
+    "p5Before": "Zeg hallo op",
+    "p5After": "wanneer je wilt.",
+    "certsBefore": "Trainingscertificaten:",
+    "certGdpr": "GDPR en gegevensverwerking",
+    "certPci": "PCI-databeveiliging",
+    "certPrivacy": "privacy essentials",
+    "skillsIntro": "Dit zijn een paar technologieën waar ik recent mee heb gewerkt:"
+  },
+  "jobs": {
+    "title": "Waar ik heb gewerkt"
+  },
+  "featured": {
+    "title": "Dingen die ik heb gebouwd",
+    "overline": "Uitgelicht project",
+    "loadMore": "Meer laden",
+    "showLess": "Minder tonen"
+  },
+  "projects": {
+    "title": "Andere noemenswaardige projecten",
+    "archive": "bekijk het archief",
+    "showMore": "Meer tonen",
+    "showLess": "Minder tonen"
+  },
+  "contact": {
+    "overline": "Wat nu?",
+    "title": "Neem contact op",
+    "body": "Open voor freelance, contractor, parttime of fulltime — of gewoon een hallo. Stuur me een bericht, ik probeer zo goed mogelijk te reageren!",
+    "sayHello": "Zeg hallo",
+    "whatsapp": "WhatsApp",
+    "meeting": "Plan een meeting",
+    "upwork": "Upwork"
+  },
+  "footer": {
+    "builtBy": "Gebouwd door Nauman Ilyas",
+    "designBy": "Design door Brittany Chiang"
+  }
+}

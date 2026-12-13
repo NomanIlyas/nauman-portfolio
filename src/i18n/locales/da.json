@@ -1,0 +1,60 @@
+{
+  "skipToContent": "Spring til indhold",
+  "nav": {
+    "About": "Om mig",
+    "Experience": "Erfaring",
+    "Work": "Arbejde",
+    "Contact": "Kontakt"
+  },
+  "resume": "CV",
+  "hero": {
+    "greeting": "Hej, jeg hedder",
+    "headline": "Jeg bygger ting, der bliver stående.",
+    "introBefore": "Jeg er softwareingeniør med fokus på pålidelige API’er, sikre systemer og produkter, man kan stole på. Lige nu arbejder jeg med eksperimenter og A/B-tests hos",
+    "introAfter": ".",
+    "resumeCta": "Se mit CV!"
+  },
+  "about": {
+    "title": "Om mig",
+    "p1Before": "Hey — jeg er Nauman. Jeg går op i pålidelige API’er, sikre systemer og produkter, der bliver oppe. De seneste 7+ år har jeg leveret den slags arbejde med teams som",
+    "p1After": "— med de værktøjer, der passer, herunder Laravel, Symfony og Django, og mange flere.",
+    "p2": "Jeg arbejder også med sprogmodeller: prompt engineering, agentic workflows, retrieval og MCP, plus TensorFlow, Keras og OpenCV på machine-learning-siden. Jeg laver også indlejrede eksperimentelle projekter med Arduino.",
+    "p3": "På sikkerhedssiden bygger jeg API’er og systemer med moderne angreb i tankerne — auth, privatlivskontroller, den sædvanlige hardening. Intet er 100 % sikkert, men jeg lukker så meget, som man realistisk kan nå i dag på min side af stacken.",
+    "p4": "Bor i øjeblikket i Spanien med EU Blue Card — åben for freelance/contractor, deltid eller fuldtid.",
+    "p5Before": "Sig hej på",
+    "p5After": "når som helst.",
+    "certsBefore": "Uddannelsescertifikater:",
+    "certGdpr": "GDPR og databehandling",
+    "certPci": "PCI-datasikkerhed",
+    "certPrivacy": "privatlivsgrundlag",
+    "skillsIntro": "Her er et par teknologier, jeg har arbejdet med for nylig:"
+  },
+  "jobs": {
+    "title": "Hvor jeg har arbejdet"
+  },
+  "featured": {
+    "title": "Nogle ting, jeg har bygget",
+    "overline": "Udvalgt projekt",
+    "loadMore": "Indlæs mere",
+    "showLess": "Vis mindre"
+  },
+  "projects": {
+    "title": "Andre bemærkelsesværdige projekter",
+    "archive": "se arkivet",
+    "showMore": "Vis mere",
+    "showLess": "Vis mindre"
+  },
+  "contact": {
+    "overline": "Hvad så nu?",
+    "title": "Kom i kontakt",
+    "body": "Åben for freelance, contractor, deltid eller fuldtid — eller bare et hej. Skriv, så gør jeg mit bedste for at svare!",
+    "sayHello": "Sig hej",
+    "whatsapp": "WhatsApp",
+    "meeting": "Book et møde",
+    "upwork": "Upwork"
+  },
+  "footer": {
+    "builtBy": "Bygget af Nauman Ilyas",
+    "designBy": "Design af Brittany Chiang"
+  }
+}

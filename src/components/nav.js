@@ -9,6 +9,7 @@ import { useScrollDirection, usePrefersReducedMotion } from '@hooks';
 import { Menu } from '@components';
 import { IconLogo, IconHex } from '@components/icons';
 import { useLanguage } from '../context/LanguageContext';
+import LanguageSelect from './language-select';
 
 const StyledHeader = styled.header`
   ${({ theme }) => theme.mixins.flexBetween};
@@ -154,20 +155,6 @@ const StyledLinks = styled.div`
     display: inline-flex;
     align-items: center;
     margin-left: 15px;
-    font-family: var(--font-mono);
-    font-size: var(--fz-xs);
-    color: var(--lightest-slate);
-
-    button {
-      ${({ theme }) => theme.mixins.smallButton};
-      padding: 0.5rem 0.65rem;
-      margin: 0 2px;
-    }
-
-    button.active {
-      background-color: var(--green-tint);
-      color: var(--green);
-    }
   }
 `;
 
@@ -176,7 +163,7 @@ const Nav = ({ isHome }) => {
   const scrollDirection = useScrollDirection('down');
   const [scrolledToTop, setScrolledToTop] = useState(true);
   const prefersReducedMotion = usePrefersReducedMotion();
-  const { lang, setLang, t } = useLanguage();
+  const { t } = useLanguage();
 
   const handleScroll = () => {
     setScrolledToTop(window.pageYOffset < 50);
@@ -234,21 +221,8 @@ const Nav = ({ isHome }) => {
   );
 
   const LangSwitch = (
-    <div className="lang-switch" aria-label="Language">
-      <button
-        type="button"
-        className={lang === 'en' ? 'active' : ''}
-        onClick={() => setLang('en')}
-        aria-pressed={lang === 'en'}>
-        EN
-      </button>
-      <button
-        type="button"
-        className={lang === 'es' ? 'active' : ''}
-        onClick={() => setLang('es')}
-        aria-pressed={lang === 'es'}>
-        ES
-      </button>
+    <div className="lang-switch">
+      <LanguageSelect id="nav-language" />
     </div>
   );
 

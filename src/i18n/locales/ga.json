@@ -1,0 +1,60 @@
+{
+  "skipToContent": "Léim go dtí an t-ábhar",
+  "nav": {
+    "About": "Fúmsa",
+    "Experience": "Taithí",
+    "Work": "Saothar",
+    "Contact": "Teagmháil"
+  },
+  "resume": "CV",
+  "hero": {
+    "greeting": "Dia dhuit, is mise",
+    "headline": "Tógaim rudaí a fhanann ina seasamh.",
+    "introBefore": "Is innealtóir bogearraí mé, dírithe ar APIs iontaofa, córais shlán, agus táirgí ar féidir brath orthu. Faoi láthair táim ag obair ar thrialacha agus tástáil A/B ag",
+    "introAfter": ".",
+    "resumeCta": "Féach ar mo CV!"
+  },
+  "about": {
+    "title": "Fúmsa",
+    "p1Before": "Hey — is mise Nauman. Is cuma liom APIs iontaofa, córais shlán, agus táirgí a fhanann suas. Chaith mé 7+ bliain ag seachadadh an chineáil sin oibre le foirne mar",
+    "p1After": "— ag úsáid na n-uirlisí a oireann, lena n-áirítear Laravel, Symfony, agus Django, agus go leor eile.",
+    "p2": "Oibrím le samhlacha teanga freisin: innealtóireacht prompt, sreafaí agentic, retrieval, agus MCP, móide TensorFlow, Keras, agus OpenCV ar thaobh an machine learning. Déanaim tionscadail thrialacha leabaithe le Arduino chomh maith.",
+    "p3": "Ar thaobh na slándála, tógaim APIs agus córais agus ionsaithe nua-aimseartha i gceist — auth, rialuithe príobháideachais, an gnáth-hardening. Níl aon rud 100% slán, ach dúnann mé an oiread agus is féidir a bhaint amach go réalaíoch inniu ar mo thaobh den stack.",
+    "p4": "San Spáinn faoi láthair le EU Blue Card — oscailte do freelance/contractor, páirtaimseartha, nó lánaimseartha.",
+    "p5Before": "Abair hi ar",
+    "p5After": "am ar bith.",
+    "certsBefore": "Teastais oiliúna:",
+    "certGdpr": "GDPR agus próiseáil sonraí",
+    "certPci": "slándáil sonraí PCI",
+    "certPrivacy": "bunús príobháideachais",
+    "skillsIntro": "Seo cúpla teicneolaíocht a bhí mé ag obair leo le déanaí:"
+  },
+  "jobs": {
+    "title": "Cá raibh mé ag obair"
+  },
+  "featured": {
+    "title": "Cuid de na rudaí a thóg mé",
+    "overline": "Tionscadal faoi thrácht",
+    "loadMore": "Luchtaigh níos mó",
+    "showLess": "Taispeáin níos lú"
+  },
+  "projects": {
+    "title": "Tionscadail shuntasacha eile",
+    "archive": "féach ar an gcartlann",
+    "showMore": "Taispeáin níos mó",
+    "showLess": "Taispeáin níos lú"
+  },
+  "contact": {
+    "overline": "Cad atá le teacht?",
+    "title": "Déan teagmháil",
+    "body": "Oscailte do freelance, contractor, páirtaimseartha, nó lánaimseartha — nó díreach hello. Scríobh chugam agus déanfaidh mé mo dhícheall freagra a thabhairt!",
+    "sayHello": "Abair hello",
+    "whatsapp": "WhatsApp",
+    "meeting": "Sceideal cruinniú",
+    "upwork": "Upwork"
+  },
+  "footer": {
+    "builtBy": "Tógtha ag Nauman Ilyas",
+    "designBy": "Dearadh ag Brittany Chiang"
+  }
+}

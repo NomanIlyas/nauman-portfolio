@@ -1,0 +1,60 @@
+{
+  "skipToContent": "Pereiti prie turinio",
+  "nav": {
+    "About": "Apie mane",
+    "Experience": "Patirtis",
+    "Work": "Darbai",
+    "Contact": "Kontaktai"
+  },
+  "resume": "CV",
+  "hero": {
+    "greeting": "Labas, mano vardas",
+    "headline": "Statau dalykus, kurie išlieka.",
+    "introBefore": "Esu programinės įrangos inžinierius, sutelkęs dėmesį į patikimus API, saugias sistemas ir produktus, kuriais galima pasikliauti. Dabar dirbu su eksperimentais ir A/B testais įmonėje",
+    "introAfter": ".",
+    "resumeCta": "Pažiūrėk mano CV!"
+  },
+  "about": {
+    "title": "Apie mane",
+    "p1Before": "Hey — aš Nauman. Man rūpi patikimi API, saugios sistemos ir produktai, kurie lieka veikti. Pastaruosius 7+ metus teikiu tokį darbą su komandomis kaip",
+    "p1After": "— naudodamas tinkančius įrankius, įskaitant Laravel, Symfony ir Django, ir daugelį kitų.",
+    "p2": "Taip pat dirbu su kalbos modeliais: prompt engineering, agentic srautai, retrieval ir MCP, plus TensorFlow, Keras ir OpenCV mašininio mokymosi pusėje. Taip pat darau integruotus eksperimentinius projektus su Arduino.",
+    "p3": "Saugumo pusėje stato API ir sistemas, galvodamas apie šiuolaikines atakas — auth, privatumo kontrolę, įprastą hardening. Niekas nėra 100 % saugu, bet užrakinu tiek, kiek šiandien realiai įmanoma mano stack pusėje.",
+    "p4": "Šiuo metu Ispanijoje su EU Blue Card — atviras freelance/contractor, daliniam ar visos dienos darbui.",
+    "p5Before": "Pasveikink",
+    "p5After": "bet kada.",
+    "certsBefore": "Mokymų sertifikatai:",
+    "certGdpr": "GDPR ir duomenų tvarkymas",
+    "certPci": "PCI duomenų saugumas",
+    "certPrivacy": "privatumo pagrindai",
+    "skillsIntro": "Štai kelios technologijos, su kuriomis pastaruoju metu dirbau:"
+  },
+  "jobs": {
+    "title": "Kur dirbau"
+  },
+  "featured": {
+    "title": "Keletas dalykų, kuriuos pastačiau",
+    "overline": "Išskirtinis projektas",
+    "loadMore": "Įkelti daugiau",
+    "showLess": "Rodyti mažiau"
+  },
+  "projects": {
+    "title": "Kiti verti dėmesio projektai",
+    "archive": "žiūrėti archyvą",
+    "showMore": "Rodyti daugiau",
+    "showLess": "Rodyti mažiau"
+  },
+  "contact": {
+    "overline": "Kas toliau?",
+    "title": "Susisiek",
+    "body": "Atviras freelance, contractor, daliniam ar visos dienos darbui — arba tiesiog labas. Parašyk, pasistengsiu atsakyti!",
+    "sayHello": "Sakyk labas",
+    "whatsapp": "WhatsApp",
+    "meeting": "Suplanuoti susitikimą",
+    "upwork": "Upwork"
+  },
+  "footer": {
+    "builtBy": "Sukūrė Nauman Ilyas",
+    "designBy": "Dizainas: Brittany Chiang"
+  }
+}

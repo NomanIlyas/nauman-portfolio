@@ -6,6 +6,7 @@ import { navLinks } from '@config';
 import { KEY_CODES } from '@utils';
 import { useOnClickOutside } from '@hooks';
 import { useLanguage } from '../context/LanguageContext';
+import LanguageSelect from './language-select';
 
 const StyledMenu = styled.div`
   display: none;
@@ -154,11 +155,24 @@ const StyledSidebar = styled.aside`
     margin: 10% auto 0;
     width: max-content;
   }
+
+  .lang-switch {
+    margin-top: 24px;
+    width: 100%;
+    max-width: 220px;
+
+    select {
+      width: 100%;
+      max-width: none;
+      font-size: var(--fz-sm);
+      padding: 0.75rem 0.85rem;
+    }
+  }
 `;
 
 const Menu = () => {
   const [menuOpen, setMenuOpen] = useState(false);
-  const { lang, setLang, t } = useLanguage();
+  const { t } = useLanguage();
 
   const toggleMenu = () => setMenuOpen(!menuOpen);
 
@@ -170,7 +184,10 @@ const Menu = () => {
   let lastFocusableEl;
 
   const setFocusables = () => {
-    menuFocusables = [buttonRef.current, ...Array.from(navRef.current.querySelectorAll('a'))];
+    menuFocusables = [
+      buttonRef.current,
+      ...Array.from(navRef.current.querySelectorAll('a, select, button')),
+    ];
     firstFocusableEl = menuFocusables[0];
     lastFocusableEl = menuFocusables[menuFocusables.length - 1];
   };
@@ -272,35 +289,8 @@ const Menu = () => {
               {t.resume}
             </a>
 
-            <div
-              style={{ marginTop: 20, fontFamily: 'var(--font-mono)', fontSize: 'var(--fz-sm)' }}>
-              <button
-                type="button"
-                onClick={() => setLang('en')}
-                style={{
-                  marginRight: 8,
-                  color: lang === 'en' ? 'var(--green)' : 'var(--lightest-slate)',
-                  background: 'transparent',
-                  border: '1px solid var(--green)',
-                  padding: '8px 12px',
-                  borderRadius: 'var(--border-radius)',
-                  cursor: 'pointer',
-                }}>
-                EN
-              </button>
-              <button
-                type="button"
-                onClick={() => setLang('es')}
-                style={{
-                  color: lang === 'es' ? 'var(--green)' : 'var(--lightest-slate)',
-                  background: 'transparent',
-                  border: '1px solid var(--green)',
-                  padding: '8px 12px',
-                  borderRadius: 'var(--border-radius)',
-                  cursor: 'pointer',
-                }}>
-                ES
-              </button>
+            <div className="lang-switch">
+              <LanguageSelect id="menu-language" />
             </div>
           </nav>
         </StyledSidebar>

@@ -1,0 +1,60 @@
+{
+  "skipToContent": "Siirry sisältöön",
+  "nav": {
+    "About": "Tietoa",
+    "Experience": "Kokemus",
+    "Work": "Työt",
+    "Contact": "Yhteys"
+  },
+  "resume": "CV",
+  "hero": {
+    "greeting": "Hei, nimeni on",
+    "headline": "Rakennan asioita, jotka pysyvät pystyssä.",
+    "introBefore": "Olen ohjelmistosuunnittelija, joka keskittyy luotettaviin API-rajapintoihin, turvallisiin järjestelmiin ja tuotteisiin, joihin voi luottaa. Nyt teen kokeilua ja A/B-testausta yrityksessä",
+    "introAfter": ".",
+    "resumeCta": "Katso CV:ni!"
+  },
+  "about": {
+    "title": "Tietoa minusta",
+    "p1Before": "Hei — olen Nauman. Minulle tärkeitä ovat luotettavat API:t, turvalliset järjestelmät ja tuotteet, jotka pysyvät päällä. Viimeiset 7+ vuotta olen toimittanut sellaista työtä tiimeissä kuten",
+    "p1After": "— käyttäen sopivia työkaluja, muun muassa Laravel, Symfony ja Django, ja monia muita.",
+    "p2": "Työskentelen myös kielimallien parissa: prompt engineering, agentic-työnkulut, retrieval ja MCP sekä TensorFlow, Keras ja OpenCV koneoppimisen puolella. Teen myös upotettuja kokeellisia Arduino-projekteja.",
+    "p3": "Tietoturvan puolella rakennan API:ita ja järjestelmiä nykyaikaiset hyökkäykset mielessä — auth, tietosuojakontrollit, tavanomainen hardening. Mikään ei ole 100 % turvallista, mutta lukitsen niin paljon kuin omalla stackini puolella on tänään realistisesti mahdollista.",
+    "p4": "Asun tällä hetkellä Espanjassa EU Blue Card -luvalla — avoin freelance/contractor-, osa-aika- tai kokoaikatyölle.",
+    "p5Before": "Moikkaa",
+    "p5After": "milloin vain.",
+    "certsBefore": "Koulutustodistukset:",
+    "certGdpr": "GDPR ja tietojenkäsittely",
+    "certPci": "PCI-tietoturva",
+    "certPrivacy": "tietosuojan perusteet",
+    "skillsIntro": "Tässä muutama teknologia, joiden parissa olen työskennellyt viime aikoina:"
+  },
+  "jobs": {
+    "title": "Missä olen työskennellyt"
+  },
+  "featured": {
+    "title": "Joitakin rakentamiani asioita",
+    "overline": "Esittelyssä",
+    "loadMore": "Lataa lisää",
+    "showLess": "Näytä vähemmän"
+  },
+  "projects": {
+    "title": "Muita huomionarvoisia projekteja",
+    "archive": "katso arkisto",
+    "showMore": "Näytä lisää",
+    "showLess": "Näytä vähemmän"
+  },
+  "contact": {
+    "overline": "Mitä seuraavaksi?",
+    "title": "Ota yhteyttä",
+    "body": "Avoin freelance-, contractor-, osa-aika- tai kokoaikakeikoille — tai ihan vaan moikkaukselle. Laita viesti, vastaan parhaani mukaan!",
+    "sayHello": "Moikkaa",
+    "whatsapp": "WhatsApp",
+    "meeting": "Varaa tapaaminen",
+    "upwork": "Upwork"
+  },
+  "footer": {
+    "builtBy": "Toteuttanut Nauman Ilyas",
+    "designBy": "Suunnittelu: Brittany Chiang"
+  }
+}

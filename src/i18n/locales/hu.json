@@ -1,0 +1,60 @@
+{
+  "skipToContent": "Ugrás a tartalomhoz",
+  "nav": {
+    "About": "Rólam",
+    "Experience": "Tapasztalat",
+    "Work": "Munkák",
+    "Contact": "Kapcsolat"
+  },
+  "resume": "Önéletrajz",
+  "hero": {
+    "greeting": "Szia, a nevem",
+    "headline": "Olyan dolgokat építek, amelyek talpon maradnak.",
+    "introBefore": "Szoftvermérnök vagyok, megbízható API-kra, biztonságos rendszerekre és olyan termékekre fókuszálok, amelyekre számítani lehet. Most kísérletezéssel és A/B teszteléssel foglalkozom itt:",
+    "introAfter": ".",
+    "resumeCta": "Nézd meg az önéletrajzom!"
+  },
+  "about": {
+    "title": "Rólam",
+    "p1Before": "Szia — Nauman vagyok. Számítanak a megbízható API-k, a biztonságos rendszerek és a talpon maradó termékek. Az elmúlt 7+ évben ilyen munkát szállítottam csapatokkal, mint",
+    "p1After": "— a megfelelő eszközökkel, többek között Laravel, Symfony és Django, és még sok más.",
+    "p2": "Nyelvi modellekkel is dolgozom: prompt engineering, agentic folyamatok, retrieval és MCP, plusz TensorFlow, Keras és OpenCV a machine learning oldalon. Arduino-alapú beágyazott kísérleti projekteket is csinálok.",
+    "p3": "Biztonsági oldalon API-kat és rendszereket építek a modern támadásokra gondolva — auth, adatvédelmi kontrollok, a szokásos hardening. Semmi sem 100%-ban biztonságos, de annyit zárok le, amennyi ma reálisan elérhető a stackem oldalán.",
+    "p4": "Jelenleg Spanyolországban vagyok EU Blue Card-dal — nyitott freelance/contractor, részmunkaidős vagy teljes állásra.",
+    "p5Before": "Köszönj a",
+    "p5After": "oldalon bármikor.",
+    "certsBefore": "Képzési tanúsítványok:",
+    "certGdpr": "GDPR és adatfeldolgozás",
+    "certPci": "PCI adatbiztonság",
+    "certPrivacy": "adatvédelmi alapok",
+    "skillsIntro": "Néhány technológia, amelyekkel mostanában dolgoztam:"
+  },
+  "jobs": {
+    "title": "Hol dolgoztam"
+  },
+  "featured": {
+    "title": "Néhány dolog, amit építettem",
+    "overline": "Kiemelt projekt",
+    "loadMore": "Több betöltése",
+    "showLess": "Kevesebb mutatása"
+  },
+  "projects": {
+    "title": "Egyéb említésre méltó projektek",
+    "archive": "archívum megtekintése",
+    "showMore": "Több mutatása",
+    "showLess": "Kevesebb mutatása"
+  },
+  "contact": {
+    "overline": "Mi jön ezután?",
+    "title": "Lépj kapcsolatba",
+    "body": "Nyitott vagyok freelance, contractor, részmunkaidős vagy teljes állásra — vagy csak egy hellóra. Írj, és igyekszem visszajelezni!",
+    "sayHello": "Mondj hellót",
+    "whatsapp": "WhatsApp",
+    "meeting": "Időpont egyeztetése",
+    "upwork": "Upwork"
+  },
+  "footer": {
+    "builtBy": "Készítette: Nauman Ilyas",
+    "designBy": "Design: Brittany Chiang"
+  }
+}

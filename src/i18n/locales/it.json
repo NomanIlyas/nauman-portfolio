@@ -1,0 +1,60 @@
+{
+  "skipToContent": "Salta al contenuto",
+  "nav": {
+    "About": "Chi sono",
+    "Experience": "Esperienza",
+    "Work": "Lavori",
+    "Contact": "Contatti"
+  },
+  "resume": "Curriculum",
+  "hero": {
+    "greeting": "Ciao, mi chiamo",
+    "headline": "Costruisco cose che restano in piedi.",
+    "introBefore": "Sono un ingegnere del software concentrato su API affidabili, sistemi sicuri e prodotti su cui si può contare. In questo periodo lavoro su sperimentazione e test A/B in",
+    "introAfter": ".",
+    "resumeCta": "Dai un’occhiata al mio curriculum!"
+  },
+  "about": {
+    "title": "Chi sono",
+    "p1Before": "Hey — sono Nauman. Tengo alle API affidabili, ai sistemi sicuri e ai prodotti che restano online. Negli ultimi 7+ anni ho consegnato questo tipo di lavoro con team come",
+    "p1After": "— usando gli strumenti che servono, tra cui Laravel, Symfony e Django, e molti altri.",
+    "p2": "Lavoro anche con i modelli di linguaggio: prompt engineering, flussi agentic, retrieval e MCP, più TensorFlow, Keras e OpenCV sul lato machine learning. Faccio anche progetti sperimentali embedded con Arduino.",
+    "p3": "Sul fronte sicurezza costruisco API e sistemi pensando agli attacchi moderni — auth, controlli sulla privacy, il solito hardening. Niente è sicuro al 100%, ma chiudo quanto è realisticamente possibile oggi dalla mia parte dello stack.",
+    "p4": "Attualmente in Spagna con EU Blue Card — aperto a freelance/contractor, part-time o full-time.",
+    "p5Before": "Salutami su",
+    "p5After": "quando vuoi.",
+    "certsBefore": "Certificati di formazione:",
+    "certGdpr": "GDPR e trattamento dei dati",
+    "certPci": "sicurezza dei dati PCI",
+    "certPrivacy": "fondamentali della privacy",
+    "skillsIntro": "Ecco alcune tecnologie con cui ho lavorato di recente:"
+  },
+  "jobs": {
+    "title": "Dove ho lavorato"
+  },
+  "featured": {
+    "title": "Alcune cose che ho costruito",
+    "overline": "Progetto in evidenza",
+    "loadMore": "Carica altro",
+    "showLess": "Mostra meno"
+  },
+  "projects": {
+    "title": "Altri progetti notevoli",
+    "archive": "vedi l’archivio",
+    "showMore": "Mostra di più",
+    "showLess": "Mostra meno"
+  },
+  "contact": {
+    "overline": "E adesso?",
+    "title": "Mettiamoci in contatto",
+    "body": "Aperto a freelance, contractor, part-time o full-time — o anche solo a un ciao. Scrivimi e farò del mio meglio per risponderti!",
+    "sayHello": "Di’ ciao",
+    "whatsapp": "WhatsApp",
+    "meeting": "Prenota un incontro",
+    "upwork": "Upwork"
+  },
+  "footer": {
+    "builtBy": "Realizzato da Nauman Ilyas",
+    "designBy": "Design di Brittany Chiang"
+  }
+}

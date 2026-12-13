@@ -1,0 +1,60 @@
+{
+  "skipToContent": "Sari la conținut",
+  "nav": {
+    "About": "Despre mine",
+    "Experience": "Experiență",
+    "Work": "Lucrări",
+    "Contact": "Contact"
+  },
+  "resume": "CV",
+  "hero": {
+    "greeting": "Salut, mă numesc",
+    "headline": "Construiesc lucruri care rămân în picioare.",
+    "introBefore": "Sunt inginer software, axat pe API-uri fiabile, sisteme sigure și produse pe care oamenii se pot baza. Acum lucrez la experimentare și teste A/B la",
+    "introAfter": ".",
+    "resumeCta": "Vezi CV-ul meu!"
+  },
+  "about": {
+    "title": "Despre mine",
+    "p1Before": "Hey — sunt Nauman. Îmi pasă de API-uri fiabile, sisteme sigure și produse care rămân online. În ultimii 7+ ani am livrat acest tip de muncă cu echipe precum",
+    "p1After": "— folosind uneltele care se potrivesc, inclusiv Laravel, Symfony și Django, și multe altele.",
+    "p2": "Lucrez și cu modele de limbaj: prompt engineering, fluxuri agentic, retrieval și MCP, plus TensorFlow, Keras și OpenCV pe partea de machine learning. Fac și proiecte experimentale embedded cu Arduino.",
+    "p3": "Pe partea de securitate construiesc API-uri și sisteme cu atacurile moderne în minte — auth, controale de confidențialitate, hardening-ul obișnuit. Nimic nu e 100% sigur, dar închid cât se poate realiza realist azi din partea mea de stack.",
+    "p4": "Momentan în Spania cu EU Blue Card — deschis la freelance/contractor, part-time sau full-time.",
+    "p5Before": "Spune-mi salut pe",
+    "p5After": "oricând.",
+    "certsBefore": "Certificate de formare:",
+    "certGdpr": "GDPR și prelucrarea datelor",
+    "certPci": "securitatea datelor PCI",
+    "certPrivacy": "elemente esențiale de confidențialitate",
+    "skillsIntro": "Iată câteva tehnologii cu care am lucrat recent:"
+  },
+  "jobs": {
+    "title": "Unde am lucrat"
+  },
+  "featured": {
+    "title": "Câteva lucruri pe care le-am construit",
+    "overline": "Proiect evidențiat",
+    "loadMore": "Încarcă mai mult",
+    "showLess": "Arată mai puțin"
+  },
+  "projects": {
+    "title": "Alte proiecte notabile",
+    "archive": "vezi arhiva",
+    "showMore": "Arată mai mult",
+    "showLess": "Arată mai puțin"
+  },
+  "contact": {
+    "overline": "Ce urmează?",
+    "title": "Intră în contact",
+    "body": "Deschis la freelance, contractor, part-time sau full-time — sau doar un salut. Scrie-mi și voi face tot posibilul să-ți răspund!",
+    "sayHello": "Spune salut",
+    "whatsapp": "WhatsApp",
+    "meeting": "Programează o întâlnire",
+    "upwork": "Upwork"
+  },
+  "footer": {
+    "builtBy": "Realizat de Nauman Ilyas",
+    "designBy": "Design de Brittany Chiang"
+  }
+}

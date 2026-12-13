@@ -1,0 +1,60 @@
+{
+  "skipToContent": "Preskočiť na obsah",
+  "nav": {
+    "About": "O mne",
+    "Experience": "Skúsenosti",
+    "Work": "Práca",
+    "Contact": "Kontakt"
+  },
+  "resume": "Životopis",
+  "hero": {
+    "greeting": "Ahoj, volám sa",
+    "headline": "Staviam veci, ktoré stoja.",
+    "introBefore": "Som softvérový inžinier zameraný na spoľahlivé API, bezpečné systémy a produkty, na ktoré sa dá spoľahnúť. Teraz pracujem na experimentoch a A/B testoch v",
+    "introAfter": ".",
+    "resumeCta": "Pozrite si môj životopis!"
+  },
+  "about": {
+    "title": "O mne",
+    "p1Before": "Ahoj — som Nauman. Záleží mi na spoľahlivých API, bezpečných systémoch a produktoch, ktoré ostanú hore. Posledných 7+ rokov dodávam takúto prácu s tímami ako",
+    "p1After": "— s nástrojmi, ktoré sedia, vrátane Laravel, Symfony a Django, a mnohých ďalších.",
+    "p2": "Pracujem aj s jazykovými modelmi: prompt engineering, agentic toky, retrieval a MCP, plus TensorFlow, Keras a OpenCV na strane machine learning. Robím aj vstavané experimentálne projekty s Arduino.",
+    "p3": "Na bezpečnostnej strane staviam API a systémy s ohľadom na moderné útoky — auth, kontroly súkromia, bežný hardening. Nič nie je 100% bezpečné, ale uzatváram toľko, koľko je dnes z mojej strany stacku reálne možné.",
+    "p4": "Momentálne v Španielsku s EU Blue Card — otvorený freelance/contractor, čiastočný aj plný úväzok.",
+    "p5Before": "Pozdrav na",
+    "p5After": "kedykoľvek.",
+    "certsBefore": "Školiace certifikáty:",
+    "certGdpr": "GDPR a spracovanie údajov",
+    "certPci": "PCI bezpečnosť údajov",
+    "certPrivacy": "základy súkromia",
+    "skillsIntro": "Tu je pár technológií, s ktorými som v poslednom čase pracoval:"
+  },
+  "jobs": {
+    "title": "Kde som pracoval"
+  },
+  "featured": {
+    "title": "Niečo, čo som postavil",
+    "overline": "Vybraný projekt",
+    "loadMore": "Načítať viac",
+    "showLess": "Zobraziť menej"
+  },
+  "projects": {
+    "title": "Ďalšie pozoruhodné projekty",
+    "archive": "zobraziť archív",
+    "showMore": "Zobraziť viac",
+    "showLess": "Zobraziť menej"
+  },
+  "contact": {
+    "overline": "Čo ďalej?",
+    "title": "Ozvite sa",
+    "body": "Otvorený freelance, contractor, čiastočný aj plný úväzok — alebo len ahoj. Napíšte, ozvem sa, ako viem!",
+    "sayHello": "Povedať ahoj",
+    "whatsapp": "WhatsApp",
+    "meeting": "Naplánovať stretnutie",
+    "upwork": "Upwork"
+  },
+  "footer": {
+    "builtBy": "Vytvoril Nauman Ilyas",
+    "designBy": "Dizajn: Brittany Chiang"
+  }
+}

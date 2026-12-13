@@ -1,0 +1,60 @@
+{
+  "skipToContent": "Pāriet uz saturu",
+  "nav": {
+    "About": "Par mani",
+    "Experience": "Pieredze",
+    "Work": "Darbi",
+    "Contact": "Kontakti"
+  },
+  "resume": "CV",
+  "hero": {
+    "greeting": "Sveiki, mani sauc",
+    "headline": "Būvēju lietas, kas paliek stāvus.",
+    "introBefore": "Esmu programmatūras inženieris, kas koncentrējas uz uzticamiem API, drošām sistēmām un produktiem, uz kuriem var paļauties. Tagad strādāju pie eksperimentiem un A/B testiem uzņēmumā",
+    "introAfter": ".",
+    "resumeCta": "Apskati manu CV!"
+  },
+  "about": {
+    "title": "Par mani",
+    "p1Before": "Hei — es esmu Nauman. Man rūp uzticami API, drošas sistēmas un produkti, kas paliek pieejami. Pēdējos 7+ gadus esmu piegādājis šāda veida darbu ar komandām kā",
+    "p1After": "— izmantojot piemērotus rīkus, tostarp Laravel, Symfony un Django, un daudzus citus.",
+    "p2": "Strādāju arī ar valodu modeļiem: prompt engineering, agentic plūsmas, retrieval un MCP, plus TensorFlow, Keras un OpenCV mašīnmācīšanās pusē. Daru arī iegultus eksperimentālus projektus ar Arduino.",
+    "p3": "Drošības pusē būvēju API un sistēmas, domājot par mūsdienu uzbrukumiem — auth, privātuma kontroles, ierastais hardening. Nekas nav 100% drošs, bet es noslēdzu tik, cik šodien reāli iespējams manā steka pusē.",
+    "p4": "Pašlaik Spānijā ar EU Blue Card — atvērts freelance/contractor, nepilna vai pilna laika darbam.",
+    "p5Before": "Sasveicinies",
+    "p5After": "jebkurā laikā.",
+    "certsBefore": "Apmācību sertifikāti:",
+    "certGdpr": "GDPR un datu apstrāde",
+    "certPci": "PCI datu drošība",
+    "certPrivacy": "privātuma pamati",
+    "skillsIntro": "Dažas tehnoloģijas, ar kurām nesen esmu strādājis:"
+  },
+  "jobs": {
+    "title": "Kur esmu strādājis"
+  },
+  "featured": {
+    "title": "Dažas lietas, ko esmu uzbūvējis",
+    "overline": "Izceltais projekts",
+    "loadMore": "Ielādēt vairāk",
+    "showLess": "Rādīt mazāk"
+  },
+  "projects": {
+    "title": "Citi ievērības cienīgi projekti",
+    "archive": "skatīt arhīvu",
+    "showMore": "Rādīt vairāk",
+    "showLess": "Rādīt mazāk"
+  },
+  "contact": {
+    "overline": "Kas tālāk?",
+    "title": "Sazinies",
+    "body": "Atvērts freelance, contractor, nepilna vai pilna laika darbam — vai vienkārši sveicienam. Uzraksti, atbildēšu, cik spēju!",
+    "sayHello": "Sasveicinies",
+    "whatsapp": "WhatsApp",
+    "meeting": "Ieplānot tikšanos",
+    "upwork": "Upwork"
+  },
+  "footer": {
+    "builtBy": "Izveidoja Nauman Ilyas",
+    "designBy": "Dizains: Brittany Chiang"
+  }
+}

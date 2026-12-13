@@ -1,0 +1,60 @@
+{
+  "skipToContent": "Liigu sisu juurde",
+  "nav": {
+    "About": "Minust",
+    "Experience": "Kogemus",
+    "Work": "Tööd",
+    "Contact": "Kontakt"
+  },
+  "resume": "CV",
+  "hero": {
+    "greeting": "Tere, minu nimi on",
+    "headline": "Ehitan asju, mis püsivad püsti.",
+    "introBefore": "Olen tarkvarainsener, kes keskendub usaldusväärsetele API-dele, turvalistele süsteemidele ja toodetele, millele saab loota. Praegu töötan eksperimentide ja A/B testidega ettevõttes",
+    "introAfter": ".",
+    "resumeCta": "Vaata mu CV-d!"
+  },
+  "about": {
+    "title": "Minust",
+    "p1Before": "Hei — olen Nauman. Mulle on olulised usaldusväärsed API-d, turvalised süsteemid ja tooted, mis püsivad üleval. Viimased 7+ aastat olen sellist tööd teinud tiimidega nagu",
+    "p1After": "— kasutades sobivaid tööriistu, sh Laravel, Symfony ja Django, ja paljusid teisi.",
+    "p2": "Töötan ka keelemudelitega: prompt engineering, agentic vood, retrieval ja MCP, plus TensorFlow, Keras ja OpenCV masinõppe poolel. Teen ka Arduino-põhiseid manustatud eksperimentaalseid projekte.",
+    "p3": "Turvalisuse poolel ehitan API-sid ja süsteeme kaasaegseid ründeid silmas pidades — auth, privaatsuskontrollid, tavaline hardening. Miski pole 100% turvaline, aga lukustan nii palju, kui minu stacki poolel on täna realistlikult võimalik.",
+    "p4": "Praegu Hispaanias EU Blue Card’iga — avatud freelance/contractor, osa- või täiskohaga tööle.",
+    "p5Before": "Tervita",
+    "p5After": "millal iganes.",
+    "certsBefore": "Koolitustunnistused:",
+    "certGdpr": "GDPR ja andmetöötlus",
+    "certPci": "PCI andmeturve",
+    "certPrivacy": "privaatsuse alused",
+    "skillsIntro": "Siin on mõned tehnoloogiad, millega olen hiljuti töötanud:"
+  },
+  "jobs": {
+    "title": "Kus olen töötanud"
+  },
+  "featured": {
+    "title": "Mõned asjad, mida olen ehitanud",
+    "overline": "Esiletõstetud projekt",
+    "loadMore": "Laadi rohkem",
+    "showLess": "Näita vähem"
+  },
+  "projects": {
+    "title": "Muud märkimisväärsed projektid",
+    "archive": "vaata arhiivi",
+    "showMore": "Näita rohkem",
+    "showLess": "Näita vähem"
+  },
+  "contact": {
+    "overline": "Mis edasi?",
+    "title": "Võta ühendust",
+    "body": "Avatud freelance, contractor, osa- või täiskohaga tööle — või lihtsalt tere. Kirjuta, vastan parima äranägemise järgi!",
+    "sayHello": "Ütle tere",
+    "whatsapp": "WhatsApp",
+    "meeting": "Broneeri kohtumine",
+    "upwork": "Upwork"
+  },
+  "footer": {
+    "builtBy": "Tegija: Nauman Ilyas",
+    "designBy": "Disain: Brittany Chiang"
+  }
+}

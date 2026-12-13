@@ -1,0 +1,60 @@
+{
+  "skipToContent": "Preskoči na sadržaj",
+  "nav": {
+    "About": "O meni",
+    "Experience": "Iskustvo",
+    "Work": "Radovi",
+    "Contact": "Kontakt"
+  },
+  "resume": "Životopis",
+  "hero": {
+    "greeting": "Bok, zovem se",
+    "headline": "Gradim stvari koje ostaju uspravne.",
+    "introBefore": "Softverski sam inženjer usmjeren na pouzdane API-je, sigurne sustave i proizvode na koje se može računati. Trenutačno radim na eksperimentima i A/B testovima u",
+    "introAfter": ".",
+    "resumeCta": "Pogledaj moj životopis!"
+  },
+  "about": {
+    "title": "O meni",
+    "p1Before": "Hej — ja sam Nauman. Stalo mi je do pouzdanih API-ja, sigurnih sustava i proizvoda koji ostaju gore. Zadnjih 7+ godina isporučujem takav rad s timovima kao što su",
+    "p1After": "— koristeći alate koji pašu, uključujući Laravel, Symfony i Django, i mnoge druge.",
+    "p2": "Radim i s jezičnim modelima: prompt engineering, agentic tokovi, retrieval i MCP, plus TensorFlow, Keras i OpenCV na strani machine learninga. Radim i ugrađene eksperimentalne projekte s Arduino.",
+    "p3": "Na sigurnosnoj strani gradim API-je i sustave s modernim napadima na umu — auth, kontrole privatnosti, uobičajeni hardening. Ništa nije 100% sigurno, ali zaključavam koliko je danas realno moguće s moje strane stacka.",
+    "p4": "Trenutačno u Španjolskoj s EU Blue Card — otvoren za freelance/contractor, skraćeno ili puno radno vrijeme.",
+    "p5Before": "Javi se na",
+    "p5After": "kad god želiš.",
+    "certsBefore": "Certifikati obuke:",
+    "certGdpr": "GDPR i obrada podataka",
+    "certPci": "PCI sigurnost podataka",
+    "certPrivacy": "osnove privatnosti",
+    "skillsIntro": "Evo nekoliko tehnologija s kojima sam u zadnje vrijeme radio:"
+  },
+  "jobs": {
+    "title": "Gdje sam radio"
+  },
+  "featured": {
+    "title": "Neke stvari koje sam izgradio",
+    "overline": "Istaknuti projekt",
+    "loadMore": "Učitaj više",
+    "showLess": "Prikaži manje"
+  },
+  "projects": {
+    "title": "Ostali vrijedni projekti",
+    "archive": "pogledaj arhivu",
+    "showMore": "Prikaži više",
+    "showLess": "Prikaži manje"
+  },
+  "contact": {
+    "overline": "Što slijedi?",
+    "title": "Javi se",
+    "body": "Otvoren za freelance, contractor, skraćeno ili puno radno vrijeme — ili samo bok. Piši, javit ću se što bolje mogu!",
+    "sayHello": "Reci bok",
+    "whatsapp": "WhatsApp",
+    "meeting": "Zakaži sastanak",
+    "upwork": "Upwork"
+  },
+  "footer": {
+    "builtBy": "Napravio Nauman Ilyas",
+    "designBy": "Dizajn: Brittany Chiang"
+  }
+}

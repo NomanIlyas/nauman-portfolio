@@ -1,0 +1,60 @@
+{
+  "skipToContent": "Hoppa till innehållet",
+  "nav": {
+    "About": "Om mig",
+    "Experience": "Erfarenhet",
+    "Work": "Arbete",
+    "Contact": "Kontakt"
+  },
+  "resume": "CV",
+  "hero": {
+    "greeting": "Hej, jag heter",
+    "headline": "Jag bygger saker som håller sig uppe.",
+    "introBefore": "Jag är mjukvaruingenjör med fokus på tillförlitliga API:er, säkra system och produkter man kan lita på. Just nu jobbar jag med experiment och A/B-tester på",
+    "introAfter": ".",
+    "resumeCta": "Kolla in mitt CV!"
+  },
+  "about": {
+    "title": "Om mig",
+    "p1Before": "Hej — jag är Nauman. Jag bryr mig om tillförlitliga API:er, säkra system och produkter som håller sig igång. De senaste 7+ åren har jag levererat den sortens arbete med team som",
+    "p1After": "— med de verktyg som passar, inklusive Laravel, Symfony och Django, och många fler.",
+    "p2": "Jag arbetar också med språkmodeller: prompt engineering, agentic flöden, retrieval och MCP, plus TensorFlow, Keras och OpenCV på maskininlärningssidan. Jag gör också inbäddade experimentella projekt med Arduino.",
+    "p3": "På säkerhetssidan bygger jag API:er och system med moderna attacker i åtanke — auth, integritetskontroller, vanlig hardening. Ingenting är 100 % säkert, men jag låser så mycket som realistiskt går att nå idag på min sida av stacken.",
+    "p4": "Bor just nu i Spanien med EU Blue Card — öppen för freelance/contractor, deltid eller heltid.",
+    "p5Before": "Säg hej på",
+    "p5After": "när som helst.",
+    "certsBefore": "Utbildningscertifikat:",
+    "certGdpr": "GDPR och databehandling",
+    "certPci": "PCI-datasäkerhet",
+    "certPrivacy": "integritetsgrunder",
+    "skillsIntro": "Här är några tekniker jag har arbetat med nyligen:"
+  },
+  "jobs": {
+    "title": "Var jag har arbetat"
+  },
+  "featured": {
+    "title": "Några saker jag har byggt",
+    "overline": "Utvalt projekt",
+    "loadMore": "Ladda mer",
+    "showLess": "Visa mindre"
+  },
+  "projects": {
+    "title": "Andra nämnvärda projekt",
+    "archive": "visa arkivet",
+    "showMore": "Visa mer",
+    "showLess": "Visa mindre"
+  },
+  "contact": {
+    "overline": "Vad händer nu?",
+    "title": "Hör av dig",
+    "body": "Öppen för freelance, contractor, deltid eller heltid — eller bara ett hej. Skicka ett meddelande så gör jag mitt bästa för att svara!",
+    "sayHello": "Säg hej",
+    "whatsapp": "WhatsApp",
+    "meeting": "Boka ett möte",
+    "upwork": "Upwork"
+  },
+  "footer": {
+    "builtBy": "Byggt av Nauman Ilyas",
+    "designBy": "Design av Brittany Chiang"
+  }
+}
