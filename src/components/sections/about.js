@@ -33,12 +33,24 @@ const StyledAboutSection = styled.section`
 `;
 
 const StyledText = styled.div`
+  .skills-block {
+    margin-top: 20px;
+  }
+
+  .skills-block + .skills-block {
+    margin-top: 28px;
+  }
+
+  .skills-block__intro {
+    margin: 0 0 20px;
+  }
+
   ul.skills-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(140px, 200px));
     grid-gap: 0 10px;
     padding: 0;
-    margin: 20px 0 0 0;
+    margin: 0;
     overflow: hidden;
     list-style: none;
 
@@ -206,7 +218,7 @@ const About = () => {
     return () => mq.removeListener(apply);
   }, []);
 
-  const skills = [
+  const codingLanguages = [
     'Python',
     'JavaScript',
     'TypeScript',
@@ -219,6 +231,9 @@ const About = () => {
     'JSON / YAML',
     'Markdown',
     'Dockerfile',
+  ];
+
+  const skills = [
     'FastAPI',
     'Laravel / Symfony',
     'Node.js',
@@ -236,6 +251,11 @@ const About = () => {
   ];
 
   const altSeaside = getCopy(t, 'about.photoAltSeaside', 'Nauman Ilyas by the seaside');
+  const languagesIntro = getCopy(
+    t,
+    'about.languagesIntro',
+    'Here are the coding languages I work with:',
+  );
   const mapCaption = getCopy(
     t,
     'about.mapCaption',
@@ -291,13 +311,25 @@ const About = () => {
                 </a>
                 .
               </p>
-
-              <p>{getCopy(t, 'about.skillsIntro')}</p>
             </div>
 
-            <ul className="skills-list">
-              {skills && skills.map((skill, i) => <li key={i}>{skill}</li>)}
-            </ul>
+            <div className="skills-block">
+              <p className="skills-block__intro">{languagesIntro}</p>
+              <ul className="skills-list">
+                {codingLanguages.map(language => (
+                  <li key={language}>{language}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="skills-block">
+              <p className="skills-block__intro">{getCopy(t, 'about.skillsIntro')}</p>
+              <ul className="skills-list">
+                {skills.map(skill => (
+                  <li key={skill}>{skill}</li>
+                ))}
+              </ul>
+            </div>
           </StyledText>
 
           {showPhoto && (
