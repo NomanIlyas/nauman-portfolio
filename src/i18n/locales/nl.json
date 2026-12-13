@@ -30,8 +30,11 @@
     "skillsIntro": "Dit zijn een paar technologieën waar ik recent mee heb gewerkt:",
     "p1Now": "en nu",
     "certAnd": "en",
-    "photoAlt": "Studioportret van Nauman Ilyas",
-    "photoAltSeaside": "Nauman Ilyas aan zee"
+    "photoAltSeaside": "Nauman Ilyas aan zee",
+    "mapAlt": "Interactieve wereldkaart die Spanje, Pakistan, Saoedi-Arabië, Qatar, Maleisië, Singapore en Indonesië markeert, plus de cijfers: 7–10 bezochte landen en 2 verkende continenten.",
+    "mapCaption": "Ik hou ervan verschillende landen en culturen te verkennen — hier een grove kaart van waar dat me bracht.",
+    "mapCountriesLabel": "Bezochte landen",
+    "mapContinentsLabel": "Verkende continenten"
   },
   "jobs": {
     "title": "Waar ik heb gewerkt",

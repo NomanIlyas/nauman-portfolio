@@ -30,8 +30,11 @@
     "skillsIntro": "Tukaj je nekaj tehnologij, s katerimi sem v zadnjem času delal:",
     "p1Now": "in zdaj",
     "certAnd": "in",
-    "photoAlt": "Studijski portret Nauman Ilyas",
-    "photoAltSeaside": "Nauman Ilyas ob morju"
+    "photoAltSeaside": "Nauman Ilyas ob morju",
+    "mapAlt": "Interaktivni zemljevid sveta s poudarkom na Španiji, Pakistanu, Saudovi Arabiji, Katarju, Maleziji, Singapurju in Indoneziji ter podatki: 7–10 obiskanih držav in 2 raziskani celini.",
+    "mapCaption": "Rad raziskujem različne države in kulture — tukaj je groba karta, kam me je to pripeljalo.",
+    "mapCountriesLabel": "Obiskane države",
+    "mapContinentsLabel": "Raziskane celine"
   },
   "jobs": {
     "title": "Kje sem delal",

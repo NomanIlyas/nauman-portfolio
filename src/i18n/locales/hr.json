@@ -30,8 +30,11 @@
     "skillsIntro": "Evo nekoliko tehnologija s kojima sam u zadnje vrijeme radio:",
     "p1Now": "i sada",
     "certAnd": "i",
-    "photoAlt": "Studijski portret Nauman Ilyas",
-    "photoAltSeaside": "Nauman Ilyas uz more"
+    "photoAltSeaside": "Nauman Ilyas uz more",
+    "mapAlt": "Interaktivna karta svijeta s istaknutim Španjolskom, Pakistanom, Saudijskom Arabijom, Katarom, Malezijom, Singapurom i Indonezijom te brojkama: 7–10 posjećenih zemalja i 2 istražena kontinenta.",
+    "mapCaption": "Volim istraživati različite zemlje i kulture — evo grube karte gdje me to odvelo.",
+    "mapCountriesLabel": "Posjećene zemlje",
+    "mapContinentsLabel": "Istraženi kontinenti"
   },
   "jobs": {
     "title": "Gdje sam radio",

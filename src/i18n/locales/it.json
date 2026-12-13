@@ -30,8 +30,11 @@
     "skillsIntro": "Ecco alcune tecnologie con cui ho lavorato di recente:",
     "p1Now": "e adesso",
     "certAnd": "e",
-    "photoAlt": "Ritratto in studio di Nauman Ilyas",
-    "photoAltSeaside": "Nauman Ilyas al mare"
+    "photoAltSeaside": "Nauman Ilyas al mare",
+    "mapAlt": "Mappa del mondo interattiva che evidenzia Spagna, Pakistan, Arabia Saudita, Qatar, Malesia, Singapore e Indonesia, più le cifre: 7–10 paesi visitati e 2 continenti esplorati.",
+    "mapCaption": "Adoro esplorare paesi e culture diverse — ecco una mappa approssimativa di dove mi ha portato.",
+    "mapCountriesLabel": "Paesi visitati",
+    "mapContinentsLabel": "Continenti esplorati"
   },
   "jobs": {
     "title": "Dove ho lavorato",

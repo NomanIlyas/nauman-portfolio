@@ -30,8 +30,11 @@
     "skillsIntro": "Siin on mõned tehnoloogiad, millega olen hiljuti töötanud:",
     "p1Now": "ja praegu",
     "certAnd": "ja",
-    "photoAlt": "Nauman Ilyasi stuudioportree",
-    "photoAltSeaside": "Nauman Ilyas mere ääres"
+    "photoAltSeaside": "Nauman Ilyas mere ääres",
+    "mapAlt": "Interaktiivne maailmakaart, mis tõstab esile Hispaania, Pakistani, Saudi Araabia, Katari, Malaisia, Singapuri ja Indoneesia ning numbritega: 7–10 külastatud riiki ja 2 uuritud mandrit.",
+    "mapCaption": "Mulle meeldib avastada erinevaid riike ja kultuure — siin on umbkaudne kaart, kuhu see mind on viinud.",
+    "mapCountriesLabel": "Külastatud riigid",
+    "mapContinentsLabel": "Uuritud mandrid"
   },
   "jobs": {
     "title": "Kus olen töötanud",

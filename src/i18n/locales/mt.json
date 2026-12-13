@@ -30,8 +30,11 @@
     "skillsIntro": "Hawn xi teknoloġiji li ħdimt magħhom dan l-aħħar:",
     "p1Now": "u bħalissa",
     "certAnd": "u",
-    "photoAlt": "Ritratt tal-istudjo ta’ Nauman Ilyas",
-    "photoAltSeaside": "Nauman Ilyas ħdejn il-baħar"
+    "photoAltSeaside": "Nauman Ilyas ħdejn il-baħar",
+    "mapAlt": "Mappa interattiva tad-dinja li tenfasizza Spanja, il-Pakistan, l-Arabja Sawdija, il-Qatar, il-Malasja, Singapor u l-Indoneżja, u ċ-ċifri: 7–10 pajjiżi miżjura u 2 kontinenti esplorati.",
+    "mapCaption": "Inħobb nesplora pajjiżi u kulturi differenti — hawn mappa approssimattiva ta’ fejn ħadni dan.",
+    "mapCountriesLabel": "Pajjiżi miżjura",
+    "mapContinentsLabel": "Kontinenti esplorati"
   },
   "jobs": {
     "title": "Fejn ħdimt",

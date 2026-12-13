@@ -30,8 +30,11 @@
     "skillsIntro": "Iată câteva tehnologii cu care am lucrat recent:",
     "p1Now": "și acum",
     "certAnd": "și",
-    "photoAlt": "Portret de studio Nauman Ilyas",
-    "photoAltSeaside": "Nauman Ilyas lângă mare"
+    "photoAltSeaside": "Nauman Ilyas lângă mare",
+    "mapAlt": "Hartă interactivă a lumii care evidențiază Spania, Pakistan, Arabia Saudită, Qatar, Malaysia, Singapore și Indonezia, plus statisticile: 7–10 țări vizitate și 2 continente explorate.",
+    "mapCaption": "Îmi place să explorez țări și culturi diferite — iată o hartă aproximativă a drumurilor mele.",
+    "mapCountriesLabel": "Țări vizitate",
+    "mapContinentsLabel": "Continente explorate"
   },
   "jobs": {
     "title": "Unde am lucrat",

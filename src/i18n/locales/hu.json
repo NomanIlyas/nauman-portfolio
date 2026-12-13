@@ -30,8 +30,11 @@
     "skillsIntro": "Néhány technológia, amelyekkel mostanában dolgoztam:",
     "p1Now": "és most",
     "certAnd": "és",
-    "photoAlt": "Nauman Ilyas stúdióportréja",
-    "photoAltSeaside": "Nauman Ilyas a tengerparton"
+    "photoAltSeaside": "Nauman Ilyas a tengerparton",
+    "mapAlt": "Interaktív világtérkép Spanyolország, Pakisztán, Szaúd-Arábia, Katar, Malajzia, Szingapúr és Indonézia kiemelésével, valamint a számokkal: 7–10 meglátogatott ország és 2 felfedezett kontinens.",
+    "mapCaption": "Szeretek különböző országokat és kultúrákat felfedezni — itt egy durva térkép arról, hova vezetett ez.",
+    "mapCountriesLabel": "Meglátogatott országok",
+    "mapContinentsLabel": "Felfedezett kontinensek"
   },
   "jobs": {
     "title": "Hol dolgoztam",

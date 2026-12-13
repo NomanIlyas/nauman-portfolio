@@ -30,8 +30,11 @@
     "skillsIntro": "Tady je pár technologií, se kterými jsem poslední dobou pracoval:",
     "p1Now": "a teď",
     "certAnd": "a",
-    "photoAlt": "Studiový portrét Nauman Ilyas",
-    "photoAltSeaside": "Nauman Ilyas u moře"
+    "photoAltSeaside": "Nauman Ilyas u moře",
+    "mapAlt": "Interaktivní mapa světa zvýrazňující Španělsko, Pákistán, Saúdskou Arábii, Katar, Malajsii, Singapur a Indonésii a údaji: 7–10 navštívených zemí a 2 prozkoumané kontinenty.",
+    "mapCaption": "Rád poznávám různé země a kultury — tady je hrubá mapa toho, kam mě to zavedlo.",
+    "mapCountriesLabel": "Navštívené země",
+    "mapContinentsLabel": "Prozkoumané kontinenty"
   },
   "jobs": {
     "title": "Kde jsem pracoval",

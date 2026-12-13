@@ -30,8 +30,11 @@
     "skillsIntro": "Štai kelios technologijos, su kuriomis pastaruoju metu dirbau:",
     "p1Now": "ir dabar",
     "certAnd": "ir",
-    "photoAlt": "Nauman Ilyas studijinis portretas",
-    "photoAltSeaside": "Nauman Ilyas prie jūros"
+    "photoAltSeaside": "Nauman Ilyas prie jūros",
+    "mapAlt": "Interaktyvus pasaulio žemėlapis, išryškinantis Ispaniją, Pakistaną, Saudo Arabiją, Katarą, Malaiziją, Singapūrą ir Indoneziją bei skaičiais: 7–10 aplankytų šalių ir 2 tyrinėti žemynai.",
+    "mapCaption": "Man patinka pažinti skirtingas šalis ir kultūras — štai apytikslis žemėlapis, kur tai mane nuvedė.",
+    "mapCountriesLabel": "Aplankytos šalys",
+    "mapContinentsLabel": "Tyrinėti žemynai"
   },
   "jobs": {
     "title": "Kur dirbau",
