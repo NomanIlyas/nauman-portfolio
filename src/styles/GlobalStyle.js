@@ -188,6 +188,11 @@ const GlobalStyle = createGlobalStyle`
     font-size: clamp(26px, 5vw, var(--fz-heading));
     white-space: nowrap;
 
+    @media (max-width: 768px) {
+      white-space: normal;
+      align-items: flex-start;
+    }
+
     &:before {
       position: relative;
       bottom: 4px;
@@ -219,7 +224,10 @@ const GlobalStyle = createGlobalStyle`
         width: 200px;
       }
       @media (max-width: 768px) {
-        width: 100%;
+        flex: 1 0 24px;
+        width: auto;
+        min-width: 24px;
+        margin-top: 0.65em;
       }
       @media (max-width: 600px) {
         margin-left: 10px;

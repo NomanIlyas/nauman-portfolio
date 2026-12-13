@@ -43,8 +43,10 @@ const StyledDropdown = styled.div`
     ${props =>
     props.$variant === 'menu' &&
       css`
+        box-sizing: border-box;
         width: 100%;
-        padding: 18px 28px;
+        max-width: 100%;
+        padding: 16px 18px;
         font-size: var(--fz-sm);
       `};
 
@@ -57,7 +59,9 @@ const StyledDropdown = styled.div`
 
     .code {
       font-family: var(--font-mono);
-      text-transform: uppercase;
+      text-transform: ${props => (props.$variant === 'menu' ? 'none' : 'uppercase')};
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .chevron {
@@ -79,6 +83,7 @@ const StyledDropdown = styled.div`
     border: 1px solid var(--lightest-navy);
     border-radius: var(--border-radius);
     box-shadow: 0 10px 30px -15px var(--navy-shadow);
+    overflow-x: hidden;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     opacity: 0;
@@ -98,18 +103,22 @@ const StyledDropdown = styled.div`
     ${props =>
     props.$variant === 'menu' &&
       css`
-        left: 0;
-        right: 0;
+        left: 50%;
+        right: auto;
         top: calc(100% + 10px);
-        width: 100%;
+        width: min(220px, calc(100vw - 48px));
+        min-width: 11.5rem;
         max-height: min(40vh, 280px);
+        transform: translateX(-50%) translateY(-8px);
       `};
 
     ${props =>
     props.$open &&
       css`
         opacity: 1;
-        transform: translateY(0);
+        transform: ${props.$variant === 'menu'
+    ? 'translateX(-50%) translateY(0)'
+    : 'translateY(0)'};
         pointer-events: auto;
         visibility: visible;
       `};
@@ -127,11 +136,15 @@ const StyledDropdown = styled.div`
     font-family: var(--font-mono);
     font-size: var(--fz-xs);
     text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     cursor: pointer;
     transition: var(--transition);
 
     &:hover,
     &:focus-visible,
+    &[data-active='true'],
     &[aria-selected='true'] {
       color: var(--green);
       background-color: var(--green-tint);
@@ -177,7 +190,7 @@ const LanguageSelect = ({ id, variant, forceClose }) => {
   }, [forceClose]);
 
   useEffect(() => {
-    if (!open || variant !== 'nav' || !triggerRef.current) {
+    if (!open || !triggerRef.current) {
       return undefined;
     }
 
@@ -186,17 +199,34 @@ const LanguageSelect = ({ id, variant, forceClose }) => {
         return;
       }
       const rect = triggerRef.current.getBoundingClientRect();
-      const right = Math.max(12, window.innerWidth - rect.right);
+      const gap = 10;
+      const spaceBelow = window.innerHeight - rect.bottom - gap - 12;
+      const spaceAbove = rect.top - gap - 12;
+      const openUp = variant === 'menu' && spaceBelow < 220 && spaceAbove > spaceBelow;
+      const maxHeight = Math.max(
+        140,
+        Math.min(variant === 'menu' ? 280 : 360, openUp ? spaceAbove : spaceBelow),
+      );
+
+      if (variant === 'nav') {
+        const right = Math.max(12, window.innerWidth - rect.right);
+        setPanelStyle({
+          top: `${rect.bottom + gap}px`,
+          right: `${right}px`,
+          bottom: 'auto',
+          maxHeight: `${maxHeight}px`,
+        });
+        return;
+      }
+
       setPanelStyle({
-        top: `${rect.bottom + 10}px`,
-        right: `${right}px`,
+        maxHeight: `${maxHeight}px`,
+        top: openUp ? 'auto' : `calc(100% + ${gap}px)`,
+        bottom: openUp ? `calc(100% + ${gap}px)` : 'auto',
       });
     };
 
     place();
-    if (typeof window === 'undefined') {
-      return undefined;
-    }
     window.addEventListener('resize', place);
     window.addEventListener('scroll', place, true);
     return () => {
@@ -210,8 +240,7 @@ const LanguageSelect = ({ id, variant, forceClose }) => {
       return;
     }
     const node = optionRefs.current[activeIndex];
-    if (node) {
-      node.focus();
+    if (node && typeof node.scrollIntoView === 'function') {
       node.scrollIntoView({ block: 'nearest' });
     }
   }, [open, activeIndex]);
@@ -229,10 +258,19 @@ const LanguageSelect = ({ id, variant, forceClose }) => {
 
   const onTriggerKeyDown = event => {
     const { key } = event;
+    if (key === KEY_CODES.ESCAPE || key === KEY_CODES.ESCAPE_IE11) {
+      if (!open) {
+        return;
+      }
+      event.preventDefault();
+      event.stopPropagation();
+      close();
+      return;
+    }
     if (key === KEY_CODES.ENTER || key === KEY_CODES.SPACE || key === KEY_CODES.SPACE_IE11) {
       event.preventDefault();
       if (open) {
-        close();
+        choose(activeIndex);
       } else {
         openMenu();
       }
@@ -240,14 +278,22 @@ const LanguageSelect = ({ id, variant, forceClose }) => {
     }
     if (key === KEY_CODES.ARROW_DOWN || key === KEY_CODES.ARROW_DOWN_IE11) {
       event.preventDefault();
-      openMenu();
-      setActiveIndex(selectedIndex);
+      if (!open) {
+        openMenu();
+        setActiveIndex(selectedIndex);
+        return;
+      }
+      setActiveIndex(i => (i + 1) % LOCALE_CODES.length);
       return;
     }
     if (key === KEY_CODES.ARROW_UP || key === KEY_CODES.ARROW_UP_IE11) {
       event.preventDefault();
-      openMenu();
-      setActiveIndex(selectedIndex);
+      if (!open) {
+        openMenu();
+        setActiveIndex(selectedIndex);
+        return;
+      }
+      setActiveIndex(i => (i - 1 + LOCALE_CODES.length) % LOCALE_CODES.length);
     }
   };
 
@@ -307,7 +353,7 @@ const LanguageSelect = ({ id, variant, forceClose }) => {
         role="listbox"
         aria-label={getCopy(t, 'language', 'Language')}
         aria-hidden={!open}
-        style={variant === 'nav' ? panelStyle : undefined}
+        style={panelStyle}
         onKeyDown={onListKeyDown}>
         {LOCALE_CODES.map((code, index) => (
           <li key={code} role="presentation">
@@ -320,7 +366,8 @@ const LanguageSelect = ({ id, variant, forceClose }) => {
               role="option"
               id={`${listId}-${code}`}
               aria-selected={code === lang}
-              tabIndex={open && index === activeIndex ? 0 : -1}
+              data-active={open && index === activeIndex ? 'true' : 'false'}
+              tabIndex={-1}
               onClick={() => choose(index)}
               onMouseEnter={() => setActiveIndex(index)}>
               {LOCALE_NATIVE_NAMES[code]}

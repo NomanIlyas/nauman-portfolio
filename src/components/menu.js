@@ -99,12 +99,17 @@ const StyledSidebar = styled.aside`
     right: 0;
     padding: 50px 10px;
     width: min(75vw, 400px);
+    min-width: 0;
+    max-width: min(75vw, 400px);
     height: 100vh;
     outline: 0;
     background-color: var(--light-navy);
     box-shadow: -10px 0px 30px -15px var(--navy-shadow);
     z-index: 9;
-    transform: translateX(${props => (props.menuOpen ? 0 : 100)}vw);
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow-x: hidden;
+    transform: translateX(${props => (props.menuOpen ? '0' : '100%')});
     visibility: ${props => (props.menuOpen ? 'visible' : 'hidden')};
     transition: var(--transition);
   }
@@ -112,10 +117,12 @@ const StyledSidebar = styled.aside`
   nav {
     ${({ theme }) => theme.mixins.flexBetween};
     width: 100%;
+    max-width: 100%;
     flex-direction: column;
     color: var(--lightest-slate);
     font-family: var(--font-mono);
     text-align: center;
+    box-sizing: border-box;
   }
 
   ol {
@@ -145,23 +152,30 @@ const StyledSidebar = styled.aside`
 
     a {
       ${({ theme }) => theme.mixins.link};
-      width: 100%;
-      padding: 3px 20px 20px;
+      display: inline-block;
+      max-width: 100%;
+      padding: 3px 12px 20px;
+      overflow-wrap: anywhere;
+      box-sizing: border-box;
     }
   }
 
   .resume-link {
     ${({ theme }) => theme.mixins.bigButton};
-    padding: 18px 50px;
+    box-sizing: border-box;
+    padding: 18px 20px;
     margin: 10% auto 0;
-    width: max-content;
+    width: auto;
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
   }
 
   .lang-switch {
     position: relative;
     margin-top: 24px;
     width: 100%;
-    max-width: 220px;
+    max-width: min(220px, 100%);
     z-index: 2;
   }
 `;
