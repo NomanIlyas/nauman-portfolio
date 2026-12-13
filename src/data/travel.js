@@ -8,7 +8,7 @@
  *   2. Optional: set `current: true` on one country for the “current location”
  *      pin (Spain flag marker). Only one country should have this.
  *   3. Update `stats` if needed — `countriesVisited` is a display string
- *      (e.g. "7–10"), not computed from the array length.
+ *      (e.g. "10+"), not computed from the array length.
  *
  * Every country on the map can be hovered/tapped for a pop-out + localized
  * name (Intl.DisplayNames). Tiny visited countries (below the area threshold
@@ -21,7 +21,7 @@
 module.exports = {
   /** Display stats — not derived from the countries array */
   stats: {
-    countriesVisited: '7–10',
+    countriesVisited: '10+',
     continentsExplored: '2',
   },
 
