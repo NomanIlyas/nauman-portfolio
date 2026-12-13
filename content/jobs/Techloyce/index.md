@@ -1,4 +1,5 @@
 ---
+jobId: 'techloyce'
 date: '2022-01-01'
 title: 'Full-Stack Developer'
 company: 'Techloyce'

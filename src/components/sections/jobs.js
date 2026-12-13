@@ -7,6 +7,7 @@ import { KEY_CODES } from '@utils';
 import sr from '@utils/sr';
 import { usePrefersReducedMotion } from '@hooks';
 import { useLanguage } from '../../context/LanguageContext';
+import { getCopy } from '../../i18n/getCopy';
 
 const StyledJobsSection = styled.section`
   max-width: 700px;
@@ -175,6 +176,7 @@ const Jobs = () => {
         edges {
           node {
             frontmatter {
+              jobId
               title
               company
               location
@@ -246,10 +248,13 @@ const Jobs = () => {
 
   return (
     <StyledJobsSection id="jobs" ref={revealContainer}>
-      <h2 className="numbered-heading">{t.jobs.title}</h2>
+      <h2 className="numbered-heading">{getCopy(t, 'jobs.title', 'Where I’ve Worked')}</h2>
 
       <div className="inner">
-        <StyledTabList role="tablist" aria-label="Job tabs" onKeyDown={e => onKeyDown(e)}>
+        <StyledTabList
+          role="tablist"
+          aria-label={getCopy(t, 'jobs.tabsLabel', 'Job tabs')}
+          onKeyDown={e => onKeyDown(e)}>
           {jobsData &&
             jobsData.map(({ node }, i) => {
               const { company } = node.frontmatter;
@@ -275,7 +280,10 @@ const Jobs = () => {
           {jobsData &&
             jobsData.map(({ node }, i) => {
               const { frontmatter, html } = node;
-              const { title, url, company, range } = frontmatter;
+              const { title, url, company, range, jobId } = frontmatter;
+              const jobTitle = jobId ? getCopy(t, `jobs.items.${jobId}.title`, title) : title;
+              const jobRange = jobId ? getCopy(t, `jobs.items.${jobId}.range`, range) : range;
+              const jobBullets = jobId ? getCopy(t, `jobs.items.${jobId}.bullets`, null) : null;
 
               return (
                 <CSSTransition key={i} in={activeTabId === i} timeout={250} classNames="fade">
@@ -287,7 +295,7 @@ const Jobs = () => {
                     aria-hidden={activeTabId !== i}
                     hidden={activeTabId !== i}>
                     <h3>
-                      <span>{title}</span>
+                      <span>{jobTitle}</span>
                       <span className="company">
                         &nbsp;@&nbsp;
                         <a href={url} className="inline-link">
@@ -296,9 +304,19 @@ const Jobs = () => {
                       </span>
                     </h3>
 
-                    <p className="range">{range}</p>
+                    <p className="range">{jobRange}</p>
 
-                    <div dangerouslySetInnerHTML={{ __html: html }} />
+                    {jobBullets && jobBullets.length ? (
+                      <div>
+                        <ul>
+                          {jobBullets.map((bullet, idx) => (
+                            <li key={idx}>{bullet}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    ) : (
+                      <div dangerouslySetInnerHTML={{ __html: html }} />
+                    )}
                   </StyledTabPanel>
                 </CSSTransition>
               );

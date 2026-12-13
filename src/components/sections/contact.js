@@ -5,6 +5,7 @@ import sr from '@utils/sr';
 import { Icon } from '@components/icons';
 import { usePrefersReducedMotion } from '@hooks';
 import { useLanguage } from '../../context/LanguageContext';
+import { getCopy } from '../../i18n/getCopy';
 
 const StyledContactSection = styled.section`
   max-width: 600px;
@@ -91,21 +92,21 @@ const Contact = () => {
 
   return (
     <StyledContactSection id="contact" ref={revealContainer}>
-      <h2 className="numbered-heading overline">{t.contact.overline}</h2>
+      <h2 className="numbered-heading overline">{getCopy(t, 'contact.overline')}</h2>
 
-      <h2 className="title">{t.contact.title}</h2>
+      <h2 className="title">{getCopy(t, 'contact.title')}</h2>
 
-      <p>{t.contact.body}</p>
+      <p>{getCopy(t, 'contact.body')}</p>
 
       <div className="contact-actions">
         <a className="email-link" href={`mailto:${email}`}>
-          {t.contact.sayHello}
+          {getCopy(t, 'contact.sayHello')}
         </a>
         <a className="alt-link" href={whatsapp} target="_blank" rel="noreferrer">
-          {t.contact.whatsapp}
+          {getCopy(t, 'contact.whatsapp')}
         </a>
         <a className="alt-link" href={calendar} target="_blank" rel="noreferrer">
-          {t.contact.meeting}
+          {getCopy(t, 'contact.meeting')}
         </a>
         <a
           className="alt-link upwork-link"
@@ -113,7 +114,7 @@ const Contact = () => {
           target="_blank"
           rel="noreferrer">
           <Icon name="Upwork" />
-          {t.contact.upwork}
+          {getCopy(t, 'contact.upwork')}
         </a>
       </div>
 

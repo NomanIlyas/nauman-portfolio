@@ -1,4 +1,5 @@
 ---
+projectId: 'girafi'
 date: '07'
 title: 'Girafi'
 cover: './demo.png'

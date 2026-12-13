@@ -4,6 +4,7 @@ import styled from 'styled-components';
 import { Icon } from '@components/icons';
 import { socialMedia } from '@config';
 import { useLanguage } from '../context/LanguageContext';
+import { getCopy } from '../i18n/getCopy';
 
 const StyledFooter = styled.footer`
   ${({ theme }) => theme.mixins.flexCenter};
@@ -108,10 +109,10 @@ const Footer = () => {
 
       <StyledCredit tabindex="-1">
         <a href="https://github.com/hassaantahir0">
-          <div>{t.footer.builtBy}</div>
+          <div>{getCopy(t, 'footer.builtBy')}</div>
         </a>
         <a href="https://github.com/bchiang7/v4">
-          <div>{t.footer.designBy}</div>
+          <div>{getCopy(t, 'footer.designBy')}</div>
 
           {githubInfo.stars && githubInfo.forks && (
             <div className="github-stats">

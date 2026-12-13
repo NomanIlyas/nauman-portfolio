@@ -27,16 +27,94 @@
     "certGdpr": "GDPR un datu apstrāde",
     "certPci": "PCI datu drošība",
     "certPrivacy": "privātuma pamati",
-    "skillsIntro": "Dažas tehnoloģijas, ar kurām nesen esmu strādājis:"
+    "skillsIntro": "Dažas tehnoloģijas, ar kurām nesen esmu strādājis:",
+    "p1Now": "un tagad",
+    "certAnd": "un",
+    "photoAlt": "Nauman Ilyas portrets"
   },
   "jobs": {
-    "title": "Kur esmu strādājis"
+    "title": "Kur esmu strādājis",
+    "tabsLabel": "Darba cilnes",
+    "items": {
+      "convert": {
+        "title": "Programmatūras inženieris",
+        "range": "2023. gada decembris – pašlaik",
+        "location": "Amerikas Savienotās Valstis (attālināti)",
+        "bullets": [
+          "Arhitektēju un uzturēju mērogojamus RESTful API eksperimentiem, analitikai un atskaitēm ar augstu pieejamību izkliedētās vidēs",
+          "Izstrādāju modulāra monolīta un mikroservisu arhitektūras ar Laravel 11, ar atsaistītiem service slāņiem, koncentrējoties uz uzturēšanu",
+          "Izveidoju drošu OAuth/JWT autentifikāciju ar Laravel un Node.js un ieviesu Stripe abonementu norēķinus atkārtotiem maksājumiem un plāna jauninājumiem",
+          "Optimizēju globālo veiktspēju ar Cloudflare un Akamai CDN (~25% mazāka API latentums), piemērojot HIPAA un GDPR datu apstrādes prakses",
+          "Automatizēju API testēšanu ar PHPUnit un pytest; piedalījos AWS Lambda un konteinerizētos cloud risinājumos"
+        ]
+      },
+      "soins-karisma": {
+        "title": "Vecākais programmatūras inženieris",
+        "range": "2022. gada decembris – 2023. gada decembris",
+        "location": "Kanāda (attālināti)",
+        "bullets": [
+          "Vadīju backend API izstrādi ar Node.js un klienta/administratora dashboard React vidē abonementu skaistumkopšanas SaaS Kanādas tirgū",
+          "Izveidoju virtuālu rezervācijas sistēmu ar reāllaika grafikiem, mobilu sinhronizāciju un maksājumiem, tostarp Google Pay, Apple Pay un kartēm",
+          "Palīdzēju nogādāt platformu no koncepcijas līdz palaišanai, kas palīdzēja nodrošināt $2M finansējumu",
+          "Virzīju Agile piegādi ar Jira iteratīviem laidieniem un pielāgojamu reakciju uz produkta vajadzībām"
+        ]
+      },
+      "techloyce": {
+        "title": "Full-stack izstrādātājs",
+        "range": "2022. gada janvāris – 2022. gada decembris",
+        "location": "Lahore, Pakistāna",
+        "bullets": [
+          "Izveidoju pielāgotas CRM integrācijas un maksājumu apstrādi caur PayPal, Stripe un saistītiem sniedzējiem, ar tokenizāciju un PCI-DSS orientētām plūsmām",
+          "Piegādāju HIPAA atbilstošas Laravel sistēmas, izmantojot MVC, Blade un uzdevumu plānošanu uzticamai darbībai",
+          "Optimizēju MySQL slodzes un piegādāju responsive saskarnes ar stabiliem backend pakalpojumiem AWS"
+        ]
+      },
+      "coeus-solutions": {
+        "title": "Programmatūras inženieris",
+        "range": "2019. gada augusts – 2022. gada janvāris",
+        "location": "Lahore / Berlīne",
+        "bullets": [
+          "Veidoju drošas PHP/Symfony tīmekļa pieredzes ar autentifikāciju, sesiju pārvaldību, validāciju, CRUD un HIPAA apzinātām vairāku lietotāju piekļuves kontrolēm",
+          "Projektēju un ieviesu augstas veiktspējas RESTful API ar skaidriem endpoints, robustu auth un optimizētām datu plūsmām 10+ klientu projektos",
+          "Ārpakalpojums 4ARTechnologies blockchain/NFT darbam: smart contracts, API un digitālo aktīvu pipelines",
+          "Ieviesu BDD testu pārklājumu, kas samazināja QA ziņotos defektus par ~70% 6 mēnešos; vadīju automatizāciju, kas samazināja support tickets par ~80%"
+        ]
+      },
+      "creative-repute": {
+        "title": "Izstrādātājs",
+        "range": "2020. gada jūlijs – 2021. gada decembris",
+        "location": "Nepilna laika",
+        "bullets": [
+          "Nepilna laika izstrādātājs Creative Repute apmēram divus gadus (2020. gada 15. jūl. – 2021. gada 27. dec.)",
+          "Piedalījos aģentūras klientu tīmekļa darbā līdzās citām inženierijas lomām šajā periodā"
+        ]
+      }
+    }
   },
   "featured": {
     "title": "Dažas lietas, ko esmu uzbūvējis",
     "overline": "Izceltais projekts",
     "loadMore": "Ielādēt vairāk",
-    "showLess": "Rādīt mazāk"
+    "showLess": "Rādīt mazāk",
+    "learnMore": "Uzzināt vairāk",
+    "githubLink": "GitHub saite",
+    "externalLink": "Ārēja saite",
+    "projects": {
+      "ekomi": "Pārbaudītu atsauksmju platforma veikaliem un zīmoliem — ar pirkumu autentificēti vērtējumi, pārdevēja logrīki un vitrīnas / Google integrācijas, kas vāc un rāda klientu atsauksmes.",
+      "archer-wardrobes": "Mārketinga vietne Austrālijas iebūvēto skapju uzņēmumam — uz konversiju vērstas galvenās lapas, cenas pieprasījuma CTA un noslīpēta zīmola prezentācija no agrāka klienta tīmekļa darba.",
+      "four-art-technologies": "Ārpakalpojums no Coeus Solutions blockchain un NFT darbam — smart contracts, API un digitālo aktīvu pipelines drošai mākslas apstrādei un NFT+ rīkiem.",
+      "sueep": "Komerciālās tīrīšanas un krāsošanas uzņēmuma vietne būvniecības un nekustamā īpašuma klientiem — uz grafiku vērsti ziņojumi un pakalpojumu lapas no viņa pieredzes.",
+      "resolved-plumbing": "Vietēja santehnikas pakalpojumu vietne Penrith / Blue Mountains apgabalam ar ārkārtas CTA, pieprasījumu veidlapām un skaidru, pakalpojumos balstītu satura struktūru.",
+      "dasey-roofing": "Auckland jumtu speciālistu mārketinga vietne ar skaidru pakalpojuma ziņu un cenas pieprasījuma CTA.",
+      "achievetrack": "Sasniegumu atslēgšanas sistēma kursu portāliem — pagrieziena punktu notikumi, nozīmītes un testi uzticamai ieviešanai.",
+      "girafi": "Produkta/mārketinga vietne, piegādāta kā daļa no agrāka freelance un aģentūras tīmekļa darba.",
+      "talentoso": "Profesionālo pakalpojumu vietne, vērsta uz prezentāciju un pieprasījumu ģenerēšanu.",
+      "cultivo-media": "Blogger / medijiem orientēta vietne no klienta piegādes.",
+      "govesta": "Nekustamā īpašuma tīmekļa projekts no agrāka portfolio — uz īpašumiem vērsta UI un backend plūsmas ar PHP/Laravel.",
+      "beterale": "Sportam orientēta vietne no klienta darba, vērsta uz satura prezentāciju un interaktīviem front-end elementiem.",
+      "gotdial": "Uzņēmumu kataloga / sludinājumu stila vietne, veidota klientam, aptverot front-end izkārtojumus un PHP funkcijas.",
+      "qaraad": "Ecommerce vitrīnas koncepcija un UI no agrākā personīgā portfolio showcase."
+    }
   },
   "projects": {
     "title": "Citi ievērības cienīgi projekti",
@@ -56,5 +134,28 @@
   "footer": {
     "builtBy": "Izveidoja Nauman Ilyas",
     "designBy": "Dizains: Brittany Chiang"
+  },
+  "seo": {
+    "description": "Nauman Ilyas ir programmatūras inženieris: viņš būvē uzticamus API, drošas sistēmas un produktus, kas paliek stāvus."
+  },
+  "language": "Valoda",
+  "a11y": {
+    "courseLink": "Course Link",
+    "appStoreLink": "Apple App Store Link",
+    "playStoreLink": "Google Play Store Link"
+  },
+  "notFound": {
+    "title": "Lapa nav atrasta",
+    "goHome": "Uz sākumu",
+    "helmet": "Lapa nav atrasta"
+  },
+  "archive": {
+    "title": "Arhīvs",
+    "subtitle": "Liels saraksts ar lietām, pie kurām esmu strādājis",
+    "year": "Gads",
+    "itemTitle": "Nosaukums",
+    "madeAt": "Izveidots",
+    "builtWith": "Būvēts ar",
+    "link": "Saite"
   }
 }

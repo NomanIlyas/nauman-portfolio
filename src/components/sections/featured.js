@@ -7,6 +7,7 @@ import { srConfig } from '@config';
 import { Icon } from '@components/icons';
 import { usePrefersReducedMotion } from '@hooks';
 import { useLanguage } from '../../context/LanguageContext';
+import { getCopy } from '../../i18n/getCopy';
 
 const FEATURED_PAGE_SIZE = 4;
 
@@ -327,6 +328,7 @@ const Featured = () => {
         edges {
           node {
             frontmatter {
+              projectId
               title
               cover {
                 childImageSharp {
@@ -367,30 +369,39 @@ const Featured = () => {
   return (
     <StyledFeaturedSection id="projects">
       <h2 className="numbered-heading" ref={revealTitle}>
-        {t.featured.title}
+        {getCopy(t, 'featured.title', 'Some Things I’ve Built')}
       </h2>
 
       <StyledProjectsGrid>
         {projectsToShow &&
           projectsToShow.map(({ node }, i) => {
             const { frontmatter, html } = node;
-            const { external, title, tech, github, cover, cta } = frontmatter;
+            const { external, title, tech, github, cover, cta, projectId } = frontmatter;
             const image = getImage(cover);
+            const translated = projectId ? getCopy(t, `featured.projects.${projectId}`, '') : '';
 
             return (
               <StyledProject key={title} ref={el => (revealProjects.current[i] = el)}>
                 <div className="project-content">
                   <div>
-                    <p className="project-overline">{t.featured.overline}</p>
+                    <p className="project-overline">
+                      {getCopy(t, 'featured.overline', 'Featured Project')}
+                    </p>
 
                     <h3 className="project-title">
                       <a href={external || github || '#'}>{title}</a>
                     </h3>
 
-                    <div
-                      className="project-description"
-                      dangerouslySetInnerHTML={{ __html: html }}
-                    />
+                    {translated ? (
+                      <div className="project-description">
+                        <p>{translated}</p>
+                      </div>
+                    ) : (
+                      <div
+                        className="project-description"
+                        dangerouslySetInnerHTML={{ __html: html }}
+                      />
+                    )}
 
                     {tech.length && (
                       <ul className="project-tech-list">
@@ -402,17 +413,25 @@ const Featured = () => {
 
                     <div className="project-links">
                       {cta && (
-                        <a href={cta} aria-label="Course Link" className="cta">
-                          Learn More
+                        <a
+                          href={cta}
+                          aria-label={getCopy(t, 'a11y.courseLink', 'Course Link')}
+                          className="cta">
+                          {getCopy(t, 'featured.learnMore', 'Learn More')}
                         </a>
                       )}
                       {github && (
-                        <a href={github} aria-label="GitHub Link">
+                        <a
+                          href={github}
+                          aria-label={getCopy(t, 'featured.githubLink', 'GitHub Link')}>
                           <Icon name="GitHub" />
                         </a>
                       )}
                       {external && !cta && (
-                        <a href={external} aria-label="External Link" className="external">
+                        <a
+                          href={external}
+                          aria-label={getCopy(t, 'featured.externalLink', 'External Link')}
+                          className="external">
                           <Icon name="External" />
                         </a>
                       )}
@@ -434,7 +453,7 @@ const Featured = () => {
         <button
           className="more-button"
           onClick={() => setVisibleCount(count => count + FEATURED_PAGE_SIZE)}>
-          {t.featured.loadMore}
+          {getCopy(t, 'featured.loadMore', 'Load more')}
         </button>
       )}
     </StyledFeaturedSection>

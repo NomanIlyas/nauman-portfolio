@@ -3,11 +3,14 @@ import PropTypes from 'prop-types';
 import { Helmet } from 'react-helmet';
 import { useLocation } from '@reach/router';
 import { useStaticQuery, graphql } from 'gatsby';
+import { useLanguage } from '../context/LanguageContext';
+import { getCopy } from '../i18n/getCopy';
 
 // https://www.gatsbyjs.com/docs/add-seo-component/
 
 const Head = ({ title, description, image }) => {
   const { pathname } = useLocation();
+  const { lang, t } = useLanguage();
 
   const { site } = useStaticQuery(
     graphql`
@@ -35,14 +38,14 @@ const Head = ({ title, description, image }) => {
 
   const seo = {
     title: title || defaultTitle,
-    description: description || defaultDescription,
+    description: description || getCopy(t, 'seo.description', defaultDescription),
     image: `${siteUrl}${image || defaultImage}`,
     url: `${siteUrl}${pathname}`,
   };
 
   return (
     <Helmet title={title} defaultTitle={seo.title} titleTemplate={`%s | ${defaultTitle}`}>
-      <html lang="en" />
+      <html lang={lang || 'en'} />
 
       <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=ni" />
       <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=ni" />

@@ -7,6 +7,8 @@ import styled from 'styled-components';
 import { navDelay } from '@utils';
 import { Layout } from '@components';
 import { usePrefersReducedMotion } from '@hooks';
+import { useLanguage } from '../context/LanguageContext';
+import { getCopy } from '../i18n/getCopy';
 
 const StyledMainContainer = styled.main`
   ${({ theme }) => theme.mixins.flexCenter};
@@ -27,9 +29,10 @@ const StyledHomeButton = styled(Link)`
   margin-top: 40px;
 `;
 
-const NotFoundPage = ({ location }) => {
+const NotFoundContent = () => {
   const [isMounted, setIsMounted] = useState(false);
   const prefersReducedMotion = usePrefersReducedMotion();
+  const { t } = useLanguage();
 
   useEffect(() => {
     if (prefersReducedMotion) {
@@ -43,14 +46,14 @@ const NotFoundPage = ({ location }) => {
   const content = (
     <StyledMainContainer className="fillHeight">
       <StyledTitle>404</StyledTitle>
-      <StyledSubtitle>Page Not Found</StyledSubtitle>
-      <StyledHomeButton to="/">Go Home</StyledHomeButton>
+      <StyledSubtitle>{getCopy(t, 'notFound.title', 'Page Not Found')}</StyledSubtitle>
+      <StyledHomeButton to="/">{getCopy(t, 'notFound.goHome', 'Go Home')}</StyledHomeButton>
     </StyledMainContainer>
   );
 
   return (
-    <Layout location={location}>
-      <Helmet title="Page Not Found" />
+    <>
+      <Helmet title={getCopy(t, 'notFound.helmet', 'Page Not Found')} />
 
       {prefersReducedMotion ? (
         <>{content}</>
@@ -63,9 +66,15 @@ const NotFoundPage = ({ location }) => {
           )}
         </TransitionGroup>
       )}
-    </Layout>
+    </>
   );
 };
+
+const NotFoundPage = ({ location }) => (
+  <Layout location={location}>
+    <NotFoundContent />
+  </Layout>
+);
 
 NotFoundPage.propTypes = {
   location: PropTypes.object.isRequired,

@@ -4,6 +4,7 @@ import styled, { ThemeProvider } from 'styled-components';
 import { Head, Loader, Nav, Social, Email, Footer } from '@components';
 import { GlobalStyle, theme } from '@styles';
 import { LanguageProvider, useLanguage } from '../context/LanguageContext';
+import { getCopy } from '../i18n/getCopy';
 
 const StyledContent = styled.div`
   display: flex;
@@ -17,6 +18,9 @@ const LayoutInner = ({ children, location, isLoading, setIsLoading }) => {
 
   // Sets target="_blank" rel="noopener noreferrer" on external links
   const handleExternalLinks = () => {
+    if (typeof document === 'undefined' || typeof window === 'undefined') {
+      return;
+    }
     const allLinks = Array.from(document.querySelectorAll('a'));
     if (allLinks.length > 0) {
       allLinks.forEach(link => {
@@ -56,7 +60,7 @@ const LayoutInner = ({ children, location, isLoading, setIsLoading }) => {
           <GlobalStyle />
 
           <a className="skip-to-content" href="#content">
-            {t.skipToContent}
+            {getCopy(t, 'skipToContent', 'Skip to Content')}
           </a>
 
           {isLoading && isHome ? (

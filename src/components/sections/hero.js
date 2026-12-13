@@ -4,6 +4,7 @@ import styled from 'styled-components';
 import { navDelay, loaderDelay } from '@utils';
 import { usePrefersReducedMotion } from '@hooks';
 import { useLanguage } from '../../context/LanguageContext';
+import { getCopy } from '../../i18n/getCopy';
 
 const StyledHeroSection = styled.section`
   ${({ theme }) => theme.mixins.flexCenter};
@@ -61,23 +62,23 @@ const Hero = () => {
     return () => clearTimeout(timeout);
   }, []);
 
-  const one = <h1>{t.hero.greeting}</h1>;
+  const one = <h1>{getCopy(t, 'hero.greeting')}</h1>;
   const two = <h2 className="big-heading">Nauman Ilyas.</h2>;
-  const three = <h3 className="big-heading">{t.hero.headline}</h3>;
+  const three = <h3 className="big-heading">{getCopy(t, 'hero.headline')}</h3>;
   const four = (
     <>
       <p>
-        {t.hero.introBefore}{' '}
+        {getCopy(t, 'hero.introBefore')}{' '}
         <a href="https://www.convert.com/" target="_blank" rel="noreferrer">
           Convert
         </a>
-        {t.hero.introAfter}
+        {getCopy(t, 'hero.introAfter')}
       </p>
     </>
   );
   const five = (
     <a className="email-link" href="/resume.pdf" target="_blank" rel="noreferrer">
-      {t.hero.resumeCta}
+      {getCopy(t, 'hero.resumeCta')}
     </a>
   );
 

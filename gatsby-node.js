@@ -34,6 +34,8 @@ exports.createSchemaCustomization = ({ actions }) => {
       showInProjects: Boolean
       ios: String
       android: String
+      projectId: String
+      jobId: String
     }
   `);
 };

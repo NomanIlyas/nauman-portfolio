@@ -27,16 +27,94 @@
     "certGdpr": "GDPR i obrada podataka",
     "certPci": "PCI sigurnost podataka",
     "certPrivacy": "osnove privatnosti",
-    "skillsIntro": "Evo nekoliko tehnologija s kojima sam u zadnje vrijeme radio:"
+    "skillsIntro": "Evo nekoliko tehnologija s kojima sam u zadnje vrijeme radio:",
+    "p1Now": "i sada",
+    "certAnd": "i",
+    "photoAlt": "Portret Nauman Ilyas"
   },
   "jobs": {
-    "title": "Gdje sam radio"
+    "title": "Gdje sam radio",
+    "tabsLabel": "Kartice poslova",
+    "items": {
+      "convert": {
+        "title": "Softverski inženjer",
+        "range": "prosinac 2023. – danas",
+        "location": "Sjedinjene Američke Države (udaljeno)",
+        "bullets": [
+          "Arhitektirao i održavao skalabilne RESTful API-je za eksperimente, analitiku i izvještavanje, s visokom dostupnošću u distribuiranim okruženjima",
+          "Dizajnirao arhitekture modularnog monolita i mikrousluga s Laravel 11, s odvojenim service slojevima usmjerenim na održivost",
+          "Izgradio sigurnu OAuth/JWT autentikaciju s Laravel i Node.js te implementirao Stripe pretplatničko naplaćivanje za ponavljajuća plaćanja i nadogradnje plana",
+          "Optimizirao globalne performanse s Cloudflare i Akamai CDN-ovima (~25% manja latencija API-ja) uz HIPAA i GDPR prakse rukovanja podacima",
+          "Automatizirao testiranje API-ja s PHPUnit i pytest; pridonio AWS Lambda i kontejneriziranim cloud rješenjima"
+        ]
+      },
+      "soins-karisma": {
+        "title": "Viši softverski inženjer",
+        "range": "prosinac 2022. – prosinac 2023.",
+        "location": "Kanada (udaljeno)",
+        "bullets": [
+          "Vodio razvoj backend API-ja s Node.js i klijentskih/admin dashboarda u Reactu za pretplatnički beauty SaaS na kanadskom tržištu",
+          "Izgradio virtualni sustav rezervacija s rasporedima u stvarnom vremenu, mobilnom sinkronizacijom i plaćanjima uključujući Google Pay, Apple Pay i kartice",
+          "Pomogao isporučiti platformu od koncepta do lansiranja što je pridonijelo osiguravanju $2M financiranja",
+          "Vodio Agile isporuku s Jira za iterativna izdanja i prilagodljiv odgovor na potrebe proizvoda"
+        ]
+      },
+      "techloyce": {
+        "title": "Full-stack developer",
+        "range": "siječanj 2022. – prosinac 2022.",
+        "location": "Lahore, Pakistan",
+        "bullets": [
+          "Izgradio prilagođene CRM integracije i obradu plaćanja preko PayPal, Stripe i povezanih pružatelja, s tokenizacijom i tokovima usmjerenim na PCI-DSS",
+          "Isporučio Laravel sustave usklađene s HIPAA koristeći MVC, Blade i zakazivanje zadataka za pouzdan rad",
+          "Optimizirao MySQL opterećenja i isporučio responzivna sučelja s pouzdanim backend uslugama na AWS"
+        ]
+      },
+      "coeus-solutions": {
+        "title": "Softverski inženjer",
+        "range": "kolovoz 2019. – siječanj 2022.",
+        "location": "Lahore / Berlin",
+        "bullets": [
+          "Izgradio sigurna PHP/Symfony web iskustva s autentikacijom, upravljanjem sesijama, validacijom, CRUD-om i HIPAA-svjesnim kontrolama pristupa za više korisnika",
+          "Dizajnirao i implementirao visokoučinkovite RESTful API-je s jasnim endpoints, robusnom auth i optimiziranim tokovima podataka na 10+ klijentskih projekata",
+          "Outsourcano u 4ARTechnologies za blockchain/NFT rad: smart contracts, API-ji i pipelines digitalnih resursa",
+          "Uveo BDD pokrivenost testovima koja je smanjila QA-prijavljene nedostatke ~70% u 6 mjeseci; vodio automatizaciju koja je smanjila support tickets ~80%"
+        ]
+      },
+      "creative-repute": {
+        "title": "Developer",
+        "range": "srpanj 2020. – prosinac 2021.",
+        "location": "Skraćeno radno vrijeme",
+        "bullets": [
+          "Developer s nepuno radno vrijeme u Creative Repute oko dvije godine (15. srp 2020. – 27. pro 2021.)",
+          "Pridonosio agencijskom web radu za klijente uz ostale inženjerske uloge u tom razdoblju"
+        ]
+      }
+    }
   },
   "featured": {
     "title": "Neke stvari koje sam izgradio",
     "overline": "Istaknuti projekt",
     "loadMore": "Učitaj više",
-    "showLess": "Prikaži manje"
+    "showLess": "Prikaži manje",
+    "learnMore": "Saznaj više",
+    "githubLink": "GitHub poveznica",
+    "externalLink": "Vanjska poveznica",
+    "projects": {
+      "ekomi": "Platforma verificiranih recenzija za trgovine i brendove — ocjene ovjerene kupnjom, widgeti prodavača i integracije izloga / Google koje prikupljaju i prikazuju povratne informacije kupaca.",
+      "archer-wardrobes": "Marketinška stranica za australsku tvrtku ugradbenih ormara — landing stranice usmjerene na konverziju, CTA za ponudu i uglađena prezentacija brenda iz ranijeg klijentskog web rada.",
+      "four-art-technologies": "Outsourcano iz Coeus Solutions u blockchain i NFT rad — smart contracts, API-ji i pipelines digitalnih resursa za sigurno rukovanje umjetnošću i NFT+ alate.",
+      "sueep": "Stranica tvrtke za komercijalno čišćenje i farbanje za klijente u građevini i nekretninama — poruke usmjerene na raspored i servisne stranice iz njegovog iskustva.",
+      "resolved-plumbing": "Lokalna stranica vodoinstalaterskih usluga za područje Penrith / Blue Mountains s hitnim CTA, obrascima za upite i jasnom strukturom sadržaja vođenom uslugama.",
+      "dasey-roofing": "Marketinška stranica krovnih specijalista u Aucklandu s jasnom porukom usluge i CTA za ponudu.",
+      "achievetrack": "Sustav otključavanja postignuća za portale tečajeva — događaji prekretnica, značke i testovi za pouzdano uvođenje.",
+      "girafi": "Produktna/marketinška web stranica isporučena kao dio ranijeg freelance i agencijskog web rada.",
+      "talentoso": "Web stranica profesionalnih usluga usmjerena na prezentaciju i generiranje upita.",
+      "cultivo-media": "Stranica orijentirana na blogera / medije iz klijentske isporuke.",
+      "govesta": "Web projekt nekretnina iz ranijeg portfelja — UI usmjeren na nekretnine i backend tokovi s PHP/Laravel.",
+      "beterale": "Sportski orijentirana web stranica iz klijentskog rada, usmjerena na prezentaciju sadržaja i interaktivne front-end dijelove.",
+      "gotdial": "Stranica u stilu poslovnog imenika / oglasa, izgrađena za klijenta, pokrivajući front-end rasporede i PHP značajke.",
+      "qaraad": "Koncept ecommerce izloga i UI iz ranijeg osobnog portfolio showcasea."
+    }
   },
   "projects": {
     "title": "Ostali vrijedni projekti",
@@ -56,5 +134,28 @@
   "footer": {
     "builtBy": "Napravio Nauman Ilyas",
     "designBy": "Dizajn: Brittany Chiang"
+  },
+  "seo": {
+    "description": "Nauman Ilyas softverski je inženjer: gradi pouzdane API-je, sigurne sustave i proizvode koji ostaju uspravni."
+  },
+  "language": "Jezik",
+  "a11y": {
+    "courseLink": "Course Link",
+    "appStoreLink": "Apple App Store Link",
+    "playStoreLink": "Google Play Store Link"
+  },
+  "notFound": {
+    "title": "Stranica nije pronađena",
+    "goHome": "Početna",
+    "helmet": "Stranica nije pronađena"
+  },
+  "archive": {
+    "title": "Arhiva",
+    "subtitle": "Velika lista stvari na kojima sam radio",
+    "year": "Godina",
+    "itemTitle": "Naslov",
+    "madeAt": "Napravljeno u",
+    "builtWith": "Izgrađeno s",
+    "link": "Poveznica"
   }
 }

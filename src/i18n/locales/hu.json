@@ -27,16 +27,94 @@
     "certGdpr": "GDPR és adatfeldolgozás",
     "certPci": "PCI adatbiztonság",
     "certPrivacy": "adatvédelmi alapok",
-    "skillsIntro": "Néhány technológia, amelyekkel mostanában dolgoztam:"
+    "skillsIntro": "Néhány technológia, amelyekkel mostanában dolgoztam:",
+    "p1Now": "és most",
+    "certAnd": "és",
+    "photoAlt": "Nauman Ilyas portréja"
   },
   "jobs": {
-    "title": "Hol dolgoztam"
+    "title": "Hol dolgoztam",
+    "tabsLabel": "Állásfülek",
+    "items": {
+      "convert": {
+        "title": "Szoftvermérnök",
+        "range": "2023. december – jelenleg",
+        "location": "Egyesült Államok (távoli)",
+        "bullets": [
+          "Skálázható RESTful API-kat tervezett és tartott fenn kísérletezéshez, analyticshez és reportinghoz, magas rendelkezésre állással elosztott környezetekben",
+          "Moduláris monolit- és mikroszolgáltatás-architektúrákat tervezett Laravel 11-gyel, leválasztott service rétegekkel, a karbantarthatóságra fókuszálva",
+          "Biztonságos OAuth/JWT hitelesítést épített Laravellel és Node.js-szel, és Stripe-alapú előfizetéses számlázást vezetett be ismétlődő fizetésekhez és csomagfrissítésekhez",
+          "Globális teljesítményt optimalizált Cloudflare és Akamai CDN-ekkel (~25% kisebb API-késleltetés), HIPAA és GDPR adatkezelési gyakorlatok mellett",
+          "API-tesztelést automatizált PHPUnit-tal és pytesttel; hozzájárult AWS Lambda-hoz és konténerizált cloud megoldásokhoz"
+        ]
+      },
+      "soins-karisma": {
+        "title": "Szenior szoftvermérnök",
+        "range": "2022. december – 2023. december",
+        "location": "Kanada (távoli)",
+        "bullets": [
+          "Backend API fejlesztést vezetett Node.js-szel és kliens/admin dashboardokat Reactben egy előfizetéses szépségápolási SaaS-hez a kanadai piacon",
+          "Virtuális foglalási rendszert épített valós idejű ütemezéssel, mobil szinkronnal és fizetésekkel, beleértve a Google Payt, Apple Payt és kártyákat",
+          "Segített egy platformot koncepciótól indulásig eljuttatni, ami hozzájárult $2M finanszírozás megszerzéséhez",
+          "Agile szállítást hajtott Jirával iteratív kiadásokhoz és a termékigényekre adott rugalmas válaszhoz"
+        ]
+      },
+      "techloyce": {
+        "title": "Full-stack fejlesztő",
+        "range": "2022. január – 2022. december",
+        "location": "Lahore, Pakisztán",
+        "bullets": [
+          "Egyedi CRM-integrációkat és fizetésfeldolgozást épített PayPal, Stripe és kapcsolódó szolgáltatókon keresztül, tokenizálással és PCI-DSS-szempontú folyamatokkal",
+          "HIPAA-kompatibilis Laravel rendszereket szállított MVC, Blade és feladatütemezés használatával a megbízható működéshez",
+          "MySQL terheléseket optimalizált és reszponzív felületeket szállított robosztus backend szolgáltatásokkal AWS-en"
+        ]
+      },
+      "coeus-solutions": {
+        "title": "Szoftvermérnök",
+        "range": "2019. augusztus – 2022. január",
+        "location": "Lahore / Berlin",
+        "bullets": [
+          "Biztonságos PHP/Symfony webes élményeket épített hitelesítéssel, munkamenet-kezeléssel, validációval, CRUD-dal és HIPAA-tudatos többfelhasználós hozzáférés-szabályozással",
+          "Nagy teljesítményű RESTful API-kat tervezett és valósított meg tiszta endpointokkal, robosztus auth-tal és optimalizált adatfolyamokkal 10+ ügyfélprojektben",
+          "Kiszervezve a 4ARTechnologieshez blockchain/NFT munkára: smart contracts, API-k és digitális eszköz pipelines",
+          "BDD tesztlefedettséget vezetett be, amely ~70%-kal csökkentette a QA által jelentett hibákat 6 hónap alatt; automatizálást vezetett, amely ~80%-kal vágta a support tickets-t"
+        ]
+      },
+      "creative-repute": {
+        "title": "Fejlesztő",
+        "range": "2020. július – 2021. december",
+        "location": "Részmunkaidő",
+        "bullets": [
+          "Részmunkaidős fejlesztő a Creative Repute-nál körülbelül két évig (2020. júl. 15. – 2021. dec. 27.)",
+          "Ügynökségi ügyfél-webmunkához járult hozzá más mérnöki szerepek mellett ebben az időszakban"
+        ]
+      }
+    }
   },
   "featured": {
     "title": "Néhány dolog, amit építettem",
     "overline": "Kiemelt projekt",
     "loadMore": "Több betöltése",
-    "showLess": "Kevesebb mutatása"
+    "showLess": "Kevesebb mutatása",
+    "learnMore": "Tudj meg többet",
+    "githubLink": "GitHub-link",
+    "externalLink": "Külső link",
+    "projects": {
+      "ekomi": "Ellenőrzött értékelési platform boltoknak és márkáknak — vásárlással hitelesített értékelések, eladói widgetek és kirakat- / Google-integrációk, amelyek összegyűjtik és megjelenítik az ügyfélvisszajelzést.",
+      "archer-wardrobes": "Marketingoldal egy ausztrál beépített gardrób vállalkozásnak — konverzióra fókuszáló landoló oldalak, árajánlat-CTA-k és csiszolt márkabemutató korábbi ügyfél-webmunkából.",
+      "four-art-technologies": "A Coeus Solutions-től kiszervezve blockchain és NFT munkára — smart contracts, API-k és digitális eszköz pipelines a biztonságos művészetkezeléshez és NFT+ eszközökhöz.",
+      "sueep": "Kereskedelmi takarító- és festőcég oldala építőipari és ingatlanügyfeleknek — ütemezésre fókuszáló üzenetek és szolgáltatási oldalak a tapasztalatából.",
+      "resolved-plumbing": "Helyi vízvezeték-szerelő oldal a Penrith / Blue Mountains körzetnek vészhelyzeti CTA-kkal, érdeklődési űrlapokkal és világos, szolgáltatásvezérelt tartalomszerkezettel.",
+      "dasey-roofing": "Aucklandi tetőspecialisták marketingoldala világos szolgáltatási üzenettel és árajánlat-CTA-kkal.",
+      "achievetrack": "Eredményfeloldó rendszer kurzusportálokhoz — mérföldkő-események, jelvények és tesztek a megbízható telepítéshez.",
+      "girafi": "Termék-/marketingweboldal, korábbi freelance és ügynökségi webmunka részeként szállítva.",
+      "talentoso": "Szakmai szolgáltatások weboldala, a bemutatásra és érdeklődés-generálásra fókuszálva.",
+      "cultivo-media": "Blogger- / médiaorientált oldal ügyfélszállításból.",
+      "govesta": "Ingatlan-webprojekt korábbi portfólióból — ingatlanokra fókuszáló UI és backend folyamatok PHP/Laravellel.",
+      "beterale": "Sportorientált weboldal ügyfélmunkából, a tartalombemutatásra és interaktív front-end elemekre fókuszálva.",
+      "gotdial": "Üzleti címtár / listázás stílusú oldal ügyfélszállításhoz, front-end elrendezésekkel és PHP-alapú funkciókkal.",
+      "qaraad": "Ecommerce kirakatkoncepció és UI a korábbi személyes portfólió-bemutatóból."
+    }
   },
   "projects": {
     "title": "Egyéb említésre méltó projektek",
@@ -56,5 +134,28 @@
   "footer": {
     "builtBy": "Készítette: Nauman Ilyas",
     "designBy": "Design: Brittany Chiang"
+  },
+  "seo": {
+    "description": "Nauman Ilyas szoftvermérnök: megbízható API-kat, biztonságos rendszereket és talpon maradó termékeket épít."
+  },
+  "language": "Nyelv",
+  "a11y": {
+    "courseLink": "Course Link",
+    "appStoreLink": "Apple App Store Link",
+    "playStoreLink": "Google Play Store Link"
+  },
+  "notFound": {
+    "title": "Az oldal nem található",
+    "goHome": "Kezdőlap",
+    "helmet": "Az oldal nem található"
+  },
+  "archive": {
+    "title": "Archívum",
+    "subtitle": "Nagy lista a dolgokról, amelyeken dolgoztam",
+    "year": "Év",
+    "itemTitle": "Cím",
+    "madeAt": "Készült",
+    "builtWith": "Építve",
+    "link": "Link"
   }
 }

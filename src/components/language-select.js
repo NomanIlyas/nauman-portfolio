@@ -1,56 +1,347 @@
-import React from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
+import { KEY_CODES } from '@utils';
+import { useOnClickOutside } from '@hooks';
 import { useLanguage } from '../context/LanguageContext';
 import { LOCALE_CODES, LOCALE_NATIVE_NAMES } from '../i18n/loadLocale';
+import { getCopy } from '../i18n/getCopy';
 
-const StyledSelect = styled.select`
-  background-color: var(--navy);
-  color: var(--green);
-  border: 1px solid var(--green);
-  border-radius: var(--border-radius);
-  font-family: var(--font-mono);
-  font-size: var(--fz-xxs);
-  padding: 0.5rem 0.65rem;
-  cursor: pointer;
-  max-width: 11.5rem;
+const Chevron = () => (
+  <svg
+    className="chevron"
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+    focusable="false"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round">
+    <polyline points="6 9 12 15 18 9" />
+  </svg>
+);
 
-  &:hover,
-  &:focus {
-    background-color: var(--green-tint);
-    outline: none;
+const StyledDropdown = styled.div`
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+
+  .trigger {
+    ${({ theme, $variant }) =>
+    $variant === 'menu' ? theme.mixins.bigButton : theme.mixins.smallButton};
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    background-color: transparent;
+    color: var(--green);
+    line-height: 1;
+    white-space: nowrap;
+
+    ${props =>
+    props.$variant === 'menu' &&
+      css`
+        width: 100%;
+        padding: 18px 28px;
+        font-size: var(--fz-sm);
+      `};
+
+    ${props =>
+    props.$variant === 'nav' &&
+      css`
+        margin: 0;
+        font-size: var(--fz-xs);
+      `};
+
+    .code {
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+    }
+
+    .chevron {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+      transition: var(--transition);
+      transform: rotate(${props => (props.$open ? '180deg' : '0deg')});
+    }
   }
 
-  option {
-    background-color: var(--navy);
-    color: var(--lightest-slate);
+  .panel {
+    position: ${props => (props.$variant === 'menu' ? 'absolute' : 'fixed')};
+    z-index: 30;
+    margin: 0;
+    padding: 6px 0;
+    list-style: none;
+    background-color: var(--light-navy);
+    border: 1px solid var(--lightest-navy);
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 30px -15px var(--navy-shadow);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    opacity: 0;
+    transform: translateY(-8px);
+    pointer-events: none;
+    visibility: hidden;
+    transition: var(--transition);
+
+    ${props =>
+    props.$variant === 'nav' &&
+      css`
+        min-width: 12.5rem;
+        max-width: min(16rem, calc(100vw - 24px));
+        max-height: min(360px, calc(100vh - 120px));
+      `};
+
+    ${props =>
+    props.$variant === 'menu' &&
+      css`
+        left: 0;
+        right: 0;
+        top: calc(100% + 10px);
+        width: 100%;
+        max-height: min(40vh, 280px);
+      `};
+
+    ${props =>
+    props.$open &&
+      css`
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+        visibility: visible;
+      `};
+  }
+
+  .option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 10px 16px;
+    border: 0;
+    background: transparent;
+    color: var(--light-slate);
+    font-family: var(--font-mono);
+    font-size: var(--fz-xs);
+    text-align: left;
+    cursor: pointer;
+    transition: var(--transition);
+
+    &:hover,
+    &:focus-visible,
+    &[aria-selected='true'] {
+      color: var(--green);
+      background-color: var(--green-tint);
+      outline: none;
+    }
+
+    &[aria-selected='true']::after {
+      content: '';
+      width: 6px;
+      height: 6px;
+      margin-left: 10px;
+      border-radius: 50%;
+      background-color: var(--green);
+      flex-shrink: 0;
+    }
   }
 `;
 
-const LanguageSelect = ({ id }) => {
-  const { lang, setLang } = useLanguage();
+const LanguageSelect = ({ id, variant, forceClose }) => {
+  const { lang, setLang, t } = useLanguage();
+  const [open, setOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(() => Math.max(0, LOCALE_CODES.indexOf(lang)));
+  const [panelStyle, setPanelStyle] = useState({});
+  const rootRef = useRef(null);
+  const triggerRef = useRef(null);
+  const optionRefs = useRef([]);
+
+  const listId = `${id || 'language'}-listbox`;
+  const selectedIndex = Math.max(0, LOCALE_CODES.indexOf(lang));
+
+  const close = useCallback(() => setOpen(false), []);
+  const openMenu = useCallback(() => {
+    setActiveIndex(Math.max(0, LOCALE_CODES.indexOf(lang)));
+    setOpen(true);
+  }, [lang]);
+
+  useOnClickOutside(rootRef, close);
+
+  useEffect(() => {
+    if (forceClose) {
+      setOpen(false);
+    }
+  }, [forceClose]);
+
+  useEffect(() => {
+    if (!open || variant !== 'nav' || !triggerRef.current) {
+      return undefined;
+    }
+
+    const place = () => {
+      if (typeof window === 'undefined' || !triggerRef.current) {
+        return;
+      }
+      const rect = triggerRef.current.getBoundingClientRect();
+      const right = Math.max(12, window.innerWidth - rect.right);
+      setPanelStyle({
+        top: `${rect.bottom + 10}px`,
+        right: `${right}px`,
+      });
+    };
+
+    place();
+    if (typeof window === 'undefined') {
+      return undefined;
+    }
+    window.addEventListener('resize', place);
+    window.addEventListener('scroll', place, true);
+    return () => {
+      window.removeEventListener('resize', place);
+      window.removeEventListener('scroll', place, true);
+    };
+  }, [open, variant]);
+
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+    const node = optionRefs.current[activeIndex];
+    if (node) {
+      node.focus();
+      node.scrollIntoView({ block: 'nearest' });
+    }
+  }, [open, activeIndex]);
+
+  const choose = index => {
+    const code = LOCALE_CODES[index];
+    if (code) {
+      setLang(code);
+    }
+    setOpen(false);
+    if (triggerRef.current) {
+      triggerRef.current.focus();
+    }
+  };
+
+  const onTriggerKeyDown = event => {
+    const { key } = event;
+    if (key === KEY_CODES.ENTER || key === KEY_CODES.SPACE || key === KEY_CODES.SPACE_IE11) {
+      event.preventDefault();
+      if (open) {
+        close();
+      } else {
+        openMenu();
+      }
+      return;
+    }
+    if (key === KEY_CODES.ARROW_DOWN || key === KEY_CODES.ARROW_DOWN_IE11) {
+      event.preventDefault();
+      openMenu();
+      setActiveIndex(selectedIndex);
+      return;
+    }
+    if (key === KEY_CODES.ARROW_UP || key === KEY_CODES.ARROW_UP_IE11) {
+      event.preventDefault();
+      openMenu();
+      setActiveIndex(selectedIndex);
+    }
+  };
+
+  const onListKeyDown = event => {
+    const { key } = event;
+    if (key === KEY_CODES.ESCAPE || key === KEY_CODES.ESCAPE_IE11) {
+      event.preventDefault();
+      event.stopPropagation();
+      close();
+      if (triggerRef.current) {
+        triggerRef.current.focus();
+      }
+      return;
+    }
+    if (key === KEY_CODES.ARROW_DOWN || key === KEY_CODES.ARROW_DOWN_IE11) {
+      event.preventDefault();
+      setActiveIndex(i => (i + 1) % LOCALE_CODES.length);
+      return;
+    }
+    if (key === KEY_CODES.ARROW_UP || key === KEY_CODES.ARROW_UP_IE11) {
+      event.preventDefault();
+      setActiveIndex(i => (i - 1 + LOCALE_CODES.length) % LOCALE_CODES.length);
+      return;
+    }
+    if (key === KEY_CODES.ENTER || key === KEY_CODES.SPACE || key === KEY_CODES.SPACE_IE11) {
+      event.preventDefault();
+      choose(activeIndex);
+      return;
+    }
+    if (key === KEY_CODES.TAB) {
+      close();
+    }
+  };
+
+  const label = variant === 'menu' ? LOCALE_NATIVE_NAMES[lang] || lang : lang.toUpperCase();
 
   return (
-    <StyledSelect
-      id={id}
-      aria-label="Language"
-      value={lang}
-      onChange={event => setLang(event.target.value)}>
-      {LOCALE_CODES.map(code => (
-        <option key={code} value={code}>
-          {LOCALE_NATIVE_NAMES[code]}
-        </option>
-      ))}
-    </StyledSelect>
+    <StyledDropdown ref={rootRef} $variant={variant} $open={open}>
+      <button
+        ref={triggerRef}
+        type="button"
+        id={id}
+        className="trigger"
+        aria-label={getCopy(t, 'language', 'Language')}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={listId}
+        onClick={() => (open ? close() : openMenu())}
+        onKeyDown={onTriggerKeyDown}>
+        <span className="code">{label}</span>
+        <Chevron />
+      </button>
+
+      <ul
+        id={listId}
+        className="panel"
+        role="listbox"
+        aria-label={getCopy(t, 'language', 'Language')}
+        aria-hidden={!open}
+        style={variant === 'nav' ? panelStyle : undefined}
+        onKeyDown={onListKeyDown}>
+        {LOCALE_CODES.map((code, index) => (
+          <li key={code} role="presentation">
+            <button
+              ref={el => {
+                optionRefs.current[index] = el;
+              }}
+              type="button"
+              className="option"
+              role="option"
+              id={`${listId}-${code}`}
+              aria-selected={code === lang}
+              tabIndex={open && index === activeIndex ? 0 : -1}
+              onClick={() => choose(index)}
+              onMouseEnter={() => setActiveIndex(index)}>
+              {LOCALE_NATIVE_NAMES[code]}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </StyledDropdown>
   );
 };
 
 LanguageSelect.propTypes = {
   id: PropTypes.string,
+  variant: PropTypes.oneOf(['nav', 'menu']),
+  forceClose: PropTypes.bool,
 };
 
 LanguageSelect.defaultProps = {
-  id: undefined,
+  id: 'language',
+  variant: 'nav',
+  forceClose: false,
 };
 
 export default LanguageSelect;

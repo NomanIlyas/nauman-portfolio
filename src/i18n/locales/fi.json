@@ -27,16 +27,94 @@
     "certGdpr": "GDPR ja tietojenkäsittely",
     "certPci": "PCI-tietoturva",
     "certPrivacy": "tietosuojan perusteet",
-    "skillsIntro": "Tässä muutama teknologia, joiden parissa olen työskennellyt viime aikoina:"
+    "skillsIntro": "Tässä muutama teknologia, joiden parissa olen työskennellyt viime aikoina:",
+    "p1Now": "ja juuri nyt",
+    "certAnd": "ja",
+    "photoAlt": "Nauman Ilyasin muotokuva"
   },
   "jobs": {
-    "title": "Missä olen työskennellyt"
+    "title": "Missä olen työskennellyt",
+    "tabsLabel": "Työvalilehdet",
+    "items": {
+      "convert": {
+        "title": "Ohjelmistosuunnittelija",
+        "range": "joulukuu 2023 – nykyinen",
+        "location": "Yhdysvallat (etä)",
+        "bullets": [
+          "Suunnittelin ja ylläpidin skaalautuvia RESTful API:ita kokeiluihin, analytics- ja reporting-järjestelmiin, korkean saatavuuden hajautetuissa ympäristöissä",
+          "Suunnittelin modulaarisen monolitin ja mikropalveluiden arkkitehtuurit Laravel 11:llä, irrotetuilla service-kerroksilla ylläpidettävyys edellä",
+          "Rakensin turvallisen OAuth/JWT-autentikoinnin Laravelilla ja Node.js:llä ja toteutin Stripe-pohjaisen tilauslaskutuksen toistuviin maksuihin ja suunnitelmapäivityksiin",
+          "Optimoin globaalia suorituskykyä Cloudflare- ja Akamai-CDN:illä (~25 % pienempi API-latenssi) ja noudatin HIPAA- ja GDPR-käytäntöjä",
+          "Automatisoin API-testauksen PHPUnitilla ja pytestillä; osallistuin AWS Lambdaan ja kontitettuihin cloud-ratkaisuihin"
+        ]
+      },
+      "soins-karisma": {
+        "title": "Senior-ohjelmistosuunnittelija",
+        "range": "joulukuu 2022 – joulukuu 2023",
+        "location": "Kanada (etä)",
+        "bullets": [
+          "Johdin backend-API-kehitystä Node.js:llä ja asiakas-/ylläpitäjä-dashboardit Reactissa kanadalaiselle tilauspohjaiselle kauneus-SaaS:ille",
+          "Rakensin virtuaalisen varausjärjestelmän reaaliaikaisilla aikatauluilla, mobiilisynkalla ja maksuilla, mukaan lukien Google Pay, Apple Pay ja kortit",
+          "Autoim viemään alustan konseptista julkaisuun, mikä auttoi turvaamaan $2M rahoituksen",
+          "Vedin Agile-toimitusta Jiralla iteratiivisiin julkaisuihin ja joustavaan reagointiin tuotetarpeisiin"
+        ]
+      },
+      "techloyce": {
+        "title": "Full-stack-kehittäjä",
+        "range": "tammikuu 2022 – joulukuu 2022",
+        "location": "Lahore, Pakistan",
+        "bullets": [
+          "Rakensin räätälöidyt CRM-integraatiot ja maksujen käsittelyn PayPalin, Stripen ja liittyvien palveluntarjoajien kanssa, tokenisoinnilla ja PCI-DSS-tietoisilla voilla",
+          "Toimitin HIPAA-yhteensopivia Laravel-järjestelmiä käyttäen MVC:tä, Bladea ja tehtävien ajoitusta luotettavaan toimintaan",
+          "Optimoin MySQL-kuormia ja toimitin responsive-käyttöliittymiä vankoilla backend-palveluilla AWS:ssä"
+        ]
+      },
+      "coeus-solutions": {
+        "title": "Ohjelmistosuunnittelija",
+        "range": "elokuu 2019 – tammikuu 2022",
+        "location": "Lahore / Berliini",
+        "bullets": [
+          "Rakensin turvallisia PHP/Symfony-web-kokemuksia autentikoinnilla, istunnonhallinnalla, validoinnilla, CRUD:lla ja HIPAA-tietoisilla monen käyttäjän käyttöoikeuksilla",
+          "Suunnittelin ja toteutin suorituskykyisiä RESTful API:ita selkeillä endpoint’eilla, vankalla authilla ja optimoiduilla datavirroilla 10+ asiakasprojektissa",
+          "Ulkoistettu 4ARTechnologiesille blockchain/NFT-työhön: smart contracts, API:t ja digitaalisten omaisuuksien pipelines",
+          "Otin käyttöön BDD-testikattavuuden, joka vähensi QA:n raportoimia vikoja ~70 % kuudessa kuukaudessa; johdin automaatiota, joka leikkasi support tickets ~80 %"
+        ]
+      },
+      "creative-repute": {
+        "title": "Kehittäjä",
+        "range": "heinäkuu 2020 – joulukuu 2021",
+        "location": "Osa-aikainen",
+        "bullets": [
+          "Osa-aikainen kehittäjä Creative Reputella noin kaksi vuotta (15. heinä 2020 – 27. joulu 2021)",
+          "Osallistuin toimiston asiakasverkkotyöhön muiden engineering-roolien rinnalla tänä aikana"
+        ]
+      }
+    }
   },
   "featured": {
     "title": "Joitakin rakentamiani asioita",
     "overline": "Esittelyssä",
     "loadMore": "Lataa lisää",
-    "showLess": "Näytä vähemmän"
+    "showLess": "Näytä vähemmän",
+    "learnMore": "Lue lisää",
+    "githubLink": "GitHub-linkki",
+    "externalLink": "Ulkoinen linkki",
+    "projects": {
+      "ekomi": "Vahvistettujen arvostelujen alusta kaupoille ja brändeille — ostolla todennetut arvosanat, myyjäwidgetit ja myymälä- / Google-integraatiot, jotka keräävät ja näyttävät asiakaspalautetta.",
+      "archer-wardrobes": "Markkinointisivusto australialaiselle kiinteiden vaatekaappien yritykselle — konversioon keskittyvät laskeutumissivut, tarjous-CTA:t ja hiottu brändiesittely aiemmasta asiakasverkkotyöstä.",
+      "four-art-technologies": "Ulkoistettu Coeus Solutionsista blockchain- ja NFT-työhön — smart contracts, API:t ja digitaalisten omaisuuksien pipelines turvalliseen taiteen käsittelyyn ja NFT+-työkaluihin.",
+      "sueep": "Kaupallisen siivous- ja maalaustoiminnan sivusto rakennus- ja kiinteistöasiakkaille — aikatauluun keskittyvä viestintä ja palvelusivut hänen kokemuksestaan.",
+      "resolved-plumbing": "Paikallinen putkityösivusto Penrith / Blue Mountains -alueelle hätä-CTA:illa, liidilomakkeilla ja selkeällä palvelulähtöisellä sisältörakenteella.",
+      "dasey-roofing": "Aucklandin kattospecialistien markkinointisivusto selkeällä palveluviestillä ja tarjous-CTA:illa.",
+      "achievetrack": "Saavutusten avausjärjestelmä kurssiportaaleille — virstanpylvästapahtumat, merkit ja testit luotettavaan käyttöönottoon.",
+      "girafi": "Tuote-/markkinointisivusto, toimitettu osana aiempaa freelance- ja toimistoverkkotyötä.",
+      "talentoso": "Ammattipalveluiden sivusto, keskittynyt esittelyyn ja liidien hankintaan.",
+      "cultivo-media": "Blogger- / mediaorientoitunut sivusto asiakastoimituksesta.",
+      "govesta": "Kiinteistöalan verkkoprojekti aiemmasta portfoliosta — kiinteistöihin keskittyvä UI ja backend-virrat PHP/Laravelilla.",
+      "beterale": "Urheiluun orientoitunut sivusto asiakastyöstä, keskittynyt sisällön esittelyyn ja interaktiivisiin front-end-osiin.",
+      "gotdial": "Yrityshakemisto- / ilmoitustyylinen sivusto asiakastoimitukseen, kattaen front-end-asettelut ja PHP-pohjaiset ominaisuudet.",
+      "qaraad": "Ecommerce-myymäläkonsepti ja UI aiemmasta henkilökohtaisesta portfolio-showcase’sta."
+    }
   },
   "projects": {
     "title": "Muita huomionarvoisia projekteja",
@@ -56,5 +134,28 @@
   "footer": {
     "builtBy": "Toteuttanut Nauman Ilyas",
     "designBy": "Suunnittelu: Brittany Chiang"
+  },
+  "seo": {
+    "description": "Nauman Ilyas on ohjelmistosuunnittelija: hän rakentaa luotettavia API-rajapintoja, turvallisia järjestelmiä ja pystyssä pysyviä tuotteita."
+  },
+  "language": "Kieli",
+  "a11y": {
+    "courseLink": "Course Link",
+    "appStoreLink": "Apple App Store Link",
+    "playStoreLink": "Google Play Store Link"
+  },
+  "notFound": {
+    "title": "Sivua ei löydy",
+    "goHome": "Kotiin",
+    "helmet": "Sivua ei löydy"
+  },
+  "archive": {
+    "title": "Arkisto",
+    "subtitle": "Iso lista asioista, joiden parissa olen työskennellyt",
+    "year": "Vuosi",
+    "itemTitle": "Otsikko",
+    "madeAt": "Tehty",
+    "builtWith": "Rakennettu",
+    "link": "Linkki"
   }
 }

@@ -27,16 +27,94 @@
     "certGdpr": "GDPR och databehandling",
     "certPci": "PCI-datasäkerhet",
     "certPrivacy": "integritetsgrunder",
-    "skillsIntro": "Här är några tekniker jag har arbetat med nyligen:"
+    "skillsIntro": "Här är några tekniker jag har arbetat med nyligen:",
+    "p1Now": "och just nu",
+    "certAnd": "och",
+    "photoAlt": "Porträtt av Nauman Ilyas"
   },
   "jobs": {
-    "title": "Var jag har arbetat"
+    "title": "Var jag har arbetat",
+    "tabsLabel": "Jobbflikar",
+    "items": {
+      "convert": {
+        "title": "Mjukvaruingenjör",
+        "range": "december 2023 – nu",
+        "location": "USA (distans)",
+        "bullets": [
+          "Arkitekturerade och underhöll skalbara RESTful API:er för experiment, analytics och reporting med hög tillgänglighet i distribuerade miljöer",
+          "Designade modulära monolit- och mikrotjänstarkitekturer med Laravel 11, med frikopplade service-lager med fokus på underhållbarhet",
+          "Byggde säker OAuth/JWT-autentisering med Laravel och Node.js och införde Stripe-baserad prenumerationsfakturering för återkommande betalningar och planuppgraderingar",
+          "Optimerade global prestanda med Cloudflare- och Akamai-CDN:er (~25 % lägre API-latens) och tillämpade HIPAA- och GDPR-datapraktik",
+          "Automatiserade API-tester med PHPUnit och pytest; bidrog till AWS Lambda och containeriserade cloud-lösningar"
+        ]
+      },
+      "soins-karisma": {
+        "title": "Senior mjukvaruingenjör",
+        "range": "december 2022 – december 2023",
+        "location": "Kanada (distans)",
+        "bullets": [
+          "Ledde backend-API-utveckling med Node.js och klient-/admindashboards i React för ett prenumerationsbaserat beauty-SaaS på den kanadensiska marknaden",
+          "Byggde ett virtuellt bokningssystem med realtidsscheman, mobilsync och betalningar, inklusive Google Pay, Apple Pay och kort",
+          "Hjälpte till att ta en plattform från koncept till lansering, vilket bidrog till att säkra $2M i finansiering",
+          "Drev Agile leverans med Jira för iterativa releaser och adaptiv respons på produktbehov"
+        ]
+      },
+      "techloyce": {
+        "title": "Full-stackutvecklare",
+        "range": "januari 2022 – december 2022",
+        "location": "Lahore, Pakistan",
+        "bullets": [
+          "Byggde skräddarsydda CRM-integrationer och betalningshantering via PayPal, Stripe och relaterade leverantörer, med tokenisering och PCI-DSS-inriktade flöden",
+          "Levererade HIPAA-anpassade Laravel-system med MVC, Blade och uppgiftsplanering för tillförlitlig drift",
+          "Optimerade MySQL-belastningar och levererade responsiva gränssnitt med robusta backend-tjänster på AWS"
+        ]
+      },
+      "coeus-solutions": {
+        "title": "Mjukvaruingenjör",
+        "range": "augusti 2019 – januari 2022",
+        "location": "Lahore / Berlin",
+        "bullets": [
+          "Byggde säkra PHP/Symfony-webbupplevelser med autentisering, sessionshantering, validering, CRUD och HIPAA-medvetna åtkomstkontroller för flera användare",
+          "Designade och implementerade högpresterande RESTful API:er med tydliga endpoints, robust auth och optimerade dataflöden i 10+ kundprojekt",
+          "Outsourcat till 4ARTechnologies för blockchain/NFT-arbete: smart contracts, API:er och pipelines för digitala tillgångar",
+          "Införde BDD-testtäckning som minskade QA-rapporterade defekter med ~70 % på 6 månader; ledde automatisering som skar support tickets med ~80 %"
+        ]
+      },
+      "creative-repute": {
+        "title": "Utvecklare",
+        "range": "juli 2020 – december 2021",
+        "location": "Deltid",
+        "bullets": [
+          "Deltidsutvecklare på Creative Repute i ungefär två år (15 jul 2020 – 27 dec 2021)",
+          "Bidrog till byråns kundwebbarbete vid sidan av andra engineering-roller under den här perioden"
+        ]
+      }
+    }
   },
   "featured": {
     "title": "Några saker jag har byggt",
     "overline": "Utvalt projekt",
     "loadMore": "Ladda mer",
-    "showLess": "Visa mindre"
+    "showLess": "Visa mindre",
+    "learnMore": "Läs mer",
+    "githubLink": "GitHub-länk",
+    "externalLink": "Extern länk",
+    "projects": {
+      "ekomi": "Plattform för verifierade omdömen för butiker och varumärken — köpautentiserade betyg, säljarwidgetar och butiks-/Google-integrationer som samlar in och visar kundfeedback.",
+      "archer-wardrobes": "Marketingsajt för ett australiskt inbyggda-garderober-företag — konverteringsfokuserade landningssidor, offert-CTA:er och en polerad varumärkespresentation från tidigare kundwebbarbete.",
+      "four-art-technologies": "Utlånad från Coeus Solutions till blockchain- och NFT-arbete — smarta kontrakt, API:er och pipelines för digitala tillgångar för säker konsthantering och NFT+-verktyg.",
+      "sueep": "Sajt för ett kommersiellt städ- och måleriföretag för bygg- och fastighetskunder — schemaläggningsfokuserade budskap och servicesidor från hans erfarenhet.",
+      "resolved-plumbing": "Lokal VVS-sajt för Penrith / Blue Mountains med nöd-CTA:er, leadformulär och en tydlig, serviceledd innehållsstruktur.",
+      "dasey-roofing": "Marketingsajt för takspecialister i Auckland med tydliga servicebudskap och offert-CTA:er.",
+      "achievetrack": "System för att låsa upp achievements för kursportaler — milstolpehändelser, badges och tester för tillförlitlig drift.",
+      "girafi": "Produkt-/marketingsajt levererad som del av tidigare freelance- och byråwebbarbete.",
+      "talentoso": "Sajt för professionella tjänster med fokus på presentation och leadgenerering.",
+      "cultivo-media": "Blogger-/medieorienterad sajt från kundleverans.",
+      "govesta": "Fastighetswebbprojekt från tidigare portföljarbete — property-fokuserad UI och backendflöden med PHP/Laravel.",
+      "beterale": "Sportorienterad webbplats från kundarbete, fokuserad på innehållspresentation och interaktiva front-enddelar.",
+      "gotdial": "Företagskatalog-/listingsajt byggd för en kund, med front-endlayouter och PHP-funktioner.",
+      "qaraad": "Ecommerce-butikskoncept och UI från den tidigare personliga portföljvisningen."
+    }
   },
   "projects": {
     "title": "Andra nämnvärda projekt",
@@ -56,5 +134,28 @@
   "footer": {
     "builtBy": "Byggt av Nauman Ilyas",
     "designBy": "Design av Brittany Chiang"
+  },
+  "seo": {
+    "description": "Nauman Ilyas är mjukvaruingenjör: han bygger tillförlitliga API:er, säkra system och produkter som håller sig uppe."
+  },
+  "language": "Språk",
+  "a11y": {
+    "courseLink": "Course Link",
+    "appStoreLink": "Apple App Store Link",
+    "playStoreLink": "Google Play Store Link"
+  },
+  "notFound": {
+    "title": "Sidan hittades inte",
+    "goHome": "Till startsidan",
+    "helmet": "Sidan hittades inte"
+  },
+  "archive": {
+    "title": "Arkiv",
+    "subtitle": "En stor lista över saker jag har arbetat med",
+    "year": "År",
+    "itemTitle": "Titel",
+    "madeAt": "Gjort hos",
+    "builtWith": "Byggt med",
+    "link": "Länk"
   }
 }

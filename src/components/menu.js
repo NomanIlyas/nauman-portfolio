@@ -6,6 +6,7 @@ import { navLinks } from '@config';
 import { KEY_CODES } from '@utils';
 import { useOnClickOutside } from '@hooks';
 import { useLanguage } from '../context/LanguageContext';
+import { getCopy } from '../i18n/getCopy';
 import LanguageSelect from './language-select';
 
 const StyledMenu = styled.div`
@@ -157,16 +158,11 @@ const StyledSidebar = styled.aside`
   }
 
   .lang-switch {
+    position: relative;
     margin-top: 24px;
     width: 100%;
     max-width: 220px;
-
-    select {
-      width: 100%;
-      max-width: none;
-      font-size: var(--fz-sm);
-      padding: 0.75rem 0.85rem;
-    }
+    z-index: 2;
   }
 `;
 
@@ -278,7 +274,7 @@ const Menu = () => {
                 {navLinks.map(({ url, name }, i) => (
                   <li key={i}>
                     <Link to={url} onClick={() => setMenuOpen(false)}>
-                      {t.nav[name] || name}
+                      {getCopy(t, `nav.${name}`, name)}
                     </Link>
                   </li>
                 ))}
@@ -286,11 +282,11 @@ const Menu = () => {
             )}
 
             <a href="/resume.pdf" className="resume-link">
-              {t.resume}
+              {getCopy(t, 'resume', 'Resume')}
             </a>
 
             <div className="lang-switch">
-              <LanguageSelect id="menu-language" />
+              <LanguageSelect id="menu-language" variant="menu" />
             </div>
           </nav>
         </StyledSidebar>

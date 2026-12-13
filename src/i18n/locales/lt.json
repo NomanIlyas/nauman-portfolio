@@ -27,16 +27,94 @@
     "certGdpr": "GDPR ir duomenų tvarkymas",
     "certPci": "PCI duomenų saugumas",
     "certPrivacy": "privatumo pagrindai",
-    "skillsIntro": "Štai kelios technologijos, su kuriomis pastaruoju metu dirbau:"
+    "skillsIntro": "Štai kelios technologijos, su kuriomis pastaruoju metu dirbau:",
+    "p1Now": "ir dabar",
+    "certAnd": "ir",
+    "photoAlt": "Nauman Ilyas portretas"
   },
   "jobs": {
-    "title": "Kur dirbau"
+    "title": "Kur dirbau",
+    "tabsLabel": "Darbo kortelės",
+    "items": {
+      "convert": {
+        "title": "Programinės įrangos inžinierius",
+        "range": "2023 m. gruodis – dabar",
+        "location": "Jungtinės Valstijos (nuotoliniu)",
+        "bullets": [
+          "Projektavau ir prižiūrėjau mastelio keičiamus RESTful API eksperimentams, analitikai ir ataskaitoms, su dideliu prieinamumu paskirstytose aplinkose",
+          "Suprojektavau modulinio monolito ir mikroservisų architektūras su Laravel 11, su atskirtais service sluoksniais, orientuotais į palaikomumą",
+          "Sukučiau saugų OAuth/JWT autentifikavimą su Laravel ir Node.js ir įdiegiau Stripe prenumeratos atsiskaitymą pasikartojantiems mokėjimams ir plano atnaujinimams",
+          "Optimizavau pasaulinį našumą su Cloudflare ir Akamai CDN (~25% mažesnis API delsos laikas) taikydamas HIPAA ir GDPR duomenų tvarkymo praktikas",
+          "Automatizavau API testavimą su PHPUnit ir pytest; prisidėjau prie AWS Lambda ir konteinerizuotų cloud sprendimų"
+        ]
+      },
+      "soins-karisma": {
+        "title": "Vyresnysis programinės įrangos inžinierius",
+        "range": "2022 m. gruodis – 2023 m. gruodis",
+        "location": "Kanada (nuotoliniu)",
+        "bullets": [
+          "Vadovavau backend API kūrimui su Node.js ir kliento/administratoriaus dashboard’ams React aplinkoje prenumeratos grožio paslaugų SaaS Kanados rinkoje",
+          "Sukučiau virtualią rezervacijų sistemą su realaus laiko grafikais, mobiliąja sinchronizacija ir mokėjimais, įskaitant Google Pay, Apple Pay ir korteles",
+          "Padėjau paleisti platformą nuo koncepcijos iki paleidimo, kas prisidėjo prie $2M finansavimo užtikrinimo",
+          "Variau Agile pristatymą su Jira iteratyviems leidimams ir lanksčiam atsakui į produkto poreikius"
+        ]
+      },
+      "techloyce": {
+        "title": "Full-stack programuotojas",
+        "range": "2022 m. sausis – 2022 m. gruodis",
+        "location": "Lahoras, Pakistanas",
+        "bullets": [
+          "Sukučiau pritaikytas CRM integracijas ir mokėjimų apdorojimą per PayPal, Stripe ir susijusius teikėjus, su tokenizacija ir PCI-DSS orientuotais srautais",
+          "Pristačiau HIPAA atitinkančias Laravel sistemas naudojant MVC, Blade ir užduočių planavimą patikimai veiklai",
+          "Optimizavau MySQL apkrovas ir pristačiau responsive sąsajas su tvirtomis backend paslaugomis AWS"
+        ]
+      },
+      "coeus-solutions": {
+        "title": "Programinės įrangos inžinierius",
+        "range": "2019 m. rugpjūtis – 2022 m. sausis",
+        "location": "Lahoras / Berlynas",
+        "bullets": [
+          "Sukučiau saugias PHP/Symfony žiniatinklio patirtis su autentifikavimu, sesijų valdymu, validacija, CRUD ir HIPAA sąmoningomis kelių naudotojų prieigos kontrolėmis",
+          "Suprojektavau ir įgyvendinau didelio našumo RESTful API su aiškiais endpoints, tvirta auth ir optimizuotais duomenų srautais 10+ klientų projektuose",
+          "Išorinta 4ARTechnologies blockchain/NFT darbui: smart contracts, API ir skaitmeninio turto pipelines",
+          "Įvedžiau BDD testų aprėptį, kuri sumažino QA praneštus defektus ~70% per 6 mėnesius; vadovavau automatizavimui, kuris sumažino support tickets ~80%"
+        ]
+      },
+      "creative-repute": {
+        "title": "Programuotojas",
+        "range": "2020 m. liepa – 2021 m. gruodis",
+        "location": "Ne visą darbo dieną",
+        "bullets": [
+          "Ne visos darbo dienos programuotojas Creative Repute apie dvejus metus (2020 m. liep. 15 d. – 2021 m. gruod. 27 d.)",
+          "Prisidėjau prie agentūros klientų žiniatinklio darbų kartu su kitais inžinerijos vaidmenimis šiuo laikotarpiu"
+        ]
+      }
+    }
   },
   "featured": {
     "title": "Keletas dalykų, kuriuos pastačiau",
     "overline": "Išskirtinis projektas",
     "loadMore": "Įkelti daugiau",
-    "showLess": "Rodyti mažiau"
+    "showLess": "Rodyti mažiau",
+    "learnMore": "Sužinoti daugiau",
+    "githubLink": "GitHub nuoroda",
+    "externalLink": "Išorinė nuoroda",
+    "projects": {
+      "ekomi": "Patvirtintų atsiliepimų platforma parduotuvėms ir prekių ženklams — pirkimu patvirtinti įvertinimai, pardavėjo valdikliai ir vitrinos / Google integracijos, kurios renka ir rodo klientų atsiliepimus.",
+      "archer-wardrobes": "Rinkodaros svetainė Australijos įmontuojamų spintų verslui — konversijai skirtos nukreipimo puslapiai, pasiūlymo CTA ir kruopšti prekės ženklo prezentacija iš ankstesnio kliento žiniatinklio darbo.",
+      "four-art-technologies": "Išorinta iš Coeus Solutions į blockchain ir NFT darbą — smart contracts, API ir skaitmeninio turto pipelines saugiam meno tvarkymui ir NFT+ įrankiams.",
+      "sueep": "Komercinio valymo ir dažymo įmonės svetainė statybos ir nekilnojamojo turto klientams — į tvarkaraštį orientuotos žinutės ir paslaugų puslapiai iš jo patirties.",
+      "resolved-plumbing": "Vietinė santechnikos paslaugų svetainė Penrith / Blue Mountains rajonui su avariniais CTA, užklausų formomis ir aiškia, paslaugomis paremta turinio struktūra.",
+      "dasey-roofing": "Auckland stogų specialistų rinkodaros svetainė su aiškia paslaugų žinute ir pasiūlymo CTA.",
+      "achievetrack": "Pasiekimų atrakinimo sistema kursų portalams — etapo įvykiai, ženkleliai ir testai patikimam diegimui.",
+      "girafi": "Produkto / rinkodaros svetainė, pristatyta kaip ankstesnio freelance ir agentūros žiniatinklio darbo dalis.",
+      "talentoso": "Profesionalių paslaugų svetainė, orientuota į pristatymą ir užklausų generavimą.",
+      "cultivo-media": "Tinklaraštininkui / medijai orientuota svetainė iš kliento pristatymo.",
+      "govesta": "Nekilnojamojo turto žiniatinklio projektas iš ankstesnio portfolio — į objektus orientuota UI ir backend srautai su PHP/Laravel.",
+      "beterale": "Sporto orientuota svetainė iš kliento darbo, sutelkta į turinio pristatymą ir interaktyvias front-end dalis.",
+      "gotdial": "Verslo katalogo / skelbimų stiliaus svetainė, sukurta klientui, apimanti front-end išdėstymus ir PHP funkcijas.",
+      "qaraad": "Ecommerce vitrinos koncepcija ir UI iš ankstesnio asmeninio portfolio showcase."
+    }
   },
   "projects": {
     "title": "Kiti verti dėmesio projektai",
@@ -56,5 +134,28 @@
   "footer": {
     "builtBy": "Sukūrė Nauman Ilyas",
     "designBy": "Dizainas: Brittany Chiang"
+  },
+  "seo": {
+    "description": "Nauman Ilyas yra programinės įrangos inžinierius: kuria patikimus API, saugias sistemas ir produktus, kurie išlieka."
+  },
+  "language": "Kalba",
+  "a11y": {
+    "courseLink": "Course Link",
+    "appStoreLink": "Apple App Store Link",
+    "playStoreLink": "Google Play Store Link"
+  },
+  "notFound": {
+    "title": "Puslapis nerastas",
+    "goHome": "Į pradžią",
+    "helmet": "Puslapis nerastas"
+  },
+  "archive": {
+    "title": "Archyvas",
+    "subtitle": "Didelis sąrašas dalykų, prie kurių dirbau",
+    "year": "Metai",
+    "itemTitle": "Pavadinimas",
+    "madeAt": "Sukurta",
+    "builtWith": "Sukurta su",
+    "link": "Nuoroda"
   }
 }

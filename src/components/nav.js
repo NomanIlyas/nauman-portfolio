@@ -9,6 +9,7 @@ import { useScrollDirection, usePrefersReducedMotion } from '@hooks';
 import { Menu } from '@components';
 import { IconLogo, IconHex } from '@components/icons';
 import { useLanguage } from '../context/LanguageContext';
+import { getCopy } from '../i18n/getCopy';
 import LanguageSelect from './language-select';
 
 const StyledHeader = styled.header`
@@ -24,6 +25,7 @@ const StyledHeader = styled.header`
   pointer-events: auto !important;
   user-select: auto !important;
   backdrop-filter: blur(10px);
+  overflow: visible;
   transition: var(--transition);
 
   @media (max-width: 1080px) {
@@ -151,10 +153,17 @@ const StyledLinks = styled.div`
     font-size: var(--fz-xs);
   }
 
+  .header-actions {
+    display: flex;
+    align-items: center;
+  }
+
   .lang-switch {
     display: inline-flex;
     align-items: center;
     margin-left: 15px;
+    position: relative;
+    z-index: 13;
   }
 `;
 
@@ -216,13 +225,15 @@ const Nav = ({ isHome }) => {
 
   const ResumeLink = (
     <a className="resume-button" href="/resume.pdf" target="_blank" rel="noopener noreferrer">
-      {t.resume}
+      {getCopy(t, 'resume', 'Resume')}
     </a>
   );
 
+  const headerHidden = scrollDirection === 'down' && !scrolledToTop;
+
   const LangSwitch = (
     <div className="lang-switch">
-      <LanguageSelect id="nav-language" />
+      <LanguageSelect id="nav-language" variant="nav" forceClose={headerHidden} />
     </div>
   );
 
@@ -238,11 +249,11 @@ const Nav = ({ isHome }) => {
                 {navLinks &&
                   navLinks.map(({ url, name }, i) => (
                     <li key={i}>
-                      <Link to={url}>{t.nav[name] || name}</Link>
+                      <Link to={url}>{getCopy(t, `nav.${name}`, name)}</Link>
                     </li>
                   ))}
               </ol>
-              <div>
+              <div className="header-actions">
                 {ResumeLink}
                 {LangSwitch}
               </div>
@@ -268,7 +279,7 @@ const Nav = ({ isHome }) => {
                     navLinks.map(({ url, name }, i) => (
                       <CSSTransition key={i} classNames={fadeDownClass} timeout={timeout}>
                         <li key={i} style={{ transitionDelay: `${isHome ? i * 100 : 0}ms` }}>
-                          <Link to={url}>{t.nav[name] || name}</Link>
+                          <Link to={url}>{getCopy(t, `nav.${name}`, name)}</Link>
                         </li>
                       </CSSTransition>
                     ))}
@@ -278,7 +289,9 @@ const Nav = ({ isHome }) => {
               <TransitionGroup component={null}>
                 {isMounted && (
                   <CSSTransition classNames={fadeDownClass} timeout={timeout}>
-                    <div style={{ transitionDelay: `${isHome ? navLinks.length * 100 : 0}ms` }}>
+                    <div
+                      className="header-actions"
+                      style={{ transitionDelay: `${isHome ? navLinks.length * 100 : 0}ms` }}>
                       {ResumeLink}
                       {LangSwitch}
                     </div>

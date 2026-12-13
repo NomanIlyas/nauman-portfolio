@@ -27,16 +27,94 @@
     "certGdpr": "GDPR en gegevensverwerking",
     "certPci": "PCI-databeveiliging",
     "certPrivacy": "privacy essentials",
-    "skillsIntro": "Dit zijn een paar technologieën waar ik recent mee heb gewerkt:"
+    "skillsIntro": "Dit zijn een paar technologieën waar ik recent mee heb gewerkt:",
+    "p1Now": "en nu",
+    "certAnd": "en",
+    "photoAlt": "Portret van Nauman Ilyas"
   },
   "jobs": {
-    "title": "Waar ik heb gewerkt"
+    "title": "Waar ik heb gewerkt",
+    "tabsLabel": "Jobtabs",
+    "items": {
+      "convert": {
+        "title": "Software engineer",
+        "range": "december 2023 – heden",
+        "location": "Verenigde Staten (remote)",
+        "bullets": [
+          "Schaalbare RESTful API’s ontworpen en onderhouden voor experimenten, analytics en reporting, met hoge beschikbaarheid in gedistribueerde omgevingen",
+          "Modulaire monolit- en microservices-architecturen ontworpen met Laravel 11, met ontkoppelde service-lagen gericht op onderhoudbaarheid",
+          "Veilige OAuth/JWT-authenticatie gebouwd met Laravel en Node.js, en Stripe-gebaseerde abonnementsfacturatie ingevoerd voor terugkerende betalingen en plan-upgrades",
+          "Globale performance geoptimaliseerd met Cloudflare- en Akamai-CDN’s (~25% lagere API-latentie) met HIPAA- en GDPR-datapraktijken",
+          "API-tests geautomatiseerd met PHPUnit en pytest; bijgedragen aan AWS Lambda en containerized cloud-oplossingen"
+        ]
+      },
+      "soins-karisma": {
+        "title": "Senior software engineer",
+        "range": "december 2022 – december 2023",
+        "location": "Canada (remote)",
+        "bullets": [
+          "Backend-API-ontwikkeling geleid met Node.js en client-/admin-dashboards in React voor een abonnements-SaaS in beauty op de Canadese markt",
+          "Virtueel boekingssysteem gebouwd met real-time schema’s, mobiele sync en betalingen, inclusief Google Pay, Apple Pay en kaarten",
+          "Helpen een platform van concept tot launch te brengen, wat bijdroeg aan $2M financiering",
+          "Agile delivery gedreven met Jira voor iteratieve releases en adaptieve reactie op productbehoeften"
+        ]
+      },
+      "techloyce": {
+        "title": "Full-stack developer",
+        "range": "januari 2022 – december 2022",
+        "location": "Lahore, Pakistan",
+        "bullets": [
+          "Maatwerk CRM-integraties en betalingsverwerking gebouwd via PayPal, Stripe en gerelateerde providers, met tokenisatie en PCI-DSS-gerichte flows",
+          "HIPAA-conforme Laravel-systemen geleverd met MVC, Blade en taakplanning voor betrouwbare operaties",
+          "MySQL-workloads geoptimaliseerd en responsive interfaces geleverd met stevige backend-services op AWS"
+        ]
+      },
+      "coeus-solutions": {
+        "title": "Software engineer",
+        "range": "augustus 2019 – januari 2022",
+        "location": "Lahore / Berlijn",
+        "bullets": [
+          "Veilige PHP/Symfony-webervaringen gebouwd met authenticatie, sessiebeheer, validatie, CRUD en HIPAA-bewuste toegangsrechten voor meerdere gebruikers",
+          "Hoogperformante RESTful API’s ontworpen en geïmplementeerd met duidelijke endpoints, robuuste auth en geoptimaliseerde datastromen in 10+ klantprojecten",
+          "Uitbesteed aan 4ARTechnologies voor blockchain/NFT-werk: smart contracts, API’s en pipelines voor digitale assets",
+          "BDD-testdekking ingevoerd die QA-gemelde defecten in 6 maanden met ~70% verlaagde; automatisering geleid die support tickets met ~80% sneed"
+        ]
+      },
+      "creative-repute": {
+        "title": "Developer",
+        "range": "juli 2020 – december 2021",
+        "location": "Parttime",
+        "bullets": [
+          "Parttime developer bij Creative Repute gedurende ongeveer twee jaar (15 jul 2020 – 27 dec 2021)",
+          "Bijgedragen aan agency-klantwebwerk naast andere engineeringrollen in deze periode"
+        ]
+      }
+    }
   },
   "featured": {
     "title": "Dingen die ik heb gebouwd",
     "overline": "Uitgelicht project",
     "loadMore": "Meer laden",
-    "showLess": "Minder tonen"
+    "showLess": "Minder tonen",
+    "learnMore": "Meer laden",
+    "githubLink": "GitHub-link",
+    "externalLink": "Externe link",
+    "projects": {
+      "ekomi": "Platform voor geverifieerde reviews voor shops en merken — aankoop-geverifieerde scores, verkoperswidgets en winkel-/Google-integraties die klantervaringen verzamelen en tonen.",
+      "archer-wardrobes": "Marketingsite voor een Australisch inbouwkastenbedrijf — conversiegerichte landingspagina’s, offerte-CTA’s en een verzorgde merkpresentatie uit eerder klantwerk.",
+      "four-art-technologies": "Uitbesteed vanuit Coeus Solutions naar blockchain- en NFT-werk — smart contracts, API’s en pipelines voor digitale assets voor veilige kunstafhandeling en NFT+-tooling.",
+      "sueep": "Site van een commercieel schoonmaak- en schildersbedrijf voor bouw- en vastgoedklanten — planningsgerichte boodschappen en servicepagina’s uit zijn ervaring.",
+      "resolved-plumbing": "Lokale loodgieterssite voor de regio Penrith / Blue Mountains, met nood-CTA’s, leadformulieren en een duidelijke, servicegerichte contentstructuur.",
+      "dasey-roofing": "Marketingsite van dakdekkers in Auckland, met duidelijke serviceboodschappen en offerte-CTA’s.",
+      "achievetrack": "Achievement-ontgrendelingssysteem voor cursusportals — mijlpaalevents, badges en tests voor betrouwbare deployment.",
+      "girafi": "Product-/marketingsite geleverd als onderdeel van eerder freelance- en agency-webwerk.",
+      "talentoso": "Site voor professionele diensten gericht op presentatie en leadgeneratie.",
+      "cultivo-media": "Blogger-/mediagerichte site uit klantlevering.",
+      "govesta": "Vastgoedwebproject uit eerder portfoliowerk — property-gerichte UI en backendflows met PHP/Laravel.",
+      "beterale": "Sportgerichte website uit klantwerk, gericht op contentpresentatie en interactieve front-endstukken.",
+      "gotdial": "Bedrijvengids-/listingsite gebouwd voor een klant, met front-endlayouts en PHP-functies.",
+      "qaraad": "Ecommerce-storefrontconcept en UI uit de eerdere persoonlijke portfolioshowcase."
+    }
   },
   "projects": {
     "title": "Andere noemenswaardige projecten",
@@ -56,5 +134,28 @@
   "footer": {
     "builtBy": "Gebouwd door Nauman Ilyas",
     "designBy": "Design door Brittany Chiang"
+  },
+  "seo": {
+    "description": "Nauman Ilyas is software engineer: hij bouwt betrouwbare API’s, veilige systemen en producten die blijven draaien."
+  },
+  "language": "Taal",
+  "a11y": {
+    "courseLink": "Course Link",
+    "appStoreLink": "Apple App Store Link",
+    "playStoreLink": "Google Play Store Link"
+  },
+  "notFound": {
+    "title": "Pagina niet gevonden",
+    "goHome": "Naar home",
+    "helmet": "Pagina niet gevonden"
+  },
+  "archive": {
+    "title": "Archief",
+    "subtitle": "Een grote lijst van dingen waar ik aan heb gewerkt",
+    "year": "Jaar",
+    "itemTitle": "Titel",
+    "madeAt": "Gemaakt bij",
+    "builtWith": "Gebouwd met",
+    "link": "Link"
   }
 }

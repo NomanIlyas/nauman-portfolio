@@ -27,16 +27,94 @@
     "certGdpr": "GDPR u pproċessar tad-data",
     "certPci": "sigurtà tad-data PCI",
     "certPrivacy": "bażi tal-privatezza",
-    "skillsIntro": "Hawn xi teknoloġiji li ħdimt magħhom dan l-aħħar:"
+    "skillsIntro": "Hawn xi teknoloġiji li ħdimt magħhom dan l-aħħar:",
+    "p1Now": "u bħalissa",
+    "certAnd": "u",
+    "photoAlt": "Ritratt ta’ Nauman Ilyas"
   },
   "jobs": {
-    "title": "Fejn ħdimt"
+    "title": "Fejn ħdimt",
+    "tabsLabel": "Tabs tax-xogħol",
+    "items": {
+      "convert": {
+        "title": "Inġinier tas-softwer",
+        "range": "Diċembru 2023 – preżent",
+        "location": "Stati Uniti (remote)",
+        "bullets": [
+          "Fassalt u żammejt RESTful API skalabbli għall-esperimentazzjoni, analytics u reporting, b’disponibbiltà għolja f’ambjenti distribwiti",
+          "Fassalt arkitetturi ta’ monolit modulari u microservices b’Laravel 11, b’saffi ta’ service diżakkoppjati iffukati fuq il-manutenzjoni",
+          "Bnejt awtentikazzjoni OAuth/JWT sigura b’Laravel u Node.js, u implimentajt billing ta’ abbonament b’Stripe għal ħlasijiet rikorrenti u upgrades tal-pjan",
+          "Ottimizzajt il-prestazzjoni globali b’CDN ta’ Cloudflare u Akamai (~25% inqas latency tal-API) filwaqt li infurzajt prattiċi HIPAA u GDPR",
+          "Awtomatizzajt l-ittestjar tal-API b’PHPUnit u pytest; kkontribwejt għal AWS Lambda u soluzzjonijiet cloud f’kontenituri"
+        ]
+      },
+      "soins-karisma": {
+        "title": "Inġinier tas-softwer anzjan",
+        "range": "Diċembru 2022 – Diċembru 2023",
+        "location": "Kanada (remote)",
+        "bullets": [
+          "Mexxejt l-iżvilupp ta’ backend API b’Node.js u dashboards tal-klijent/admin fi React għal SaaS tas-servizzi tas-sbuħija b’abbonament fis-suq Kanadiż",
+          "Bnejt sistema ta’ booking virtwali b’skedji f’ħin reali, sinkronizzazzjoni mobbli u ħlasijiet inklużi Google Pay, Apple Pay u karti",
+          "Għent inwassal pjattaforma mill-kunċett sal-launch li kkontribwiet biex jiġi żgurat finanzjament ta’ $2M",
+          "Mexxejt kunsinna Agile b’Jira għal rilaxxi iterattivi u risposta adattiva għall-ħtiġijiet tal-prodott"
+        ]
+      },
+      "techloyce": {
+        "title": "Żviluppatur full-stack",
+        "range": "Jannar 2022 – Diċembru 2022",
+        "location": "Lahore, Pakistan",
+        "bullets": [
+          "Bnejt integrazzjonijiet CRM personalizzati u pproċessar ta’ ħlasijiet fuq PayPal, Stripe u fornituri relatati, b’tokenizzazzjoni u flows orjentati lejn PCI-DSS",
+          "Wassalt sistemi Laravel konformi mal-HIPAA bl-użu ta’ MVC, Blade u skedar tal-kompiti għal operazzjonijiet affidabbli",
+          "Ottimizzajt tagħbijiet MySQL u wassalt interfaces responsive b’servizzi backend sodi fuq AWS"
+        ]
+      },
+      "coeus-solutions": {
+        "title": "Inġinier tas-softwer",
+        "range": "Awwissu 2019 – Jannar 2022",
+        "location": "Lahore / Berlin",
+        "bullets": [
+          "Bnejt esperjenzi web PHP/Symfony siguri b’awtentikazzjoni, ġestjoni tas-sessjonijiet, validazzjoni, CRUD, u kontrolli ta’ aċċess multi-utent konxji tal-HIPAA",
+          "Fassalt u implimentajt RESTful API ta’ prestazzjoni għolja b’endpoints ċari, auth robusta u flussi tad-data ottimizzati fuq 10+ proġetti tal-klijenti",
+          "Outsourced lil 4ARTechnologies għal xogħol blockchain/NFT: smart contracts, API u pipelines ta’ assi diġitali",
+          "Introduċejt kopertura ta’ testijiet BDD li naqqset id-difetti rrappurtati mill-QA b’madwar 70% f’6 xhur; mexxejt awtomazzjoni li qatgħet support tickets b’madwar 80%"
+        ]
+      },
+      "creative-repute": {
+        "title": "Żviluppatur",
+        "range": "Lulju 2020 – Diċembru 2021",
+        "location": "Part-time",
+        "bullets": [
+          "Żviluppatur part-time f’Creative Repute għal madwar sentejn (15 Jul 2020 – 27 Diċ 2021)",
+          "Kkontribwejt għal xogħol web tal-klijenti tal-aġenzija flimkien ma’ rwoli oħra ta’ inġinerija f’dan il-perjodu"
+        ]
+      }
+    }
   },
   "featured": {
     "title": "Xi affarijiet li bnejt",
     "overline": "Proġett dehru",
     "loadMore": "Tagħbija aktar",
-    "showLess": "Uri inqas"
+    "showLess": "Uri inqas",
+    "learnMore": "Sir af aktar",
+    "githubLink": "Link GitHub",
+    "externalLink": "Link estern",
+    "projects": {
+      "ekomi": "Pjattaforma ta’ reviżjonijiet verifikati għal ħwienet u brands — ratings awtentikati b’xiri, widgets tal-bejjiegħ, u integrazzjonijiet tal-ħanut / Google li jiġbru u juru feedback tal-klijenti.",
+      "archer-wardrobes": "Sit ta’ marketing għal negozju Awstraljan ta’ wardrobes mibnija ġewwa — landing pages iffukati fuq konverżjoni, CTAs ta’ kwotazzjoni, u preżentazzjoni tal-brand illustrata minn xogħol web tal-klijent aktar kmieni.",
+      "four-art-technologies": "Outsourced minn Coeus Solutions f’xogħol blockchain u NFT — smart contracts, API, u pipelines ta’ assi diġitali għal immaniġġjar sigur tal-arti u għodod NFT+.",
+      "sueep": "Sit ta’ kumpanija ta’ tindif u pittura kummerċjali għal klijenti tal-kostruzzjoni u l-proprjetà — messaġġi ffukati fuq l-iskedar u paġni ta’ servizz mill-esperjenza tiegħu.",
+      "resolved-plumbing": "Sit lokali ta’ servizz tal-plaming għaż-żona Penrith / Blue Mountains b’CTAs ta’ emerġenza, formoli għall-kaptazzjoni ta’ leads, u struttura ta’ kontenut ċara mmexxija mis-servizz.",
+      "dasey-roofing": "Sit ta’ marketing ta’ speċjalisti tas-saqaf f’Auckland b’messaġġ ċar tas-servizz u CTAs ta’ kwotazzjoni.",
+      "achievetrack": "Sistema ta’ ftuħ ta’ kisbiet għal portali tal-korsijiet — avvenimenti ta’ milestone, badges, u testijiet għal deployment affidabbli.",
+      "girafi": "Sit ta’ prodott/marketing ikkunsinnat bħala parti minn xogħol web freelance u ta’ aġenzija aktar kmieni.",
+      "talentoso": "Sit ta’ servizzi professjonali ffukat fuq il-preżentazzjoni u l-ġenerazzjoni ta’ leads.",
+      "cultivo-media": "Sit orjentat lejn blogger / midja mix-xogħol ta’ kunsinna lill-klijent.",
+      "govesta": "Proġett web tal-proprjetà minn portfolio aktar kmieni — UI ffukata fuq il-proprjetà u flussi backend b’PHP/Laravel.",
+      "beterale": "Sit web orjentat lejn l-isport mix-xogħol tal-klijent, iffukat fuq il-preżentazzjoni tal-kontenut u biċċiet interattivi tal-front-end.",
+      "gotdial": "Sit stil direttorju tan-negozju / listing mibni għall-klijent, li jkopri layouts tal-front-end u karatteristiċi PHP.",
+      "qaraad": "Kunċett ta’ ħanut ecommerce u UI mill-showcase tal-portfolio personali aktar kmieni."
+    }
   },
   "projects": {
     "title": "Proġetti oħra notevoli",
@@ -56,5 +134,28 @@
   "footer": {
     "builtBy": "Mibni minn Nauman Ilyas",
     "designBy": "Disinn minn Brittany Chiang"
+  },
+  "seo": {
+    "description": "Nauman Ilyas huwa inġinier tas-softwer: jibni APIs affidabbli, sistemi siguri, u prodotti li jibqgħu wieqfa."
+  },
+  "language": "Lingwa",
+  "a11y": {
+    "courseLink": "Course Link",
+    "appStoreLink": "Apple App Store Link",
+    "playStoreLink": "Google Play Store Link"
+  },
+  "notFound": {
+    "title": "Il-paġna ma nstabitx",
+    "goHome": "Mur id-dar",
+    "helmet": "Il-paġna ma nstabitx"
+  },
+  "archive": {
+    "title": "Arkivju",
+    "subtitle": "Lista kbira ta’ affarijiet li ħdimt fuqhom",
+    "year": "Sena",
+    "itemTitle": "Titlu",
+    "madeAt": "Magħmul għand",
+    "builtWith": "Mibni b’",
+    "link": "Link"
   }
 }

@@ -1,4 +1,5 @@
 ---
+jobId: 'soins-karisma'
 date: '2022-12-01'
 title: 'Senior Software Engineer'
 company: 'Soins Karismä'

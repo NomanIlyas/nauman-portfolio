@@ -27,16 +27,94 @@
     "certGdpr": "GDPR ja andmetöötlus",
     "certPci": "PCI andmeturve",
     "certPrivacy": "privaatsuse alused",
-    "skillsIntro": "Siin on mõned tehnoloogiad, millega olen hiljuti töötanud:"
+    "skillsIntro": "Siin on mõned tehnoloogiad, millega olen hiljuti töötanud:",
+    "p1Now": "ja praegu",
+    "certAnd": "ja",
+    "photoAlt": "Nauman Ilyasi portree"
   },
   "jobs": {
-    "title": "Kus olen töötanud"
+    "title": "Kus olen töötanud",
+    "tabsLabel": "Töökaardid",
+    "items": {
+      "convert": {
+        "title": "Tarkvarainsener",
+        "range": "detsember 2023 – praegu",
+        "location": "Ameerika Ühendriigid (kaugtöö)",
+        "bullets": [
+          "Arhitektuurisin ja hooldasin skaleeritavaid RESTful API-sid katsetuste, analytics’i ja aruandluse jaoks, kõrge kättesaadavusega hajutatud keskkondades",
+          "Kujundasin modulaarse monoliidi ja mikroteenuste arhitektuurid Laravel 11-ga, lahti seotud service-kihtidega, keskendudes hooldatavusele",
+          "Ehitasin turvalise OAuth/JWT autentimise Laravel’i ja Node.js-iga ning rakendasin Stripe’i-põhise tellimuste arveldamise korduvate maksete ja plaani uuenduste jaoks",
+          "Optimeerisin globaalset jõudlust Cloudflare’i ja Akamai CDN-idega (~25% väiksem API latentsus) ning rakendasin HIPAA ja GDPR andmetöötlustavasid",
+          "Automatiseerisin API testimist PHPUnit’i ja pytest’iga; panustasin AWS Lambda’sse ja konteinerdatud cloud lahendustesse"
+        ]
+      },
+      "soins-karisma": {
+        "title": "Vanem tarkvarainsener",
+        "range": "detsember 2022 – detsember 2023",
+        "location": "Kanada (kaugtöö)",
+        "bullets": [
+          "Juhtisin backend API arendust Node.js-iga ning kliendi/admini dashboard’e React’is Kanada turu tellimuspõhise iluteenuste SaaS-i jaoks",
+          "Ehitasin virtuaalse broneerimissüsteemi reaalajas graafikute, mobiilisünkrooni ja maksetega, sh Google Pay, Apple Pay ja kaardid",
+          "Aitasin viia platvormi kontseptsioonist turule, mis aitas kindlustada $2M rahastust",
+          "Vedasin Agile tarnet Jira’ga iteratiivsete väljalasete ja paindliku reageerimise jaoks toote vajadustele"
+        ]
+      },
+      "techloyce": {
+        "title": "Full-stack arendaja",
+        "range": "jaanuar 2022 – detsember 2022",
+        "location": "Lahore, Pakistan",
+        "bullets": [
+          "Ehitasin kohandatud CRM-integratsioonid ja maksete töötluse PayPal’i, Stripe’i ja seotud teenusepakkujate kaudu, tokeniseerimise ja PCI-DSS-le mõeldud voogudega",
+          "Tarnisin HIPAA-nõuetele vastavad Laravel süsteemid, kasutades MVC-d, Blade’i ja tööde ajastamist usaldusväärseks tööks",
+          "Optimeerisin MySQL koormusi ja tarnisin responsive liidesed koos kindlate backend teenustega AWS-is"
+        ]
+      },
+      "coeus-solutions": {
+        "title": "Tarkvarainsener",
+        "range": "august 2019 – jaanuar 2022",
+        "location": "Lahore / Berliin",
+        "bullets": [
+          "Ehitasin turvalisi PHP/Symfony veebikogemusi autentimise, sessioonihalduse, valideerimise, CRUD-i ja HIPAA-teadlike mitme kasutaja juurdepääsukontrollidega",
+          "Kujundasin ja rakendasin kõrge jõudlusega RESTful API-sid selgete endpoint’ide, tugeva auth’i ja optimeeritud andmevoogudega 10+ kliendiprojektis",
+          "Allhangitud 4ARTechnologies’ile blockchain/NFT tööks: smart contracts, API-d ja digitaalsete varade pipelines",
+          "Tõin sisse BDD testkatvuse, mis vähendas QA-teatatud vigu ~70% 6 kuu jooksul; vedasin automatiseerimist, mis vähendas support tickets ~80%"
+        ]
+      },
+      "creative-repute": {
+        "title": "Arendaja",
+        "range": "juuli 2020 – detsember 2021",
+        "location": "Osaline tööaeg",
+        "bullets": [
+          "Osalise tööajaga arendaja Creative Repute’s umbes kaks aastat (15. juuli 2020 – 27. dets 2021)",
+          "Panustasin agentuuri kliendi veebitöösse koos teiste insenerirollidega sel perioodil"
+        ]
+      }
+    }
   },
   "featured": {
     "title": "Mõned asjad, mida olen ehitanud",
     "overline": "Esiletõstetud projekt",
     "loadMore": "Laadi rohkem",
-    "showLess": "Näita vähem"
+    "showLess": "Näita vähem",
+    "learnMore": "Loe edasi",
+    "githubLink": "GitHubi link",
+    "externalLink": "Väline link",
+    "projects": {
+      "ekomi": "Kinnitatud arvustuste platvorm poodidele ja brändidele — ostuga kinnitatud hinnangud, müüja vidinad ning vitriini / Google integratsioonid, mis koguvad ja kuvavad kliendi tagasisidet.",
+      "archer-wardrobes": "Turundussait Austraalia sisseehitatud garderoobide ettevõttele — konversioonile suunatud maandumislehed, hinnapäringu CTA-d ja viimistletud brändiesitlus varasemast kliendi veebitööst.",
+      "four-art-technologies": "Allhangitud Coeus Solutions’ist blockchaini ja NFT tööks — smart contracts, API-d ja digitaalse vara pipelines turvaliseks kunstikäsitluseks ja NFT+ tööriistad.",
+      "sueep": "Äripindade koristuse ja värvimise ettevõtte sait ehitus- ja kinnisvaraklientidele — ajakavale keskendunud sõnumid ja teenuselehed tema kogemusest.",
+      "resolved-plumbing": "Kohalik torutööde sait Penrith / Blue Mountains piirkonnale, avarii CTA-de, päringuvormide ja selge teenusepõhise sisustruktuuriga.",
+      "dasey-roofing": "Aucklandi katusespetsialistide turundussait selge teenusesõnumi ja hinnapäringu CTA-dega.",
+      "achievetrack": "Saavutuste avamise süsteem kursuste portaalidele — verstapostisündmused, märgid ja testid usaldusväärseks juurutamiseks.",
+      "girafi": "Toote-/turundusveebisait, tarnitud varasema freelance ja agentuuri veebitöö osana.",
+      "talentoso": "Professionaalsete teenuste veebisait, keskendunud esitlusele ja päringute genereerimisele.",
+      "cultivo-media": "Bloggerile / meediale suunatud sait klienditarnest.",
+      "govesta": "Kinnisvara veebiprojekt varasemast portfooliost — kinnisvarale keskendunud UI ja backend vood PHP/Laravel’iga.",
+      "beterale": "Spordile suunatud veebisait klienditööst, keskendunud sisu esitlusele ja interaktiivsetele front-end osadele.",
+      "gotdial": "Ärikataloogi / kuulutuste stiilis sait kliendile, hõlmates front-end paigutusi ja PHP-põhiseid funktsioone.",
+      "qaraad": "Ecommerce vitriini kontseptsioon ja UI varasemast isiklikust portfoolio showcase’ist."
+    }
   },
   "projects": {
     "title": "Muud märkimisväärsed projektid",
@@ -56,5 +134,28 @@
   "footer": {
     "builtBy": "Tegija: Nauman Ilyas",
     "designBy": "Disain: Brittany Chiang"
+  },
+  "seo": {
+    "description": "Nauman Ilyas on tarkvarainsener: ta ehitab usaldusväärseid API-sid, turvalisi süsteeme ja püsti püsivaid tooteid."
+  },
+  "language": "Keel",
+  "a11y": {
+    "courseLink": "Course Link",
+    "appStoreLink": "Apple App Store Link",
+    "playStoreLink": "Google Play Store Link"
+  },
+  "notFound": {
+    "title": "Lehte ei leitud",
+    "goHome": "Avalehele",
+    "helmet": "Lehte ei leitud"
+  },
+  "archive": {
+    "title": "Arhiiv",
+    "subtitle": "Pikk nimekiri asjadest, millega olen töötanud",
+    "year": "Aasta",
+    "itemTitle": "Pealkiri",
+    "madeAt": "Tehtud",
+    "builtWith": "Ehitatud",
+    "link": "Link"
   }
 }

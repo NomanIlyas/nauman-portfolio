@@ -27,16 +27,94 @@
     "certGdpr": "GDPR og databehandling",
     "certPci": "PCI-datasikkerhed",
     "certPrivacy": "privatlivsgrundlag",
-    "skillsIntro": "Her er et par teknologier, jeg har arbejdet med for nylig:"
+    "skillsIntro": "Her er et par teknologier, jeg har arbejdet med for nylig:",
+    "p1Now": "og lige nu",
+    "certAnd": "og",
+    "photoAlt": "Portræt af Nauman Ilyas"
   },
   "jobs": {
-    "title": "Hvor jeg har arbejdet"
+    "title": "Hvor jeg har arbejdet",
+    "tabsLabel": "Jobfaner",
+    "items": {
+      "convert": {
+        "title": "Softwareingeniør",
+        "range": "december 2023 – nu",
+        "location": "USA (remote)",
+        "bullets": [
+          "Arkitekturerede og vedligeholdt skalerbare RESTful API’er til eksperimenter, analytics og reporting med høj tilgængelighed i distribuerede miljøer",
+          "Designede modulære monolit- og mikroservicearkitekturer med Laravel 11, med afkoblede service-lag med fokus på vedligeholdelse",
+          "Byggede sikker OAuth/JWT-autentificering med Laravel og Node.js og implementerede Stripe-baseret abonnementsfakturering til tilbagevendende betalinger og plan-upgrades",
+          "Optimerede global ydeevne med Cloudflare- og Akamai-CDN’er (~25 % lavere API-latens) og håndhævede HIPAA- og GDPR-datapraksis",
+          "Automatiserede API-tests med PHPUnit og pytest; bidrog til AWS Lambda og containeriserede cloud-løsninger"
+        ]
+      },
+      "soins-karisma": {
+        "title": "Senior softwareingeniør",
+        "range": "december 2022 – december 2023",
+        "location": "Canada (remote)",
+        "bullets": [
+          "Ledte backend-API-udvikling med Node.js og klient-/admin-dashboards i React til et abonnementsbaseret beauty-SaaS på det canadiske marked",
+          "Byggede et virtuelt bookingsystem med realtidsplaner, mobil-sync og betalinger, herunder Google Pay, Apple Pay og kort",
+          "Hjalp med at sende en platform fra koncept til lancering, som bidrog til at sikre $2M i finansiering",
+          "Drev Agile leverance med Jira til iterative releases og adaptiv reaktion på produktbehov"
+        ]
+      },
+      "techloyce": {
+        "title": "Full-stack-udvikler",
+        "range": "januar 2022 – december 2022",
+        "location": "Lahore, Pakistan",
+        "bullets": [
+          "Byggede skræddersyede CRM-integrationer og betalingsbehandling via PayPal, Stripe og relaterede udbydere med tokenisering og PCI-DSS-orienterede flows",
+          "Leverede HIPAA-kompatible Laravel-systemer med MVC, Blade og opgaveplanlægning til pålidelig drift",
+          "Optimerede MySQL-workloads og leverede responsive grænseflader med solide backend-services på AWS"
+        ]
+      },
+      "coeus-solutions": {
+        "title": "Softwareingeniør",
+        "range": "august 2019 – januar 2022",
+        "location": "Lahore / Berlin",
+        "bullets": [
+          "Byggede sikre PHP/Symfony-weboplevelser med autentificering, sessionsstyring, validering, CRUD og HIPAA-bevidste adgangskontroller til flere brugere",
+          "Designede og implementerede højtydende RESTful API’er med klare endpoints, robust auth og optimerede dataflows på 10+ kundeprojekter",
+          "Outsourcet til 4ARTechnologies til blockchain/NFT-arbejde: smart contracts, API’er og pipelines til digitale aktiver",
+          "Indførte BDD-testdækning, der reducerede QA-rapporterede fejl med ~70 % over 6 måneder; ledte automatisering, der skar support tickets med ~80 %"
+        ]
+      },
+      "creative-repute": {
+        "title": "Udvikler",
+        "range": "juli 2020 – december 2021",
+        "location": "Deltid",
+        "bullets": [
+          "Deltidsudvikler hos Creative Repute i omkring to år (15. jul 2020 – 27. dec 2021)",
+          "Bidrog til bureau-kundeweb-arbejde ved siden af andre engineering-roller i denne periode"
+        ]
+      }
+    }
   },
   "featured": {
     "title": "Nogle ting, jeg har bygget",
     "overline": "Udvalgt projekt",
     "loadMore": "Indlæs mere",
-    "showLess": "Vis mindre"
+    "showLess": "Vis mindre",
+    "learnMore": "Læs mere",
+    "githubLink": "GitHub-link",
+    "externalLink": "Eksternt link",
+    "projects": {
+      "ekomi": "Platform til verificerede anmeldelser for butikker og brands — købsautentificerede ratings, sælger-widgets og butiks-/Google-integrationer, der indsamler og viser kundefeedback.",
+      "archer-wardrobes": "Marketingsite for en australsk indbyggede-garderobe-virksomhed — konverteringsfokuserede landingssider, tilbud-CTA’er og en poleret brandpræsentation fra tidligere kundeweb-arbejde.",
+      "four-art-technologies": "Outsourcet fra Coeus Solutions til blockchain- og NFT-arbejde — smart contracts, API’er og pipelines til digitale aktiver til sikker kunsthåndtering og NFT+-tooling.",
+      "sueep": "Site for et kommercielt rengørings- og malerfirma til bygge- og ejendomskunder — planlægningsfokuserede budskaber og servicesider fra hans erfaring.",
+      "resolved-plumbing": "Lokalt VVS-site til Penrith / Blue Mountains med nød-CTA’er, leadformularer og en klar, serviceledet indholdsstruktur.",
+      "dasey-roofing": "Marketingsite for tagspecialister i Auckland med klare servicebudskaber og tilbud-CTA’er.",
+      "achievetrack": "Achievement-oplåsningssystem til kursusportaler — milepælshændelser, badges og tests til pålidelig udrulning.",
+      "girafi": "Produkt-/marketingsite leveret som del af tidligere freelance- og bureau-web-arbejde.",
+      "talentoso": "Site for professionelle ydelser med fokus på præsentation og leadgenerering.",
+      "cultivo-media": "Blogger-/medieorienteret site fra kundlevering.",
+      "govesta": "Ejendomswebprojekt fra tidligere porteføljearbejde — property-fokuseret UI og backend-flows med PHP/Laravel.",
+      "beterale": "Sportsorienteret website fra kundearbejde, fokuseret på indholdspræsentation og interaktive front-end-dele.",
+      "gotdial": "Erhvervskatalog-/listingsite bygget til en kunde, med front-end-layouts og PHP-funktioner.",
+      "qaraad": "Ecommerce-butikskoncept og UI fra den tidligere personlige portefølje-showcase."
+    }
   },
   "projects": {
     "title": "Andre bemærkelsesværdige projekter",
@@ -56,5 +134,28 @@
   "footer": {
     "builtBy": "Bygget af Nauman Ilyas",
     "designBy": "Design af Brittany Chiang"
+  },
+  "seo": {
+    "description": "Nauman Ilyas er softwareingeniør: han bygger pålidelige API’er, sikre systemer og produkter, der bliver stående."
+  },
+  "language": "Sprog",
+  "a11y": {
+    "courseLink": "Course Link",
+    "appStoreLink": "Apple App Store Link",
+    "playStoreLink": "Google Play Store Link"
+  },
+  "notFound": {
+    "title": "Siden blev ikke fundet",
+    "goHome": "Gå hjem",
+    "helmet": "Siden blev ikke fundet"
+  },
+  "archive": {
+    "title": "Arkiv",
+    "subtitle": "En stor liste over ting, jeg har arbejdet på",
+    "year": "År",
+    "itemTitle": "Titel",
+    "madeAt": "Lavet hos",
+    "builtWith": "Bygget med",
+    "link": "Link"
   }
 }

@@ -27,16 +27,94 @@
     "certGdpr": "GDPR și prelucrarea datelor",
     "certPci": "securitatea datelor PCI",
     "certPrivacy": "elemente esențiale de confidențialitate",
-    "skillsIntro": "Iată câteva tehnologii cu care am lucrat recent:"
+    "skillsIntro": "Iată câteva tehnologii cu care am lucrat recent:",
+    "p1Now": "și acum",
+    "certAnd": "și",
+    "photoAlt": "Portret Nauman Ilyas"
   },
   "jobs": {
-    "title": "Unde am lucrat"
+    "title": "Unde am lucrat",
+    "tabsLabel": "File loc de muncă",
+    "items": {
+      "convert": {
+        "title": "Inginer software",
+        "range": "decembrie 2023 – prezent",
+        "location": "Statele Unite (remote)",
+        "bullets": [
+          "Am arhitecturat și menținut API-uri RESTful scalabile pentru experimentare, analytics și reporting, cu disponibilitate ridicată în medii distribuite",
+          "Am proiectat arhitecturi de monolit modular și microservicii cu Laravel 11, cu straturi de service decuplate axate pe mentenanță",
+          "Am construit autentificare OAuth/JWT sigură cu Laravel și Node.js și am implementat facturare de abonament Stripe pentru plăți recurente și upgrade-uri de plan",
+          "Am optimizat performanța globală cu CDN-uri Cloudflare și Akamai (~25% latență API mai mică), aplicând practici HIPAA și GDPR",
+          "Am automatizat testarea API cu PHPUnit și pytest; am contribuit la AWS Lambda și soluții cloud containerizate"
+        ]
+      },
+      "soins-karisma": {
+        "title": "Inginer software senior",
+        "range": "decembrie 2022 – decembrie 2023",
+        "location": "Canada (remote)",
+        "bullets": [
+          "Am condus dezvoltarea de backend API cu Node.js și dashboard-uri client/admin în React pentru un SaaS de servicii de înfrumusețare pe abonament pe piața canadiană",
+          "Am construit un sistem de rezervări virtuale cu programe în timp real, sincronizare mobilă și plăți, inclusiv Google Pay, Apple Pay și carduri",
+          "Am ajutat să livrăm o platformă de la concept la lansare, ceea ce a contribuit la asigurarea unei finanțări de $2M",
+          "Am condus livrarea Agile cu Jira pentru lansări iterative și răspuns adaptiv la nevoile produsului"
+        ]
+      },
+      "techloyce": {
+        "title": "Dezvoltator full-stack",
+        "range": "ianuarie 2022 – decembrie 2022",
+        "location": "Lahore, Pakistan",
+        "bullets": [
+          "Am construit integrări CRM personalizate și procesare de plăți prin PayPal, Stripe și furnizori aferenți, cu tokenizare și fluxuri orientate PCI-DSS",
+          "Am livrat sisteme Laravel conforme HIPAA folosind MVC, Blade și programarea sarcinilor pentru operațiuni fiabile",
+          "Am optimizat încărcările MySQL și am livrat interfețe responsive cu servicii backend solide pe AWS"
+        ]
+      },
+      "coeus-solutions": {
+        "title": "Inginer software",
+        "range": "august 2019 – ianuarie 2022",
+        "location": "Lahore / Berlin",
+        "bullets": [
+          "Am construit experiențe web PHP/Symfony sigure cu autentificare, management de sesiuni, validare, CRUD și controale de acces multi-utilizator conștiente de HIPAA",
+          "Am proiectat și implementat API-uri RESTful de înaltă performanță cu endpoints clare, auth robustă și fluxuri de date optimizate pe 10+ proiecte de clienți",
+          "Externalizat către 4ARTechnologies pentru lucru blockchain/NFT: smart contracts, API-uri și pipelines de active digitale",
+          "Am introdus acoperire BDD care a redus defectele raportate de QA cu ~70% în 6 luni; am condus automatizarea care a tăiat support tickets cu ~80%"
+        ]
+      },
+      "creative-repute": {
+        "title": "Dezvoltator",
+        "range": "iulie 2020 – decembrie 2021",
+        "location": "Part-time",
+        "bullets": [
+          "Dezvoltator part-time la Creative Repute timp de aproximativ doi ani (15 iul 2020 – 27 dec 2021)",
+          "Am contribuit la lucrul web pentru clienți de agenție alături de alte roluri de inginerie în această perioadă"
+        ]
+      }
+    }
   },
   "featured": {
     "title": "Câteva lucruri pe care le-am construit",
     "overline": "Proiect evidențiat",
     "loadMore": "Încarcă mai mult",
-    "showLess": "Arată mai puțin"
+    "showLess": "Arată mai puțin",
+    "learnMore": "Află mai mult",
+    "githubLink": "Link GitHub",
+    "externalLink": "Link extern",
+    "projects": {
+      "ekomi": "Platformă de recenzii verificate pentru magazine și branduri — evaluări autentificate prin cumpărare, widget-uri de vânzător și integrări de vitrină / Google care colectează și afișează feedback-ul clienților.",
+      "archer-wardrobes": "Site de marketing pentru o afacere australiană de dulapuri încorporate — landing pages orientate pe conversie, CTA-uri de ofertă și o prezentare de brand îngrijită din lucru web anterior pentru clienți.",
+      "four-art-technologies": "Externalizat de la Coeus Solutions în lucru blockchain și NFT — smart contracts, API-uri și pipelines de active digitale pentru gestionarea sigură a artei și unelte NFT+.",
+      "sueep": "Site al unei companii de curățenie și vopsitorie comercială pentru clienți din construcții și imobiliare — mesaje axate pe programare și pagini de servicii din experiența sa.",
+      "resolved-plumbing": "Site local de instalații sanitare pentru zona Penrith / Blue Mountains, cu CTA-uri de urgență, formulare de captare și o structură de conținut clară, orientată pe servicii.",
+      "dasey-roofing": "Site de marketing al specialiștilor în acoperișuri din Auckland, cu mesaj clar de serviciu și CTA-uri de ofertă.",
+      "achievetrack": "Sistem de deblocare a realizărilor pentru portaluri de cursuri — evenimente de milestone, insigne și teste pentru un deployment fiabil.",
+      "girafi": "Site de produs/marketing livrat ca parte din lucru web freelance și de agenție anterior.",
+      "talentoso": "Site de servicii profesionale axat pe prezentare și generare de lead-uri.",
+      "cultivo-media": "Site orientat spre blogger / media, din livrare către client.",
+      "govesta": "Proiect web imobiliar dintr-un portfolio anterior — UI axată pe proprietăți și fluxuri backend cu PHP/Laravel.",
+      "beterale": "Site web orientat spre sport, din lucru pentru client, axat pe prezentarea conținutului și piese interactive de front-end.",
+      "gotdial": "Site în stil director de afaceri / listări, construit pentru un client, acoperind layout-uri front-end și funcții pe PHP.",
+      "qaraad": "Concept de vitrină ecommerce și UI din showcase-ul portfolio-ului personal anterior."
+    }
   },
   "projects": {
     "title": "Alte proiecte notabile",
@@ -56,5 +134,28 @@
   "footer": {
     "builtBy": "Realizat de Nauman Ilyas",
     "designBy": "Design de Brittany Chiang"
+  },
+  "seo": {
+    "description": "Nauman Ilyas este inginer software: construiește API-uri fiabile, sisteme sigure și produse care rămân în picioare."
+  },
+  "language": "Limbă",
+  "a11y": {
+    "courseLink": "Course Link",
+    "appStoreLink": "Apple App Store Link",
+    "playStoreLink": "Google Play Store Link"
+  },
+  "notFound": {
+    "title": "Pagina nu a fost găsită",
+    "goHome": "Acasă",
+    "helmet": "Pagina nu a fost găsită"
+  },
+  "archive": {
+    "title": "Arhivă",
+    "subtitle": "O listă mare de lucruri la care am lucrat",
+    "year": "An",
+    "itemTitle": "Titlu",
+    "madeAt": "Făcut la",
+    "builtWith": "Construit cu",
+    "link": "Link"
   }
 }

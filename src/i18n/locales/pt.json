@@ -27,16 +27,94 @@
     "certGdpr": "GDPR e processamento de dados",
     "certPci": "segurança de dados PCI",
     "certPrivacy": "essenciais de privacidade",
-    "skillsIntro": "Aqui estão algumas tecnologias com as quais tenho trabalhado recentemente:"
+    "skillsIntro": "Aqui estão algumas tecnologias com as quais tenho trabalhado recentemente:",
+    "p1Now": "e agora",
+    "certAnd": "e",
+    "photoAlt": "Retrato de Nauman Ilyas"
   },
   "jobs": {
-    "title": "Onde trabalhei"
+    "title": "Onde trabalhei",
+    "tabsLabel": "Separadores de emprego",
+    "items": {
+      "convert": {
+        "title": "Engenheiro de software",
+        "range": "Dezembro 2023 – presente",
+        "location": "Estados Unidos (remoto)",
+        "bullets": [
+          "Arquitetei e mantive APIs RESTful escaláveis para experimentação, analytics e reporting, com alta disponibilidade em ambientes distribuídos",
+          "Desenhei arquiteturas de monólito modular e microserviços com Laravel 11, com camadas de serviço desacopladas focadas em manutenção",
+          "Construí autenticação OAuth/JWT segura com Laravel e Node.js, e implementei faturação de subscrição com Stripe para pagamentos recorrentes e upgrades de plano",
+          "Otimizei o desempenho global com CDNs Cloudflare e Akamai (~25% menos latência de API) aplicando práticas HIPAA e GDPR",
+          "Automatizei testes de API com PHPUnit e pytest; contribuí para AWS Lambda e soluções cloud contentorizadas"
+        ]
+      },
+      "soins-karisma": {
+        "title": "Engenheiro de software sénior",
+        "range": "Dezembro 2022 – dezembro 2023",
+        "location": "Canadá (remoto)",
+        "bullets": [
+          "Lideriei o desenvolvimento de APIs backend com Node.js e dashboards de cliente/admin em React para um SaaS de beleza por subscrição no mercado canadiano",
+          "Construí um sistema de reservas virtuais com horários em tempo real, sync móvel e pagamentos, incluindo Google Pay, Apple Pay e cartões",
+          "Ajudei a levar uma plataforma do conceito ao lançamento, contribuindo para assegurar 2 milhões de dólares de financiamento",
+          "Impulsionei entrega Agile com Jira para lançamentos iterativos e resposta adaptativa às necessidades do produto"
+        ]
+      },
+      "techloyce": {
+        "title": "Programador full-stack",
+        "range": "Janeiro 2022 – dezembro 2022",
+        "location": "Lahore, Paquistão",
+        "bullets": [
+          "Construí integrações CRM à medida e processamento de pagamentos com PayPal, Stripe e fornecedores relacionados, com tokenização e fluxos pensados para PCI-DSS",
+          "Entreguei sistemas Laravel conformes com HIPAA usando MVC, Blade e agendamento de tarefas para operações fiáveis",
+          "Otimizei cargas MySQL e entreguei interfaces responsivas com serviços backend sólidos na AWS"
+        ]
+      },
+      "coeus-solutions": {
+        "title": "Engenheiro de software",
+        "range": "Agosto 2019 – janeiro 2022",
+        "location": "Lahore / Berlim",
+        "bullets": [
+          "Construí experiências web PHP/Symfony seguras com autenticação, sessões, validação, CRUD e controlos de acesso multi-utilizador conscientes de HIPAA",
+          "Desenhei e implementei APIs RESTful de alto desempenho com endpoints claros, auth robusta e fluxos de dados otimizados em 10+ projetos de cliente",
+          "Destacado para 4ARTechnologies para trabalho blockchain/NFT: smart contracts, APIs e pipelines de ativos digitais",
+          "Introduzi cobertura BDD que reduziu defeitos reportados pelo QA ~70% em 6 meses; liderei automação que cortou tickets de suporte ~80%"
+        ]
+      },
+      "creative-repute": {
+        "title": "Programador",
+        "range": "Julho 2020 – dezembro 2021",
+        "location": "Part-time",
+        "bullets": [
+          "Programador a part-time na Creative Repute durante cerca de dois anos (15 jul 2020 – 27 dez 2021)",
+          "Contribuí para trabalho web de clientes de agência em paralelo com outros papéis de engenharia neste período"
+        ]
+      }
+    }
   },
   "featured": {
     "title": "Algumas coisas que construí",
     "overline": "Projeto em destaque",
     "loadMore": "Carregar mais",
-    "showLess": "Mostrar menos"
+    "showLess": "Mostrar menos",
+    "learnMore": "Saber mais",
+    "githubLink": "Ligação GitHub",
+    "externalLink": "Ligação externa",
+    "projects": {
+      "ekomi": "Plataforma de avaliações verificadas para lojas e marcas — classificações autenticadas por compra, widgets de vendedor e integrações de loja / Google que recolhem e mostram feedback de clientes.",
+      "archer-wardrobes": "Site de marketing para um negócio australiano de roupeiros embutidos — landing pages focadas em conversão, CTAs de orçamento e uma apresentação de marca cuidada de trabalho web de cliente anterior.",
+      "four-art-technologies": "Destacado da Coeus Solutions para trabalho de blockchain e NFT — smart contracts, APIs e pipelines de ativos digitais para manuseamento seguro de arte e tooling NFT+.",
+      "sueep": "Site de uma empresa de limpeza e pintura comercial para clientes de construção e imobiliário — mensagens centradas no agendamento e páginas de serviço da sua experiência.",
+      "resolved-plumbing": "Site local de canalização para a zona de Penrith / Blue Mountains, com CTAs de emergência, formulários de captura e uma estrutura de conteúdo clara orientada a serviços.",
+      "dasey-roofing": "Site de marketing de especialistas de coberturas em Auckland, com mensagens de serviço claras e CTAs de orçamento.",
+      "achievetrack": "Sistema de desbloqueio de conquistas para portais de cursos — eventos de marco, distintivos e testes para um deploy fiável.",
+      "girafi": "Site de produto/marketing entregue no âmbito de trabalho web freelance e de agência anterior.",
+      "talentoso": "Site de serviços profissionais focado em apresentação e geração de leads.",
+      "cultivo-media": "Site orientado a blogger / media, de trabalho de entrega a cliente.",
+      "govesta": "Projeto web imobiliário de um portefólio anterior — UI centrada em propriedades e fluxos de backend com PHP/Laravel.",
+      "beterale": "Site orientado ao desporto de trabalho de cliente, focado na apresentação de conteúdo e peças interativas de front-end.",
+      "gotdial": "Site tipo diretório / listagens de negócios, construído para um cliente, abrangendo layouts de front-end e funções PHP.",
+      "qaraad": "Conceito de loja ecommerce e UI do showcase do portefólio pessoal anterior."
+    }
   },
   "projects": {
     "title": "Outros projetos notáveis",
@@ -56,5 +134,28 @@
   "footer": {
     "builtBy": "Feito por Nauman Ilyas",
     "designBy": "Design de Brittany Chiang"
+  },
+  "seo": {
+    "description": "Nauman Ilyas é engenheiro de software: constrói APIs fiáveis, sistemas seguros e produtos que se mantêm de pé."
+  },
+  "language": "Idioma",
+  "a11y": {
+    "courseLink": "Course Link",
+    "appStoreLink": "Apple App Store Link",
+    "playStoreLink": "Google Play Store Link"
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "goHome": "Ir para o início",
+    "helmet": "Página não encontrada"
+  },
+  "archive": {
+    "title": "Arquivo",
+    "subtitle": "Uma lista grande de coisas em que trabalhei",
+    "year": "Ano",
+    "itemTitle": "Título",
+    "madeAt": "Feito em",
+    "builtWith": "Feito com",
+    "link": "Ligação"
   }
 }

@@ -27,16 +27,94 @@
     "certGdpr": "GDPR a spracovanie údajov",
     "certPci": "PCI bezpečnosť údajov",
     "certPrivacy": "základy súkromia",
-    "skillsIntro": "Tu je pár technológií, s ktorými som v poslednom čase pracoval:"
+    "skillsIntro": "Tu je pár technológií, s ktorými som v poslednom čase pracoval:",
+    "p1Now": "a teraz",
+    "certAnd": "a",
+    "photoAlt": "Portrét Nauman Ilyas"
   },
   "jobs": {
-    "title": "Kde som pracoval"
+    "title": "Kde som pracoval",
+    "tabsLabel": "Karty práce",
+    "items": {
+      "convert": {
+        "title": "Softvérový inžinier",
+        "range": "december 2023 – doteraz",
+        "location": "Spojené štáty (na diaľku)",
+        "bullets": [
+          "Navrhol a udržiaval škálovateľné RESTful API pre experimenty, analytiku a reporting s vysokou dostupnosťou v distribuovaných prostrediach",
+          "Navrhol architektúry modulárneho monolitu a mikroslužieb s Laravel 11, s oddelenými service vrstvami zameranými na udržiavateľnosť",
+          "Postavil zabezpečenú OAuth/JWT autentifikáciu s Laravel a Node.js a zaviedol predplatné účtovanie cez Stripe pre opakované platby a upgrady plánu",
+          "Optimalizoval globálny výkon pomocou CDN Cloudflare a Akamai (~25% nižšia latencia API) a uplatňoval praktiky HIPAA a GDPR",
+          "Automatizoval testovanie API s PHPUnit a pytest; prispel k AWS Lambda a kontajnerizovaným cloud riešeniam"
+        ]
+      },
+      "soins-karisma": {
+        "title": "Senior softvérový inžinier",
+        "range": "december 2022 – december 2023",
+        "location": "Kanada (na diaľku)",
+        "bullets": [
+          "Viedol vývoj backend API s Node.js a klientskych/admin dashboardov v React pre predplatné beauty SaaS na kanadskom trhu",
+          "Postavil virtuálny rezervačný systém s rozvrhmi v reálnom čase, mobilnou synchronizáciou a platbami vrátane Google Pay, Apple Pay a kariet",
+          "Pomohol dostať platformu od konceptu k spusteniu, čo prispelo k zabezpečeniu financovania $2M",
+          "Ťahal Agile dodávky s Jira pre iteratívne vydania a adaptívnu reakciu na potreby produktu"
+        ]
+      },
+      "techloyce": {
+        "title": "Full-stack vývojár",
+        "range": "január 2022 – december 2022",
+        "location": "Lahore, Pakistan",
+        "bullets": [
+          "Postavil vlastné CRM integrácie a spracovanie platieb cez PayPal, Stripe a súvisiacich poskytovateľov, s tokenizáciou a tokmi navrhnutými s ohľadom na PCI-DSS",
+          "Dodával Laravel systémy v súlade s HIPAA s využitím MVC, Blade a plánovania úloh pre spoľahlivú prevádzku",
+          "Optimalizoval záťaže MySQL a dodal responzívne rozhrania so solidnými backend službami na AWS"
+        ]
+      },
+      "coeus-solutions": {
+        "title": "Softvérový inžinier",
+        "range": "august 2019 – január 2022",
+        "location": "Lahore / Berlín",
+        "bullets": [
+          "Staval zabezpečené PHP/Symfony webové skúsenosti s autentifikáciou, správou relácií, validáciou, CRUD a HIPAA-uvedomelými prístupovými právami pre viacerých používateľov",
+          "Navrhol a implementoval vysoko výkonné RESTful API s jasnými endpoints, robustnou auth a optimalizovanými dátovými tokmi v 10+ klientskych projektoch",
+          "Outsourcované do 4ARTechnologies na blockchain/NFT prácu: smart contracts, API a pipelines digitálnych aktív",
+          "Zaviedol BDD pokrytie testov, ktoré znížilo vady hlásené QA o ~70 % za 6 mesiacov; viedol automatizáciu, ktorá znížila support tickets o ~80 %"
+        ]
+      },
+      "creative-repute": {
+        "title": "Vývojár",
+        "range": "júl 2020 – december 2021",
+        "location": "Čiastočný úväzok",
+        "bullets": [
+          "Vývojár na čiastočný úväzok v Creative Repute približne dva roky (15. júl 2020 – 27. dec 2021)",
+          "Prispieval k agentúrnej webovej práci pre klientov popri ďalších inžinierskych rolách v tomto období"
+        ]
+      }
+    }
   },
   "featured": {
     "title": "Niečo, čo som postavil",
     "overline": "Vybraný projekt",
     "loadMore": "Načítať viac",
-    "showLess": "Zobraziť menej"
+    "showLess": "Zobraziť menej",
+    "learnMore": "Zistiť viac",
+    "githubLink": "Odkaz GitHub",
+    "externalLink": "Externý odkaz",
+    "projects": {
+      "ekomi": "Platforma overených recenzií pre obchody a značky — hodnotenia overené nákupom, widgety predajcu a integrácie výkladu / Google, ktoré zbierajú a zobrazujú spätnú väzbu zákazníkov.",
+      "archer-wardrobes": "Marketingový web pre austrálsku firmu vstavaných skríň — vstupné stránky zamerané na konverziu, CTA na dopyt a vybrúsená prezentácia značky z skoršej klientskej webovej práce.",
+      "four-art-technologies": "Outsourcované z Coeus Solutions do práce na blockchaine a NFT — smart contracts, API a pipelines digitálnych aktív pre bezpečné zaobchádzanie s umením a nástroje NFT+.",
+      "sueep": "Web firmy na komerčné upratovanie a maľovanie pre klientov v stavebníctve a nehnuteľnostiach — oznamy zamerané na plánovanie a servisné stránky z jeho skúsenosti.",
+      "resolved-plumbing": "Miestny web inštalatérskych služieb pre oblasť Penrith / Blue Mountains s núdzovými CTA, formulármi na dopyty a jasnou štruktúrou obsahu vedenou službami.",
+      "dasey-roofing": "Marketingový web strešných špecialistov v Aucklande s jasným servisným oznámením a CTA na dopyt.",
+      "achievetrack": "Systém odomykania úspechov pre portály kurzov — míľnikové udalosti, odznaky a testy pre spoľahlivé nasadenie.",
+      "girafi": "Produktový/marketingový web dodaný v rámci skoršej freelance a agentúrnej webovej práce.",
+      "talentoso": "Web profesionálnych služieb zameraný na prezentáciu a generovanie dopytov.",
+      "cultivo-media": "Web orientovaný na blogera / médiá z klientskej dodávky.",
+      "govesta": "Webový projekt nehnuteľností zo skoršieho portfólia — UI zamerané na nehnuteľnosti a backend toky s PHP/Laravel.",
+      "beterale": "Športovo orientovaný web z klientskej práce, zameraný na prezentáciu obsahu a interaktívne front-end prvky.",
+      "gotdial": "Web v štýle firemného adresára / inzerátov, postavený pre klienta, pokrývajúci front-end rozloženia a funkcie na PHP.",
+      "qaraad": "Koncept ecommerce výkladu a UI zo skoršej osobnej portfolio ukážky."
+    }
   },
   "projects": {
     "title": "Ďalšie pozoruhodné projekty",
@@ -56,5 +134,28 @@
   "footer": {
     "builtBy": "Vytvoril Nauman Ilyas",
     "designBy": "Dizajn: Brittany Chiang"
+  },
+  "seo": {
+    "description": "Nauman Ilyas je softvérový inžinier: stavia spoľahlivé API, bezpečné systémy a produkty, ktoré stoja."
+  },
+  "language": "Jazyk",
+  "a11y": {
+    "courseLink": "Course Link",
+    "appStoreLink": "Apple App Store Link",
+    "playStoreLink": "Google Play Store Link"
+  },
+  "notFound": {
+    "title": "Stránka sa nenašla",
+    "goHome": "Domov",
+    "helmet": "Stránka sa nenašla"
+  },
+  "archive": {
+    "title": "Archív",
+    "subtitle": "Veľký zoznam vecí, na ktorých som pracoval",
+    "year": "Rok",
+    "itemTitle": "Názov",
+    "madeAt": "Vytvorené v",
+    "builtWith": "Postavené s",
+    "link": "Odkaz"
   }
 }

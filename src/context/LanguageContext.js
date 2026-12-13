@@ -29,12 +29,14 @@ export const LanguageProvider = ({ children }) => {
     };
 
     try {
-      const stored = window.localStorage.getItem(STORAGE_KEY);
-      if (isLocale(stored)) {
-        apply(stored);
-        return () => {
-          cancelled = true;
-        };
+      if (typeof window !== 'undefined' && window.localStorage) {
+        const stored = window.localStorage.getItem(STORAGE_KEY);
+        if (isLocale(stored)) {
+          apply(stored);
+          return () => {
+            cancelled = true;
+          };
+        }
       }
     } catch (e) {
       // ignore storage errors
@@ -69,7 +71,9 @@ export const LanguageProvider = ({ children }) => {
         setLangState('en');
       });
     try {
-      window.localStorage.setItem(STORAGE_KEY, value);
+      if (typeof window !== 'undefined' && window.localStorage) {
+        window.localStorage.setItem(STORAGE_KEY, value);
+      }
     } catch (e) {
       // ignore
     }

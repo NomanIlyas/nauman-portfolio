@@ -8,6 +8,8 @@ import sr from '@utils/sr';
 import { Layout } from '@components';
 import { Icon } from '@components/icons';
 import { usePrefersReducedMotion } from '@hooks';
+import { useLanguage } from '../context/LanguageContext';
+import { getCopy } from '../i18n/getCopy';
 
 const StyledTableContainer = styled.div`
   margin: 100px -20px;
@@ -129,7 +131,8 @@ const StyledTableContainer = styled.div`
   }
 `;
 
-const ArchivePage = ({ location, data }) => {
+const ArchiveContent = ({ data }) => {
+  const { t } = useLanguage();
   const projects = data.allMarkdownRemark.edges;
   const revealTitle = useRef(null);
   const revealTable = useRef(null);
@@ -147,24 +150,26 @@ const ArchivePage = ({ location, data }) => {
   }, []);
 
   return (
-    <Layout location={location}>
-      <Helmet title="Archive" />
+    <>
+      <Helmet title={getCopy(t, 'archive.title', 'Archive')} />
 
       <main>
         <header ref={revealTitle}>
-          <h1 className="big-heading">Archive</h1>
-          <p className="subtitle">A big list of things I’ve worked on</p>
+          <h1 className="big-heading">{getCopy(t, 'archive.title', 'Archive')}</h1>
+          <p className="subtitle">
+            {getCopy(t, 'archive.subtitle', 'A big list of things I’ve worked on')}
+          </p>
         </header>
 
         <StyledTableContainer ref={revealTable}>
           <table>
             <thead>
               <tr>
-                <th>Year</th>
-                <th>Title</th>
-                <th className="hide-on-mobile">Made at</th>
-                <th className="hide-on-mobile">Built with</th>
-                <th>Link</th>
+                <th>{getCopy(t, 'archive.year', 'Year')}</th>
+                <th>{getCopy(t, 'archive.itemTitle', 'Title')}</th>
+                <th className="hide-on-mobile">{getCopy(t, 'archive.madeAt', 'Made at')}</th>
+                <th className="hide-on-mobile">{getCopy(t, 'archive.builtWith', 'Built with')}</th>
+                <th>{getCopy(t, 'archive.link', 'Link')}</th>
               </tr>
             </thead>
             <tbody>
@@ -182,7 +187,12 @@ const ArchivePage = ({ location, data }) => {
                   } = node.frontmatter;
                   return (
                     <tr key={i} ref={el => (revealProjects.current[i] = el)}>
-                      <td className="overline year">{`${new Date(date).getFullYear()}`}</td>
+                      <td className="overline year">
+                        {(() => {
+                          const match = String(date || '').match(/^(19|20)\d{2}/);
+                          return match ? match[0] : '—';
+                        })()}
+                      </td>
 
                       <td className="title">{title}</td>
 
@@ -191,7 +201,8 @@ const ArchivePage = ({ location, data }) => {
                       </td>
 
                       <td className="tech hide-on-mobile">
-                        {tech?.length > 0 &&
+                        {tech &&
+                          tech.length > 0 &&
                           tech.map((item, i) => (
                             <span key={i}>
                               {item}
@@ -204,22 +215,34 @@ const ArchivePage = ({ location, data }) => {
                       <td className="links">
                         <div>
                           {external && (
-                            <a href={external} aria-label="External Link">
+                            <a
+                              href={external}
+                              aria-label={getCopy(t, 'featured.externalLink', 'External Link')}>
                               <Icon name="External" />
                             </a>
                           )}
                           {github && (
-                            <a href={github} aria-label="GitHub Link">
+                            <a
+                              href={github}
+                              aria-label={getCopy(t, 'featured.githubLink', 'GitHub Link')}>
                               <Icon name="GitHub" />
                             </a>
                           )}
                           {ios && (
-                            <a href={ios} aria-label="Apple App Store Link">
+                            <a
+                              href={ios}
+                              aria-label={getCopy(t, 'a11y.appStoreLink', 'Apple App Store Link')}>
                               <Icon name="AppStore" />
                             </a>
                           )}
                           {android && (
-                            <a href={android} aria-label="Google Play Store Link">
+                            <a
+                              href={android}
+                              aria-label={getCopy(
+                                t,
+                                'a11y.playStoreLink',
+                                'Google Play Store Link',
+                              )}>
                               <Icon name="PlayStore" />
                             </a>
                           )}
@@ -232,9 +255,20 @@ const ArchivePage = ({ location, data }) => {
           </table>
         </StyledTableContainer>
       </main>
-    </Layout>
+    </>
   );
 };
+
+ArchiveContent.propTypes = {
+  data: PropTypes.object.isRequired,
+};
+
+const ArchivePage = ({ location, data }) => (
+  <Layout location={location}>
+    <ArchiveContent data={data} />
+  </Layout>
+);
+
 ArchivePage.propTypes = {
   location: PropTypes.object.isRequired,
   data: PropTypes.object.isRequired,

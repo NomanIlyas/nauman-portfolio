@@ -27,16 +27,94 @@
     "certGdpr": "GDPR agus próiseáil sonraí",
     "certPci": "slándáil sonraí PCI",
     "certPrivacy": "bunús príobháideachais",
-    "skillsIntro": "Seo cúpla teicneolaíocht a bhí mé ag obair leo le déanaí:"
+    "skillsIntro": "Seo cúpla teicneolaíocht a bhí mé ag obair leo le déanaí:",
+    "p1Now": "agus anois",
+    "certAnd": "agus",
+    "photoAlt": "Portráid de Nauman Ilyas"
   },
   "jobs": {
-    "title": "Cá raibh mé ag obair"
+    "title": "Cá raibh mé ag obair",
+    "tabsLabel": "Cluaisíní poist",
+    "items": {
+      "convert": {
+        "title": "Innealtóir bogearraí",
+        "range": "Nollaig 2023 – faoi láthair",
+        "location": "Stáit Aontaithe (cianda)",
+        "bullets": [
+          "Dhearadh agus chothaigh mé RESTful API inscálaithe a thiomáineann córais turgnaimh, analytics agus tuairiscithe, le hinfhaighteacht ard i dtimpeallachtaí dáilte",
+          "Dhear mé ailtireachtaí monolith modúlach agus micreasheirbhísí le Laravel 11, le sraitheanna seirbhíse díchúpláilte dírithe ar chothabháil",
+          "Thóg mé fíordheimhniú slán OAuth/JWT le Laravel agus Node.js, agus chuir mé billeáil síntiúis Stripe i bhfeidhm do íocaíochtaí athfhillteacha agus uasghráduithe plean",
+          "D’optamaigh mé feidhmíocht dhomhanda le CDN Cloudflare agus Akamai (~25% níos lú moill API) agus chuir mé cleachtais HIPAA agus GDPR i bhfeidhm",
+          "Rinne mé tástáil API a uathoibriú le PHPUnit agus pytest; chuir mé le AWS Lambda agus réitigh cloud i gcoimeádáin"
+        ]
+      },
+      "soins-karisma": {
+        "title": "Innealtóir bogearraí sinsearach",
+        "range": "Nollaig 2022 – Nollaig 2023",
+        "location": "Ceanada (cianda)",
+        "bullets": [
+          "Bhí mé i gceannas ar fhorbairt API backend le Node.js agus dashboards cliant/riaracháin i React do SaaS seirbhísí áilleachta ar shíntiús sa mhargadh Cheanada",
+          "Thóg mé córas áirithinte fíorúil le sceidil fíor-ama, sioncrónú soghluaiste agus íocaíochtaí lena n-áirítear Google Pay, Apple Pay agus cártaí",
+          "Chabhraigh mé ardán a sheoladh ón gcoincheap go seoladh a chuidigh $2M maoinithe a dhaingniú",
+          "Thiomáin mé seachadadh Agile le Jira do eisiúintí atriallacha agus freagairt oiriúnaitheach ar riachtanais an táirge"
+        ]
+      },
+      "techloyce": {
+        "title": "Forbróir lánchruach",
+        "range": "Eanáir 2022 – Nollaig 2022",
+        "location": "Lahore, an Phacastáin",
+        "bullets": [
+          "Thóg mé comhtháthuithe CRM saincheaptha agus próiseáil íocaíochtaí trí PayPal, Stripe agus soláthraithe gaolmhara, le tokenisation agus sreafaí dírithe ar PCI-DSS",
+          "Sheachaid mé córais Laravel comhlíontacha HIPAA ag baint úsáide as MVC, Blade agus sceidealú tascanna le haghaidh oibríochtaí iontaofa",
+          "D’optamaigh mé ualaí MySQL agus sheachaid mé comhéadain fhreagrúla le seirbhísí backend láidre ar AWS"
+        ]
+      },
+      "coeus-solutions": {
+        "title": "Innealtóir bogearraí",
+        "range": "Lúnasa 2019 – Eanáir 2022",
+        "location": "Lahore / Beirlín",
+        "bullets": [
+          "Thóg mé eispéiris ghréasáin PHP/Symfony slána le fíordheimhniú, bainistíocht seisiúin, bailíochtú, CRUD, agus rialuithe rochtana ilúsáideoirí atá feasach ar HIPAA",
+          "Dhear agus chuir mé i bhfeidhm RESTful API ardfheidhmíochta le endpoints soiléire, auth láidir agus sreafaí sonraí optamaithe ar 10+ tionscadal cliant",
+          "Seachfhoinsithe chuig 4ARTechnologies le haghaidh obair blockchain/NFT: smart contracts, API agus pipelines sócmhainní digití",
+          "Thug mé isteach clúdach tástála BDD a laghdaigh lochtanna tuairiscithe ag QA ~70% thar 6 mhí; bhí mé i gceannas ar uathoibriú a ghearr support tickets ~80%"
+        ]
+      },
+      "creative-repute": {
+        "title": "Forbróir",
+        "range": "Iúil 2020 – Nollaig 2021",
+        "location": "Páirtaimseartha",
+        "bullets": [
+          "Forbróir páirtaimseartha ag Creative Repute ar feadh thart ar dhá bhliain (15 Iúil 2020 – 27 Noll 2021)",
+          "Chuir mé le hobair ghréasáin cliant gníomhaireachta in éineacht le róil innealtóireachta eile sa tréimhse seo"
+        ]
+      }
+    }
   },
   "featured": {
     "title": "Cuid de na rudaí a thóg mé",
     "overline": "Tionscadal faoi thrácht",
     "loadMore": "Luchtaigh níos mó",
-    "showLess": "Taispeáin níos lú"
+    "showLess": "Taispeáin níos lú",
+    "learnMore": "Tuilleadh eolais",
+    "githubLink": "Nasc GitHub",
+    "externalLink": "Nasc seachtrach",
+    "projects": {
+      "ekomi": "Ardán athbhreithnithe fíoraithe do shiopaí agus brandaí — rátálacha fíordheimhnithe ag ceannach, giuirléidí díoltóra, agus comhtháthuithe storefront / Google a bhailíonn agus a thaispeánann aiseolas custaiméirí.",
+      "archer-wardrobes": "Suíomh margaíochta do ghnó wardrobes tógtha isteach na hAstráile — leathanaigh tuirlingthe dírithe ar chomhshó, CTAanna luachana, agus cur i láthair branda snasta ó obair ghréasáin cliant níos luaithe.",
+      "four-art-technologies": "Seachfhoinsithe ó Coeus Solutions isteach in obair blockchain agus NFT — smart contracts, API, agus pipelines sócmhainní digití do láimhseáil slán ealaíne agus uirlisí NFT+.",
+      "sueep": "Suíomh cuideachta glantacháin agus péinteála tráchtála do chliaint tógála agus réadmhaoine — teachtaireachtaí dírithe ar sceidealú agus leathanaigh seirbhíse óna thaithí.",
+      "resolved-plumbing": "Suíomh seirbhíse pluiméireachta áitiúil do cheantar Penrith / Blue Mountains le CTAanna éigeandála, foirmeacha gabhála luaidhe, agus struchtúr ábhair soiléir faoi stiúir seirbhíse.",
+      "dasey-roofing": "Suíomh margaíochta speisialtóirí dín Auckland le teachtaireacht seirbhíse shoiléir agus CTAanna luachana.",
+      "achievetrack": "Córas díghlasála éachtaí do thairseacha cúrsaí — imeachtaí cloch mhíle, suaitheantais, agus tástálacha le haghaidh imscaradh iontaofa.",
+      "girafi": "Suíomh táirge/margaíochta seachadta mar chuid d’obair ghréasáin freelance agus gníomhaireachta níos luaithe.",
+      "talentoso": "Suíomh seirbhísí gairmiúla dírithe ar chur i láthair agus giniúint luaidhe.",
+      "cultivo-media": "Suíomh dírithe ar bhlagadóir / meáin ó sheachadadh cliant.",
+      "govesta": "Tionscadal gréasáin eastát réadach ó phunann níos luaithe — UI dírithe ar réadmhaoin agus sreafaí backend le PHP/Laravel.",
+      "beterale": "Suíomh gréasáin dírithe ar spórt ó obair cliant, dírithe ar chur i láthair ábhair agus píosaí idirghníomhacha front-end.",
+      "gotdial": "Suíomh i stíl eolaire gnó / liostála tógtha do sheachadadh cliant, ag clúdach leagan amach front-end agus gnéithe PHP.",
+      "qaraad": "Coincheap storefront ecommerce agus UI ón showcase punainne pearsanta níos luaithe."
+    }
   },
   "projects": {
     "title": "Tionscadail shuntasacha eile",
@@ -56,5 +134,28 @@
   "footer": {
     "builtBy": "Tógtha ag Nauman Ilyas",
     "designBy": "Dearadh ag Brittany Chiang"
+  },
+  "seo": {
+    "description": "Is innealtóir bogearraí é Nauman Ilyas: tógann sé APIs iontaofa, córais shlán, agus táirgí a fhanann ina seasamh."
+  },
+  "language": "Teanga",
+  "a11y": {
+    "courseLink": "Course Link",
+    "appStoreLink": "Apple App Store Link",
+    "playStoreLink": "Google Play Store Link"
+  },
+  "notFound": {
+    "title": "Níor aimsíodh an leathanach",
+    "goHome": "Abhaile",
+    "helmet": "Níor aimsíodh an leathanach"
+  },
+  "archive": {
+    "title": "Cartlann",
+    "subtitle": "Liosta mór de rudaí ar oibrigh mé orthu",
+    "year": "Bliain",
+    "itemTitle": "Teideal",
+    "madeAt": "Déanta ag",
+    "builtWith": "Tógtha le",
+    "link": "Nasc"
   }
 }

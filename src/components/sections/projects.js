@@ -7,6 +7,7 @@ import sr from '@utils/sr';
 import { Icon } from '@components/icons';
 import { usePrefersReducedMotion } from '@hooks';
 import { useLanguage } from '../../context/LanguageContext';
+import { getCopy } from '../../i18n/getCopy';
 
 const StyledProjectsSection = styled.section`
   display: flex;
@@ -267,10 +268,10 @@ const Projects = () => {
 
   return (
     <StyledProjectsSection>
-      <h2 ref={revealTitle}>{t.projects.title}</h2>
+      <h2 ref={revealTitle}>{getCopy(t, 'projects.title')}</h2>
 
       <Link className="inline-link archive-link" to="/archive" ref={revealArchiveLink}>
-        {t.projects.archive}
+        {getCopy(t, 'projects.archive')}
       </Link>
 
       <ul className="projects-grid">
@@ -305,7 +306,7 @@ const Projects = () => {
       </ul>
 
       <button className="more-button" onClick={() => setShowMore(!showMore)}>
-        {showMore ? t.projects.showLess : t.projects.showMore}
+        {showMore ? getCopy(t, 'projects.showLess') : getCopy(t, 'projects.showMore')}
       </button>
     </StyledProjectsSection>
   );

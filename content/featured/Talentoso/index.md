@@ -1,4 +1,5 @@
 ---
+projectId: 'talentoso'
 date: '06'
 title: 'Talentoso'
 cover: './demo.png'

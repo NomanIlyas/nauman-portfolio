@@ -5,6 +5,7 @@ import { srConfig } from '@config';
 import sr from '@utils/sr';
 import { usePrefersReducedMotion } from '@hooks';
 import { useLanguage } from '../../context/LanguageContext';
+import { getCopy } from '../../i18n/getCopy';
 
 const StyledAboutSection = styled.section`
   max-width: 900px;
@@ -153,52 +154,54 @@ const About = () => {
 
   return (
     <StyledAboutSection id="about" ref={revealContainer}>
-      <h2 className="numbered-heading">{t.about.title}</h2>
+      <h2 className="numbered-heading">{getCopy(t, 'about.title', 'About Me')}</h2>
 
       <div className="inner">
         <StyledText>
           <div>
             <p>
-              {t.about.p1Before} <a href="https://www.coeus-solutions.com/">Coeus</a>,{' '}
+              {getCopy(t, 'about.p1Before')} <a href="https://www.coeus-solutions.com/">Coeus</a>,{' '}
               <a href="https://www.techloyce.com/">Techloyce</a>,{' '}
-              <a href="https://www.soinskarisma.com/">Soins Karismä</a>, and right now{' '}
-              <a href="https://www.convert.com/">Convert</a> {t.about.p1After}
+              <a href="https://www.soinskarisma.com/">Soins Karismä</a>,{' '}
+              {getCopy(t, 'about.p1Now', 'and right now')}{' '}
+              <a href="https://www.convert.com/">Convert</a> {getCopy(t, 'about.p1After')}
             </p>
 
-            <p>{t.about.p2}</p>
+            <p>{getCopy(t, 'about.p2')}</p>
 
-            <p>{t.about.p3}</p>
+            <p>{getCopy(t, 'about.p3')}</p>
 
-            <p>{t.about.p4}</p>
+            <p>{getCopy(t, 'about.p4')}</p>
 
             <p>
-              {t.about.p5Before} <a href="https://www.linkedin.com/in/nauman-ilyas/">LinkedIn</a>{' '}
-              {t.about.p5After}
+              {getCopy(t, 'about.p5Before')}{' '}
+              <a href="https://www.linkedin.com/in/nauman-ilyas/">LinkedIn</a>{' '}
+              {getCopy(t, 'about.p5After')}
             </p>
 
             <p>
-              {t.about.certsBefore}{' '}
+              {getCopy(t, 'about.certsBefore')}{' '}
               <a
                 href="/certificates/gdpr-data-processing-and-privacy.pdf"
                 target="_blank"
                 rel="noreferrer">
-                {t.about.certGdpr}
+                {getCopy(t, 'about.certGdpr')}
               </a>
               ,{' '}
               <a
                 href="/certificates/pci-data-security-awareness.pdf"
                 target="_blank"
                 rel="noreferrer">
-                {t.about.certPci}
+                {getCopy(t, 'about.certPci')}
               </a>
-              , and{' '}
+              , {getCopy(t, 'about.certAnd', 'and')}{' '}
               <a href="/certificates/privacy-essentials.pdf" target="_blank" rel="noreferrer">
-                {t.about.certPrivacy}
+                {getCopy(t, 'about.certPrivacy')}
               </a>
               .
             </p>
 
-            <p>{t.about.skillsIntro}</p>
+            <p>{getCopy(t, 'about.skillsIntro')}</p>
           </div>
 
           <ul className="skills-list">
@@ -215,7 +218,7 @@ const About = () => {
               height={500}
               quality={95}
               formats={['AUTO', 'WEBP', 'AVIF']}
-              alt="Headshot of Nauman Ilyas"
+              alt={getCopy(t, 'about.photoAlt', 'Headshot of Nauman Ilyas')}
             />
           </div>
         </StyledPic>

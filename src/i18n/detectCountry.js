@@ -68,6 +68,9 @@ const TZ_TO_COUNTRY = {
 
 const regionFromNavigator = () => {
   try {
+    if (typeof navigator === 'undefined') {
+      return null;
+    }
     const langs = navigator.languages || [navigator.language];
     for (let i = 0; i < langs.length; i += 1) {
       const tag = langs[i] || '';
@@ -87,6 +90,9 @@ const regionFromNavigator = () => {
 
 const browserLang = () => {
   try {
+    if (typeof navigator === 'undefined') {
+      return null;
+    }
     const langs = navigator.languages || [navigator.language];
     for (let i = 0; i < langs.length; i += 1) {
       const code = String(langs[i] || '')
