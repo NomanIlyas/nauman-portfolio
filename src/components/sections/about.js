@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { StaticImage } from 'gatsby-plugin-image';
 import styled from 'styled-components';
 import { srConfig } from '@config';
@@ -112,10 +112,117 @@ const StyledPic = styled.div`
     }
   }
 `;
+const StyledGallery = styled.div`
+  position: relative;
+  margin-top: 70px;
+  max-width: 760px;
+
+  .frame {
+    position: relative;
+    border-radius: var(--border-radius);
+
+    &:after {
+      content: '';
+      display: block;
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border: 2px solid var(--green);
+      border-radius: var(--border-radius);
+      top: 14px;
+      left: 14px;
+      z-index: -1;
+    }
+  }
+
+  .shot {
+    border-radius: var(--border-radius);
+    overflow: hidden;
+
+    &:first-child {
+      position: relative;
+    }
+
+    &:last-child {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      opacity: 0;
+      transition: opacity 1.2s ease-in-out;
+
+      &.is-active {
+        opacity: 1;
+      }
+    }
+
+    .img {
+      display: block;
+      width: 100%;
+      border-radius: var(--border-radius);
+    }
+  }
+
+  .dots {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 28px;
+
+    button {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+
+      &:before {
+        content: '';
+        display: block;
+        width: 9px;
+        height: 9px;
+        margin: 0 auto;
+        border-radius: 50%;
+        background-color: var(--lightest-navy);
+        transition: var(--transition);
+      }
+
+      &.is-active:before,
+      &:hover:before,
+      &:focus-visible:before {
+        background-color: var(--green);
+      }
+
+      &:focus-visible {
+        outline: none;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shot:last-child {
+      transition: none;
+    }
+  }
+`;
+
+const GALLERY_SLIDES = [
+  {
+    id: 'cafe',
+    label: 'Nauman working on a laptop in a cafe',
+  },
+  {
+    id: 'hills',
+    label: 'Nauman sitting on a rocky hillside',
+  },
+];
 
 const About = () => {
   const revealContainer = useRef(null);
   const prefersReducedMotion = usePrefersReducedMotion();
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [galleryPaused, setGalleryPaused] = useState(false);
 
   useEffect(() => {
     if (prefersReducedMotion) {
@@ -124,6 +231,18 @@ const About = () => {
 
     sr.reveal(revealContainer.current, srConfig());
   }, []);
+
+  useEffect(() => {
+    if (prefersReducedMotion || galleryPaused) {
+      return undefined;
+    }
+
+    const id = setInterval(() => {
+      setActiveSlide(current => (current + 1) % GALLERY_SLIDES.length);
+    }, 6000);
+
+    return () => clearInterval(id);
+  }, [activeSlide, galleryPaused, prefersReducedMotion]);
 
   const skills = [
     'PHP (Laravel / Symfony)',
@@ -170,6 +289,28 @@ const About = () => {
               Say hi on <a href="https://www.linkedin.com/in/nauman-ilyas/">LinkedIn</a> anytime.
             </p>
 
+            <p>
+              Training certificates:{' '}
+              <a
+                href="/certificates/gdpr-data-processing-and-privacy.pdf"
+                target="_blank"
+                rel="noreferrer">
+                GDPR &amp; data processing
+              </a>
+              ,{' '}
+              <a
+                href="/certificates/pci-data-security-awareness.pdf"
+                target="_blank"
+                rel="noreferrer">
+                PCI data security
+              </a>
+              , and{' '}
+              <a href="/certificates/privacy-essentials.pdf" target="_blank" rel="noreferrer">
+                privacy essentials
+              </a>
+              .
+            </p>
+
             <p>Here are a few technologies I’ve been working with recently:</p>
           </div>
 
@@ -191,6 +332,59 @@ const About = () => {
           </div>
         </StyledPic>
       </div>
+
+      <StyledGallery
+        role="region"
+        aria-label="Photo gallery"
+        onMouseEnter={() => setGalleryPaused(true)}
+        onMouseLeave={() => setGalleryPaused(false)}
+        onFocus={() => setGalleryPaused(true)}
+        onBlur={event => {
+          if (!event.currentTarget.contains(event.relatedTarget)) {
+            setGalleryPaused(false);
+          }
+        }}>
+        <div className="frame">
+          <div
+            className={activeSlide === 0 ? 'shot is-active' : 'shot'}
+            aria-hidden={activeSlide !== 0}>
+            <StaticImage
+              className="img"
+              src="../../images/gallery/cafe.jpg"
+              width={1200}
+              height={800}
+              quality={90}
+              formats={['AUTO', 'WEBP', 'AVIF']}
+              alt={GALLERY_SLIDES[0].label}
+            />
+          </div>
+          <div
+            className={activeSlide === 1 ? 'shot is-active' : 'shot'}
+            aria-hidden={activeSlide !== 1}>
+            <StaticImage
+              className="img"
+              src="../../images/gallery/hills.jpg"
+              width={1200}
+              height={800}
+              quality={90}
+              formats={['AUTO', 'WEBP', 'AVIF']}
+              alt={GALLERY_SLIDES[1].label}
+            />
+          </div>
+        </div>
+        <div className="dots">
+          {GALLERY_SLIDES.map((slide, index) => (
+            <button
+              key={slide.id}
+              type="button"
+              className={activeSlide === index ? 'is-active' : undefined}
+              aria-label={`Show photo: ${slide.label}`}
+              aria-pressed={activeSlide === index}
+              onClick={() => setActiveSlide(index)}
+            />
+          ))}
+        </div>
+      </StyledGallery>
     </StyledAboutSection>
   );
 };
