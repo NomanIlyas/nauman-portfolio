@@ -6,6 +6,7 @@ import { srConfig } from '@config';
 import sr from '@utils/sr';
 import { Icon } from '@components/icons';
 import { usePrefersReducedMotion } from '@hooks';
+import { useLanguage } from '../../context/LanguageContext';
 
 const StyledProjectsSection = styled.section`
   display: flex;
@@ -195,6 +196,7 @@ const Projects = () => {
   const revealArchiveLink = useRef(null);
   const revealProjects = useRef([]);
   const prefersReducedMotion = usePrefersReducedMotion();
+  const { t } = useLanguage();
 
   useEffect(() => {
     if (prefersReducedMotion) {
@@ -265,10 +267,10 @@ const Projects = () => {
 
   return (
     <StyledProjectsSection>
-      <h2 ref={revealTitle}>Other Noteworthy Projects</h2>
+      <h2 ref={revealTitle}>{t.projects.title}</h2>
 
       <Link className="inline-link archive-link" to="/archive" ref={revealArchiveLink}>
-        view the archive
+        {t.projects.archive}
       </Link>
 
       <ul className="projects-grid">
@@ -303,7 +305,7 @@ const Projects = () => {
       </ul>
 
       <button className="more-button" onClick={() => setShowMore(!showMore)}>
-        Show {showMore ? 'Less' : 'More'}
+        {showMore ? t.projects.showLess : t.projects.showMore}
       </button>
     </StyledProjectsSection>
   );

@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import { Icon } from '@components/icons';
 import { socialMedia } from '@config';
+import { useLanguage } from '../context/LanguageContext';
 
 const StyledFooter = styled.footer`
   ${({ theme }) => theme.mixins.flexCenter};
@@ -68,6 +69,7 @@ const StyledCredit = styled.div`
 `;
 
 const Footer = () => {
+  const { t } = useLanguage();
   const [githubInfo, setGitHubInfo] = useState({
     stars: null,
     forks: null,
@@ -106,10 +108,10 @@ const Footer = () => {
 
       <StyledCredit tabindex="-1">
         <a href="https://github.com/hassaantahir0">
-          <div>Built by Nauman Ilyas</div>
+          <div>{t.footer.builtBy}</div>
         </a>
         <a href="https://github.com/bchiang7/v4">
-          <div>Design by Brittany Chiang</div>
+          <div>{t.footer.designBy}</div>
 
           {githubInfo.stars && githubInfo.forks && (
             <div className="github-stats">

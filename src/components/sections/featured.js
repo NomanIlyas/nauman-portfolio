@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useStaticQuery, graphql } from 'gatsby';
 import { GatsbyImage, getImage } from 'gatsby-plugin-image';
 import styled from 'styled-components';
@@ -6,6 +6,17 @@ import sr from '@utils/sr';
 import { srConfig } from '@config';
 import { Icon } from '@components/icons';
 import { usePrefersReducedMotion } from '@hooks';
+import { useLanguage } from '../../context/LanguageContext';
+
+const FEATURED_LIMIT = 4;
+
+const StyledFeaturedSection = styled.section`
+  .more-button {
+    ${({ theme }) => theme.mixins.button};
+    margin: 80px auto 0;
+    display: block;
+  }
+`;
 
 const StyledProjectsGrid = styled.ul`
   ${({ theme }) => theme.mixins.resetList};
@@ -308,7 +319,7 @@ const Featured = () => {
     {
       featured: allMarkdownRemark(
         filter: { fileAbsolutePath: { regex: "/content/featured/" } }
-        sort: { fields: [frontmatter___date], order: ASC }
+        sort: { fields: [frontmatter___date], order: DESC }
       ) {
         edges {
           node {
@@ -332,9 +343,13 @@ const Featured = () => {
   `);
 
   const featuredProjects = data.featured.edges.filter(({ node }) => node);
+  const [showMore, setShowMore] = useState(false);
   const revealTitle = useRef(null);
   const revealProjects = useRef([]);
   const prefersReducedMotion = usePrefersReducedMotion();
+  const { t } = useLanguage();
+
+  const projectsToShow = showMore ? featuredProjects : featuredProjects.slice(0, FEATURED_LIMIT);
 
   useEffect(() => {
     if (prefersReducedMotion) {
@@ -343,17 +358,17 @@ const Featured = () => {
 
     sr.reveal(revealTitle.current, srConfig());
     revealProjects.current.forEach((ref, i) => sr.reveal(ref, srConfig(i * 100)));
-  }, []);
+  }, [showMore]);
 
   return (
-    <section id="projects">
+    <StyledFeaturedSection id="projects">
       <h2 className="numbered-heading" ref={revealTitle}>
-        Some Things I’ve Built
+        {t.featured.title}
       </h2>
 
       <StyledProjectsGrid>
-        {featuredProjects &&
-          featuredProjects.map(({ node }, i) => {
+        {projectsToShow &&
+          projectsToShow.map(({ node }, i) => {
             const { frontmatter, html } = node;
             const { external, title, tech, github, cover, cta } = frontmatter;
             const image = getImage(cover);
@@ -362,7 +377,7 @@ const Featured = () => {
               <StyledProject key={i} ref={el => (revealProjects.current[i] = el)}>
                 <div className="project-content">
                   <div>
-                    <p className="project-overline">Featured Project</p>
+                    <p className="project-overline">{t.featured.overline}</p>
 
                     <h3 className="project-title">
                       <a href={external}>{title}</a>
@@ -410,7 +425,13 @@ const Featured = () => {
             );
           })}
       </StyledProjectsGrid>
-    </section>
+
+      {featuredProjects.length > FEATURED_LIMIT && (
+        <button className="more-button" onClick={() => setShowMore(!showMore)}>
+          {showMore ? t.featured.showLess : t.featured.loadMore}
+        </button>
+      )}
+    </StyledFeaturedSection>
   );
 };
 

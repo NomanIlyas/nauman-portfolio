@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import styled, { ThemeProvider } from 'styled-components';
 import { Head, Loader, Nav, Social, Email, Footer } from '@components';
 import { GlobalStyle, theme } from '@styles';
+import { LanguageProvider, useLanguage } from '../context/LanguageContext';
 
 const StyledContent = styled.div`
   display: flex;
@@ -10,9 +11,9 @@ const StyledContent = styled.div`
   min-height: 100vh;
 `;
 
-const Layout = ({ children, location }) => {
+const LayoutInner = ({ children, location, isLoading, setIsLoading }) => {
   const isHome = location.pathname === '/';
-  const [isLoading, setIsLoading] = useState(isHome);
+  const { t } = useLanguage();
 
   // Sets target="_blank" rel="noopener noreferrer" on external links
   const handleExternalLinks = () => {
@@ -55,7 +56,7 @@ const Layout = ({ children, location }) => {
           <GlobalStyle />
 
           <a className="skip-to-content" href="#content">
-            Skip to Content
+            {t.skipToContent}
           </a>
 
           {isLoading && isHome ? (
@@ -75,6 +76,26 @@ const Layout = ({ children, location }) => {
         </ThemeProvider>
       </div>
     </>
+  );
+};
+
+LayoutInner.propTypes = {
+  children: PropTypes.node.isRequired,
+  location: PropTypes.object.isRequired,
+  isLoading: PropTypes.bool.isRequired,
+  setIsLoading: PropTypes.func.isRequired,
+};
+
+const Layout = ({ children, location }) => {
+  const isHome = location.pathname === '/';
+  const [isLoading, setIsLoading] = useState(isHome);
+
+  return (
+    <LanguageProvider>
+      <LayoutInner location={location} isLoading={isLoading} setIsLoading={setIsLoading}>
+        {children}
+      </LayoutInner>
+    </LanguageProvider>
   );
 };
 

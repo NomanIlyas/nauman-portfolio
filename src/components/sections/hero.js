@@ -3,6 +3,7 @@ import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import styled from 'styled-components';
 import { navDelay, loaderDelay } from '@utils';
 import { usePrefersReducedMotion } from '@hooks';
+import { useLanguage } from '../../context/LanguageContext';
 
 const StyledHeroSection = styled.section`
   ${({ theme }) => theme.mixins.flexCenter};
@@ -49,6 +50,7 @@ const StyledHeroSection = styled.section`
 const Hero = () => {
   const [isMounted, setIsMounted] = useState(false);
   const prefersReducedMotion = usePrefersReducedMotion();
+  const { t } = useLanguage();
 
   useEffect(() => {
     if (prefersReducedMotion) {
@@ -59,24 +61,23 @@ const Hero = () => {
     return () => clearTimeout(timeout);
   }, []);
 
-  const one = <h1>Hi, my name is</h1>;
+  const one = <h1>{t.hero.greeting}</h1>;
   const two = <h2 className="big-heading">Nauman Ilyas.</h2>;
-  const three = <h3 className="big-heading">I build things that stay up.</h3>;
+  const three = <h3 className="big-heading">{t.hero.headline}</h3>;
   const four = (
     <>
       <p>
-        I’m a software engineer focused on reliable APIs, secure systems, and products people can
-        depend on. These days I’m working on experimentation and A/B testing stuff at{' '}
+        {t.hero.introBefore}{' '}
         <a href="https://www.convert.com/" target="_blank" rel="noreferrer">
           Convert
         </a>
-        .
+        {t.hero.introAfter}
       </p>
     </>
   );
   const five = (
     <a className="email-link" href="/resume.pdf" target="_blank" rel="noreferrer">
-      Check out my resume!
+      {t.hero.resumeCta}
     </a>
   );
 

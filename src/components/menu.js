@@ -5,6 +5,7 @@ import styled from 'styled-components';
 import { navLinks } from '@config';
 import { KEY_CODES } from '@utils';
 import { useOnClickOutside } from '@hooks';
+import { useLanguage } from '../context/LanguageContext';
 
 const StyledMenu = styled.div`
   display: none;
@@ -157,6 +158,7 @@ const StyledSidebar = styled.aside`
 
 const Menu = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { lang, setLang, t } = useLanguage();
 
   const toggleMenu = () => setMenuOpen(!menuOpen);
 
@@ -259,7 +261,7 @@ const Menu = () => {
                 {navLinks.map(({ url, name }, i) => (
                   <li key={i}>
                     <Link to={url} onClick={() => setMenuOpen(false)}>
-                      {name}
+                      {t.nav[name] || name}
                     </Link>
                   </li>
                 ))}
@@ -267,8 +269,39 @@ const Menu = () => {
             )}
 
             <a href="/resume.pdf" className="resume-link">
-              Resume
+              {t.resume}
             </a>
+
+            <div
+              style={{ marginTop: 20, fontFamily: 'var(--font-mono)', fontSize: 'var(--fz-sm)' }}>
+              <button
+                type="button"
+                onClick={() => setLang('en')}
+                style={{
+                  marginRight: 8,
+                  color: lang === 'en' ? 'var(--green)' : 'var(--lightest-slate)',
+                  background: 'transparent',
+                  border: '1px solid var(--green)',
+                  padding: '8px 12px',
+                  borderRadius: 'var(--border-radius)',
+                  cursor: 'pointer',
+                }}>
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang('es')}
+                style={{
+                  color: lang === 'es' ? 'var(--green)' : 'var(--lightest-slate)',
+                  background: 'transparent',
+                  border: '1px solid var(--green)',
+                  padding: '8px 12px',
+                  borderRadius: 'var(--border-radius)',
+                  cursor: 'pointer',
+                }}>
+                ES
+              </button>
+            </div>
           </nav>
         </StyledSidebar>
       </div>

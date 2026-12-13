@@ -15,6 +15,10 @@ module.exports = {
       url: 'https://www.linkedin.com/in/nauman-ilyas/',
     },
     {
+      name: 'Upwork',
+      url: 'https://www.upwork.com/freelancers/~0159a56a118273d26c',
+    },
+    {
       name: 'WhatsApp',
       url: 'https://wa.me/34637035856',
     },

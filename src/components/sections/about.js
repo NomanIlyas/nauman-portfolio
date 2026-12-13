@@ -4,6 +4,7 @@ import styled from 'styled-components';
 import { srConfig } from '@config';
 import sr from '@utils/sr';
 import { usePrefersReducedMotion } from '@hooks';
+import { useLanguage } from '../../context/LanguageContext';
 
 const StyledAboutSection = styled.section`
   max-width: 900px;
@@ -48,7 +49,8 @@ const StyledText = styled.div`
 `;
 const StyledPic = styled.div`
   position: relative;
-  max-width: 300px;
+  max-width: 280px;
+  align-self: start;
 
   @media (max-width: 768px) {
     margin: 50px auto 0;
@@ -60,6 +62,8 @@ const StyledPic = styled.div`
     display: block;
     position: relative;
     width: 100%;
+    max-height: 220px;
+    overflow: hidden;
     border-radius: var(--border-radius);
     background-color: var(--green);
 
@@ -80,6 +84,10 @@ const StyledPic = styled.div`
 
     .img {
       position: relative;
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      object-position: center 18%;
       border-radius: var(--border-radius);
       mix-blend-mode: multiply;
       filter: grayscale(100%) contrast(1);
@@ -116,6 +124,7 @@ const StyledPic = styled.div`
 const About = () => {
   const revealContainer = useRef(null);
   const prefersReducedMotion = usePrefersReducedMotion();
+  const { t } = useLanguage();
 
   useEffect(() => {
     if (prefersReducedMotion) {
@@ -144,65 +153,52 @@ const About = () => {
 
   return (
     <StyledAboutSection id="about" ref={revealContainer}>
-      <h2 className="numbered-heading">About Me</h2>
+      <h2 className="numbered-heading">{t.about.title}</h2>
 
       <div className="inner">
         <StyledText>
           <div>
             <p>
-              Hey — I’m Nauman. I care about reliable APIs, secure systems, and products that stay
-              up. I’ve spent the last 7+ years shipping that kind of work with teams like{' '}
-              <a href="https://www.coeus-solutions.com/">Coeus</a>,{' '}
+              {t.about.p1Before} <a href="https://www.coeus-solutions.com/">Coeus</a>,{' '}
               <a href="https://www.techloyce.com/">Techloyce</a>,{' '}
               <a href="https://www.soinskarisma.com/">Soins Karismä</a>, and right now{' '}
-              <a href="https://www.convert.com/">Convert</a> — using whatever tools fit, including
-              Laravel, Symfony, and Django, and many more.
+              <a href="https://www.convert.com/">Convert</a> {t.about.p1After}
+            </p>
+
+            <p>{t.about.p2}</p>
+
+            <p>{t.about.p3}</p>
+
+            <p>{t.about.p4}</p>
+
+            <p>
+              {t.about.p5Before} <a href="https://www.linkedin.com/in/nauman-ilyas/">LinkedIn</a>{' '}
+              {t.about.p5After}
             </p>
 
             <p>
-              I also work with language models: prompt engineering, agentic workflows, retrieval,
-              and MCP, plus TensorFlow, Keras, and OpenCV for the machine-learning side. I also do
-              embedded Arduino-based experimental projects.
-            </p>
-
-            <p>
-              On the security side, I build APIs and systems with modern attacks in mind — auth,
-              privacy controls, the usual hardening. Nothing is 100% secure, but I lock down as much
-              as we can realistically achieve today on my side of the stack.
-            </p>
-
-            <p>
-              Currently in Spain on an EU Blue Card — open to freelance/contractor, part-time, or
-              full-time.
-            </p>
-
-            <p>
-              Say hi on <a href="https://www.linkedin.com/in/nauman-ilyas/">LinkedIn</a> anytime.
-            </p>
-
-            <p>
-              Training certificates:{' '}
+              {t.about.certsBefore}{' '}
               <a
                 href="/certificates/gdpr-data-processing-and-privacy.pdf"
                 target="_blank"
                 rel="noreferrer">
-                GDPR &amp; data processing
+                {t.about.certGdpr}
               </a>
               ,{' '}
               <a
                 href="/certificates/pci-data-security-awareness.pdf"
                 target="_blank"
                 rel="noreferrer">
-                PCI data security
+                {t.about.certPci}
               </a>
               , and{' '}
               <a href="/certificates/privacy-essentials.pdf" target="_blank" rel="noreferrer">
-                privacy essentials
+                {t.about.certPrivacy}
               </a>
               .
             </p>
 
-            <p>Here are a few technologies I’ve been working with recently:</p>
+            <p>{t.about.skillsIntro}</p>
           </div>
 
           <ul className="skills-list">
@@ -215,7 +211,8 @@ const About = () => {
             <StaticImage
               className="img"
               src="../../images/me.jpg"
-              width={500}
+              width={700}
+              height={500}
               quality={95}
               formats={['AUTO', 'WEBP', 'AVIF']}
               alt="Headshot of Nauman Ilyas"

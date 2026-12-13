@@ -8,6 +8,7 @@ import { loaderDelay } from '@utils';
 import { useScrollDirection, usePrefersReducedMotion } from '@hooks';
 import { Menu } from '@components';
 import { IconLogo, IconHex } from '@components/icons';
+import { useLanguage } from '../context/LanguageContext';
 
 const StyledHeader = styled.header`
   ${({ theme }) => theme.mixins.flexBetween};
@@ -148,6 +149,26 @@ const StyledLinks = styled.div`
     margin-left: 15px;
     font-size: var(--fz-xs);
   }
+
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 15px;
+    font-family: var(--font-mono);
+    font-size: var(--fz-xs);
+    color: var(--lightest-slate);
+
+    button {
+      ${({ theme }) => theme.mixins.smallButton};
+      padding: 0.5rem 0.65rem;
+      margin: 0 2px;
+    }
+
+    button.active {
+      background-color: var(--green-tint);
+      color: var(--green);
+    }
+  }
 `;
 
 const Nav = ({ isHome }) => {
@@ -155,6 +176,7 @@ const Nav = ({ isHome }) => {
   const scrollDirection = useScrollDirection('down');
   const [scrolledToTop, setScrolledToTop] = useState(true);
   const prefersReducedMotion = usePrefersReducedMotion();
+  const { lang, setLang, t } = useLanguage();
 
   const handleScroll = () => {
     setScrolledToTop(window.pageYOffset < 50);
@@ -207,8 +229,27 @@ const Nav = ({ isHome }) => {
 
   const ResumeLink = (
     <a className="resume-button" href="/resume.pdf" target="_blank" rel="noopener noreferrer">
-      Resume
+      {t.resume}
     </a>
+  );
+
+  const LangSwitch = (
+    <div className="lang-switch" aria-label="Language">
+      <button
+        type="button"
+        className={lang === 'en' ? 'active' : ''}
+        onClick={() => setLang('en')}
+        aria-pressed={lang === 'en'}>
+        EN
+      </button>
+      <button
+        type="button"
+        className={lang === 'es' ? 'active' : ''}
+        onClick={() => setLang('es')}
+        aria-pressed={lang === 'es'}>
+        ES
+      </button>
+    </div>
   );
 
   return (
@@ -223,11 +264,14 @@ const Nav = ({ isHome }) => {
                 {navLinks &&
                   navLinks.map(({ url, name }, i) => (
                     <li key={i}>
-                      <Link to={url}>{name}</Link>
+                      <Link to={url}>{t.nav[name] || name}</Link>
                     </li>
                   ))}
               </ol>
-              <div>{ResumeLink}</div>
+              <div>
+                {ResumeLink}
+                {LangSwitch}
+              </div>
             </StyledLinks>
 
             <Menu />
@@ -250,7 +294,7 @@ const Nav = ({ isHome }) => {
                     navLinks.map(({ url, name }, i) => (
                       <CSSTransition key={i} classNames={fadeDownClass} timeout={timeout}>
                         <li key={i} style={{ transitionDelay: `${isHome ? i * 100 : 0}ms` }}>
-                          <Link to={url}>{name}</Link>
+                          <Link to={url}>{t.nav[name] || name}</Link>
                         </li>
                       </CSSTransition>
                     ))}
@@ -262,6 +306,7 @@ const Nav = ({ isHome }) => {
                   <CSSTransition classNames={fadeDownClass} timeout={timeout}>
                     <div style={{ transitionDelay: `${isHome ? navLinks.length * 100 : 0}ms` }}>
                       {ResumeLink}
+                      {LangSwitch}
                     </div>
                   </CSSTransition>
                 )}

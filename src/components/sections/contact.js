@@ -3,6 +3,7 @@ import styled from 'styled-components';
 import { srConfig, email, phone, phoneHref, whatsapp, calendar } from '@config';
 import sr from '@utils/sr';
 import { usePrefersReducedMotion } from '@hooks';
+import { useLanguage } from '../../context/LanguageContext';
 
 const StyledContactSection = styled.section`
   max-width: 600px;
@@ -66,6 +67,7 @@ const StyledContactSection = styled.section`
 const Contact = () => {
   const revealContainer = useRef(null);
   const prefersReducedMotion = usePrefersReducedMotion();
+  const { t } = useLanguage();
 
   useEffect(() => {
     if (prefersReducedMotion) {
@@ -77,24 +79,28 @@ const Contact = () => {
 
   return (
     <StyledContactSection id="contact" ref={revealContainer}>
-      <h2 className="numbered-heading overline">What’s Next?</h2>
+      <h2 className="numbered-heading overline">{t.contact.overline}</h2>
 
-      <h2 className="title">Get In Touch</h2>
+      <h2 className="title">{t.contact.title}</h2>
 
-      <p>
-        Open to freelance, contractor, part-time, or full-time gigs — or just a hello. Drop me a
-        line and I’ll do my best to get back to you!
-      </p>
+      <p>{t.contact.body}</p>
 
       <div className="contact-actions">
         <a className="email-link" href={`mailto:${email}`}>
-          Say Hello
+          {t.contact.sayHello}
         </a>
         <a className="alt-link" href={whatsapp} target="_blank" rel="noreferrer">
-          WhatsApp
+          {t.contact.whatsapp}
         </a>
         <a className="alt-link" href={calendar} target="_blank" rel="noreferrer">
-          Schedule a meeting
+          {t.contact.meeting}
+        </a>
+        <a
+          className="alt-link"
+          href="https://www.upwork.com/freelancers/~0159a56a118273d26c"
+          target="_blank"
+          rel="noreferrer">
+          {t.contact.upwork}
         </a>
       </div>
 
