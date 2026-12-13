@@ -8,10 +8,9 @@ const StyledSpotlight = styled.div`
   /* Above page content tint, below header / menu / dropdowns */
   z-index: 2;
   background: radial-gradient(
-    600px circle at var(--spotlight-x, -999px) var(--spotlight-y, -999px),
-    rgba(100, 255, 218, 0.09),
-    rgba(35, 53, 84, 0.05) 35%,
-    transparent 70%
+    var(--spotlight-size, 600px) circle at var(--spotlight-x, -999px) var(--spotlight-y, -999px),
+    var(--spotlight-color, rgba(29, 78, 216, 0.15)),
+    transparent 80%
   );
 `;
 

@@ -21,8 +21,8 @@ const GlobalStyle = createGlobalStyle`
   }
 
   ::selection {
-    background-color: var(--lightest-navy);
-    color: var(--lightest-slate);
+    background-color: var(--selection-bg);
+    color: var(--selection-text);
   }
 
   /* Provide basic, default focus styles.*/

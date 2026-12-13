@@ -102,7 +102,8 @@ const StyledPic = styled.div`
       height: 100%;
       border-radius: var(--border-radius);
       mix-blend-mode: multiply;
-      filter: grayscale(100%) contrast(1);
+      /* Teal multiply over slate-900 — keep photos crisp, not muddy */
+      filter: grayscale(100%) contrast(1.05) brightness(100%);
       transition: var(--transition);
     }
 
