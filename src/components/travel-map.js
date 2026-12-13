@@ -132,18 +132,17 @@ const StyledMap = styled.div`
   }
 
   .pop-land {
-    fill: #64748b; /* slate-500 — slightly lighter non-visited pop */
-    stroke: #94a3b8;
-    stroke-width: 0.7;
+    /* Flag texture fills the whole country shape (objectBoundingBox pattern) */
+    fill: url(#hover-flag-pattern);
+    stroke: #e2e8f0;
+    stroke-width: 0.85;
     stroke-linejoin: round;
     filter: url(#country-pop-shadow);
   }
 
   .pop-land.is-visited {
-    fill: var(--green);
-    fill-opacity: 1;
-    stroke: #99f6e4;
-    stroke-width: 0.9;
+    stroke: var(--green);
+    stroke-width: 1;
   }
 
   .tiny-dot {
@@ -207,10 +206,6 @@ const StyledMap = styled.div`
     fill: transparent;
     cursor: pointer;
     pointer-events: all;
-  }
-
-  .hover-flag {
-    pointer-events: none;
   }
 `;
 
@@ -513,6 +508,25 @@ const TravelMap = () => {
               <clipPath id="spain-flag-clip">
                 <circle cx="0" cy="-18.2" r="6.6" />
               </clipPath>
+              {/* Hover: stretch the flag across the country’s bounding box */}
+              {active && (
+                <pattern
+                  id="hover-flag-pattern"
+                  patternUnits="objectBoundingBox"
+                  patternContentUnits="objectBoundingBox"
+                  width={1}
+                  height={1}>
+                  <image
+                    href={`https://flagcdn.com/w640/${active.toLowerCase()}.png`}
+                    xlinkHref={`https://flagcdn.com/w640/${active.toLowerCase()}.png`}
+                    x={0}
+                    y={0}
+                    width={1}
+                    height={1}
+                    preserveAspectRatio="xMidYMid slice"
+                  />
+                </pattern>
+              )}
             </defs>
 
             {/* Base land — all countries; pointer targets via data-code */}
@@ -577,7 +591,7 @@ const TravelMap = () => {
               );
             })}
 
-            {/* Top layer clone — raised + scaled around centroid */}
+            {/* Top layer: country pops out and is filled with its full flag */}
             {activeGeo && activeGeo.d && (
               <g className="pop-layer" aria-hidden="true">
                 <g
@@ -590,9 +604,6 @@ const TravelMap = () => {
                     className={`pop-land${activeVisited ? ' is-visited' : ''}`}
                     d={activeGeo.d}
                   />
-                  {activeVisited && (activeGeo.area || 0) < SMALL_AREA && (
-                    <circle className="tiny-dot" cx={activeGeo.cx} cy={activeGeo.cy} r={3.6} />
-                  )}
                 </g>
               </g>
             )}
@@ -604,34 +615,6 @@ const TravelMap = () => {
                 cy={worldPaths.countries[currentCode].cy}
                 emphasized={active === currentCode}
               />
-            )}
-
-            {/* Hover: country flag on the country area (no name tooltip) */}
-            {active && activeGeo && (
-              <g
-                className="hover-flag"
-                transform={`translate(${activeGeo.cx} ${activeGeo.cy})`}
-                aria-hidden="true">
-                <rect
-                  x={-15}
-                  y={-11}
-                  width={30}
-                  height={22}
-                  rx={3}
-                  fill="#0f172a"
-                  stroke="var(--green)"
-                  strokeWidth={1.4}
-                />
-                <image
-                  href={`https://flagcdn.com/w80/${active.toLowerCase()}.png`}
-                  xlinkHref={`https://flagcdn.com/w80/${active.toLowerCase()}.png`}
-                  x={-12.5}
-                  y={-9}
-                  width={25}
-                  height={18}
-                  preserveAspectRatio="xMidYMid slice"
-                />
-              </g>
             )}
           </svg>
         </div>
