@@ -36,6 +36,39 @@ function popScaleForArea(area) {
   return 1.05;
 }
 
+/**
+ * Largest subpath bbox from an SVG path `d` (by axis-aligned area).
+ * Used so Spain's flag stripes map to the mainland, not the Canaries-stretched full bbox.
+ */
+function largestSubpathBBox(d) {
+  if (!d) {
+    return null;
+  }
+  const parts = d.match(/M[^M]+/g) || [];
+  let best = null;
+  parts.forEach(part => {
+    const nums = part.match(/-?\d*\.?\d+(?:e[-+]?\d+)?/gi) || [];
+    const xs = [];
+    const ys = [];
+    for (let i = 0; i + 1 < nums.length; i += 2) {
+      xs.push(Number(nums[i]));
+      ys.push(Number(nums[i + 1]));
+    }
+    if (!xs.length) {
+      return;
+    }
+    const minX = Math.min(...xs);
+    const maxX = Math.max(...xs);
+    const minY = Math.min(...ys);
+    const maxY = Math.max(...ys);
+    const area = (maxX - minX) * (maxY - minY);
+    if (!best || area > best.area) {
+      best = { minX, maxX, minY, maxY, area };
+    }
+  });
+  return best;
+}
+
 const StyledMap = styled.div`
   width: 100%;
   max-width: 100%;
@@ -294,6 +327,14 @@ const TravelMap = () => {
     const hit = visited.find(c => c.current);
     return hit ? hit.code : null;
   }, [visited]);
+  /* Mainland bbox so flag stripes aren't stretched by overseas territories (Canaries). */
+  const homeMainland = useMemo(() => {
+    if (!currentCode) {
+      return null;
+    }
+    const geo = worldPaths.countries[currentCode];
+    return geo ? largestSubpathBBox(geo.d) : null;
+  }, [currentCode]);
   const visitedNameByCode = useMemo(() => {
     const map = {};
     visited.forEach(c => {
@@ -522,17 +563,23 @@ const TravelMap = () => {
               <clipPath id="spain-flag-clip">
                 <circle cx="0" cy="-18.2" r="6.6" />
               </clipPath>
-              {/* Spain flag: official 1:2:1 red / yellow / red (three bands, not two) */}
-              <pattern
-                id="spain-stripes"
-                patternUnits="objectBoundingBox"
-                patternContentUnits="objectBoundingBox"
-                width={1}
-                height={1}>
-                <rect x={0} y={0} width={1} height={0.25} fill="#c60b1e" />
-                <rect x={0} y={0.25} width={1} height={0.5} fill="#ffc400" />
-                <rect x={0} y={0.75} width={1} height={0.25} fill="#c60b1e" />
-              </pattern>
+              {/* Spain flag on mainland only (userSpaceOnUse) — Canaries would stretch objectBoundingBox */}
+              {homeMainland && (
+                <linearGradient
+                  id="spain-stripes"
+                  gradientUnits="userSpaceOnUse"
+                  x1={homeMainland.minX}
+                  y1={homeMainland.minY}
+                  x2={homeMainland.minX}
+                  y2={homeMainland.maxY}>
+                  <stop offset="0%" stopColor="#c60b1e" />
+                  <stop offset="25%" stopColor="#c60b1e" />
+                  <stop offset="25%" stopColor="#ffc400" />
+                  <stop offset="75%" stopColor="#ffc400" />
+                  <stop offset="75%" stopColor="#c60b1e" />
+                  <stop offset="100%" stopColor="#c60b1e" />
+                </linearGradient>
+              )}
               {/* Hover: stretch the flag across the country’s bounding box */}
               {active && active !== 'ES' && (
                 <pattern
