@@ -126,9 +126,10 @@ const About = () => {
   }, []);
 
   const skills = [
-    'PHP (Laravel / Symfony)',
+    'Python',
+    'FastAPI',
+    'Laravel / Symfony',
     'Node.js / TypeScript',
-    'Python (FastAPI)',
     'React',
     'Secure API design',
     'OAuth / JWT auth',
@@ -149,13 +150,13 @@ const About = () => {
         <StyledText>
           <div>
             <p>
-              Hey — I’m Nauman. I like building backends that stay out of the way until something
-              breaks (and then making sure they don’t). I’ve spent the last 7+ years on APIs,
-              Laravel/Symfony, and cloud-y product work with teams like{' '}
+              Hey — I’m Nauman. I care about reliable APIs, secure systems, and products that stay
+              up. I’ve spent the last 7+ years shipping that kind of work with teams like{' '}
               <a href="https://www.coeus-solutions.com/">Coeus</a>,{' '}
               <a href="https://www.techloyce.com/">Techloyce</a>,{' '}
               <a href="https://www.soinskarisma.com/">Soins Karismä</a>, and right now{' '}
-              <a href="https://www.convert.com/">Convert</a>.
+              <a href="https://www.convert.com/">Convert</a> — using whatever tools fit, including
+              Laravel, Symfony, and Python.
             </p>
 
             <p>

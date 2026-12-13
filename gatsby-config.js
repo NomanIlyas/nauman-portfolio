@@ -4,7 +4,7 @@ module.exports = {
   siteMetadata: {
     title: 'Nauman Ilyas',
     description:
-      'Nauman Ilyas is a senior software engineer who specializes in scalable backends, APIs, and cloud-native platforms.',
+      'Nauman Ilyas is a software engineer who builds reliable APIs, secure systems, and products that stay up.',
     siteUrl: 'https://github.com/hassaantahir0', // No trailing slash allowed!
     image: '/og.png', // Path to your image you placed in the 'static' folder
     twitterUsername: '@Nuaman_Malik',

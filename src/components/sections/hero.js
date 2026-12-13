@@ -61,12 +61,12 @@ const Hero = () => {
 
   const one = <h1>Hi, my name is</h1>;
   const two = <h2 className="big-heading">Nauman Ilyas.</h2>;
-  const three = <h3 className="big-heading">I build scalable backends.</h3>;
+  const three = <h3 className="big-heading">I build things that stay up.</h3>;
   const four = (
     <>
       <p>
-        I’m a software engineer who hangs out in PHP (Laravel &amp; Symfony), APIs, and cloud-native
-        backends. These days I’m working on experimentation and A/B testing stuff at{' '}
+        I’m a software engineer focused on reliable APIs, secure systems, and products people can
+        depend on. These days I’m working on experimentation and A/B testing stuff at{' '}
         <a href="https://www.convert.com/" target="_blank" rel="noreferrer">
           Convert
         </a>
