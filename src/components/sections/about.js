@@ -30,18 +30,31 @@ const StyledAboutSection = styled.section`
       display: block;
     }
   }
-`;
 
-const StyledText = styled.div`
+  .skills-panel {
+    margin-top: 36px;
+  }
+
+  .skills-panel__intro {
+    margin: 0 0 18px;
+  }
+
   .skills-categories {
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
-    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(140px, 1fr));
+    gap: 18px 24px;
+
+    @media (min-width: 700px) {
+      grid-template-columns: repeat(3, minmax(140px, 1fr));
+    }
+
+    @media (min-width: 1000px) {
+      grid-template-columns: repeat(5, minmax(120px, 1fr));
+    }
   }
 
   .skills-category__title {
-    margin: 0 0 12px;
+    margin: 0 0 10px;
     color: var(--green);
     font-family: var(--font-mono);
     font-size: var(--fz-xs);
@@ -50,21 +63,16 @@ const StyledText = styled.div`
 
   ul.skills-list {
     display: grid;
-    grid-template-columns: repeat(2, minmax(140px, 200px));
-    grid-gap: 0 10px;
+    grid-template-columns: 1fr;
+    grid-gap: 0;
     padding: 0;
     margin: 0;
     overflow: hidden;
     list-style: none;
 
-    @media (min-width: 900px) {
-      grid-template-columns: repeat(4, minmax(140px, 200px));
-      grid-gap: 0 18px;
-    }
-
     li {
       position: relative;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       padding-left: 20px;
       font-family: var(--font-mono);
       font-size: var(--fz-xs);
@@ -80,6 +88,8 @@ const StyledText = styled.div`
     }
   }
 `;
+
+const StyledText = styled.div``;
 
 const StyledPic = styled.div`
   position: relative;
@@ -102,33 +112,19 @@ const StyledPic = styled.div`
     width: 100%;
     height: 404px;
     border-radius: var(--border-radius);
-    background-color: var(--green);
+    overflow: hidden;
+    background-color: var(--light-navy);
+    pointer-events: none;
 
     @media (max-width: 1080px) {
       height: 356px;
     }
 
-    &:hover,
-    &:focus {
-      outline: 0;
-
-      &:after {
-        top: 15px;
-        left: 15px;
-      }
-
-      .img {
-        filter: none;
-        mix-blend-mode: normal;
-      }
-    }
-
     .img {
       position: relative;
       border-radius: var(--border-radius);
-      mix-blend-mode: multiply;
-      filter: grayscale(100%) contrast(1.05) brightness(100%);
-      transition: var(--transition);
+      mix-blend-mode: normal;
+      filter: none;
       height: 100% !important;
 
       img,
@@ -136,31 +132,6 @@ const StyledPic = styled.div`
         object-fit: cover !important;
         object-position: 40% 18% !important;
       }
-    }
-
-    &:before,
-    &:after {
-      content: '';
-      display: block;
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      border-radius: var(--border-radius);
-      transition: var(--transition);
-    }
-
-    &:before {
-      top: 0;
-      left: 0;
-      background-color: var(--navy);
-      mix-blend-mode: screen;
-    }
-
-    &:after {
-      border: 2px solid var(--green);
-      top: 20px;
-      left: 20px;
-      z-index: -1;
     }
   }
 `;
@@ -330,8 +301,6 @@ const About = () => {
 
               <p>{getCopy(t, 'about.p3')}</p>
 
-              <p>{getCopy(t, 'about.p4')}</p>
-
               <p>
                 {getCopy(t, 'about.p5Before')}{' '}
                 <a href="https://www.linkedin.com/in/nauman-ilyas/">LinkedIn</a>{' '}
@@ -359,21 +328,6 @@ const About = () => {
                 </a>
                 .
               </p>
-
-              <p>{getCopy(t, 'about.skillsIntro')}</p>
-            </div>
-
-            <div className="skills-categories">
-              {skillCategories.map(category => (
-                <div className="skills-category" key={category.id}>
-                  <h3 className="skills-category__title">{category.title}</h3>
-                  <ul className="skills-list" aria-label={category.title}>
-                    {category.items.map(item => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
             </div>
           </StyledText>
 
@@ -392,6 +346,22 @@ const About = () => {
               </div>
             </StyledPic>
           )}
+        </div>
+
+        <div className="skills-panel">
+          <p className="skills-panel__intro">{getCopy(t, 'about.skillsIntro')}</p>
+          <div className="skills-categories">
+            {skillCategories.map(category => (
+              <div className="skills-category" key={category.id}>
+                <h3 className="skills-category__title">{category.title}</h3>
+                <ul className="skills-list" aria-label={category.title}>
+                  {category.items.map(item => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
