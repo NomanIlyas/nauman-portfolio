@@ -8,9 +8,6 @@ import worldPaths from '../data/world-paths.json';
 
 const VIEW = worldPaths.viewBox || '0 0 1000 480';
 const SMALL_AREA = worldPaths.smallAreaThreshold || 40;
-const VIEW_PARTS = (VIEW.match(/[\d.]+/g) || [0, 0, 1000, 480]).map(Number);
-const VB_W = VIEW_PARTS[2];
-const VB_H = VIEW_PARTS[3];
 
 /** Area-aware pop scale — tiny countries grow more, huge ones barely. */
 function popScaleForArea(area) {
@@ -212,20 +209,8 @@ const StyledMap = styled.div`
     pointer-events: all;
   }
 
-  .tooltip {
-    position: absolute;
-    z-index: 5;
+  .hover-flag {
     pointer-events: none;
-    transform: translate(-50%, calc(-100% - 10px));
-    padding: 6px 10px;
-    border-radius: var(--border-radius);
-    background: var(--light-navy);
-    border: 1px solid var(--lightest-navy);
-    color: var(--lightest-slate);
-    font-family: var(--font-mono);
-    font-size: var(--fz-xs);
-    white-space: nowrap;
-    box-shadow: 0 10px 30px -15px var(--navy-shadow);
   }
 `;
 
@@ -280,7 +265,6 @@ const TravelMap = () => {
   const stageRef = useRef(null);
   const svgRef = useRef(null);
   const [active, setActive] = useState(null);
-  const [tooltip, setTooltip] = useState(null);
   const [reduceMotion, setReduceMotion] = useState(false);
   const [popReady, setPopReady] = useState(false);
   const touchArmed = useRef(false);
@@ -349,60 +333,15 @@ const TravelMap = () => {
     [displayNames, visitedNameByCode],
   );
 
-  const placeTooltip = useCallback(
-    (code, x, y) => {
-      if (!stageRef.current || !code || !worldPaths.countries[code]) {
-        return;
-      }
-      const rect = stageRef.current.getBoundingClientRect();
-      const pad = 12;
-      const nextX = Math.min(Math.max(x, pad + 40), rect.width - pad - 40);
-      const nextY = Math.min(Math.max(y, pad + 28), rect.height - pad);
-      setActive(prev => (prev === code ? prev : code));
-      setTooltip(prev => {
-        if (
-          prev &&
-          prev.code === code &&
-          Math.abs(prev.x - nextX) < 3 &&
-          Math.abs(prev.y - nextY) < 3
-        ) {
-          return prev;
-        }
-        return { code, name: nameFor(code), x: nextX, y: nextY };
-      });
-    },
-    [nameFor],
-  );
-
-  const showAtClient = useCallback(
-    (code, clientX, clientY) => {
-      if (!stageRef.current || !code) {
-        return;
-      }
-      const rect = stageRef.current.getBoundingClientRect();
-      placeTooltip(code, clientX - rect.left, clientY - rect.top);
-    },
-    [placeTooltip],
-  );
-
-  const showAtCentroid = useCallback(
-    code => {
-      const geo = worldPaths.countries[code];
-      if (!geo || !stageRef.current || !svgRef.current) {
-        return;
-      }
-      const svgRect = svgRef.current.getBoundingClientRect();
-      const stageRect = stageRef.current.getBoundingClientRect();
-      const x = svgRect.left - stageRect.left + (geo.cx / VB_W) * svgRect.width;
-      const y = svgRect.top - stageRect.top + (geo.cy / VB_H) * svgRect.height;
-      placeTooltip(code, x, y);
-    },
-    [placeTooltip],
-  );
+  const activateCountry = useCallback(code => {
+    if (!code || !worldPaths.countries[code]) {
+      return;
+    }
+    setActive(prev => (prev === code ? prev : code));
+  }, []);
 
   const clearActive = useCallback(() => {
     setActive(null);
-    setTooltip(null);
     touchArmed.current = false;
   }, []);
 
@@ -416,14 +355,14 @@ const TravelMap = () => {
         return;
       }
       const code = codeFromEventTarget(e.target);
-      // Leaving a country onto ocean / empty map → drop name instantly
+      // Leaving a country onto ocean / empty map → clear instantly
       if (!code) {
         clearActive();
         return;
       }
-      showAtClient(code, e.clientX, e.clientY);
+      activateCountry(code);
     },
-    [clearActive, showAtClient],
+    [activateCountry, clearActive],
   );
 
   const onSvgPointerOver = useCallback(
@@ -436,9 +375,9 @@ const TravelMap = () => {
         clearActive();
         return;
       }
-      showAtClient(code, e.clientX, e.clientY);
+      activateCountry(code);
     },
-    [clearActive, showAtClient],
+    [activateCountry, clearActive],
   );
 
   const onSvgPointerOut = useCallback(
@@ -477,14 +416,14 @@ const TravelMap = () => {
           return;
         }
         touchArmed.current = true;
-        showAtClient(code, e.clientX, e.clientY);
+        activateCountry(code);
         return;
       }
       if (code) {
-        showAtClient(code, e.clientX, e.clientY);
+        activateCountry(code);
       }
     },
-    [active, clearActive, showAtClient],
+    [active, activateCountry, clearActive],
   );
 
   const onStagePointerDown = useCallback(
@@ -593,7 +532,7 @@ const TravelMap = () => {
                   tabIndex={isVisited ? 0 : -1}
                   role={isVisited ? 'button' : undefined}
                   aria-label={nameFor(code)}
-                  onFocus={() => showAtCentroid(code)}
+                  onFocus={() => activateCountry(code)}
                   onBlur={() => {
                     if (!touchArmed.current) {
                       clearActive();
@@ -602,7 +541,7 @@ const TravelMap = () => {
                   onKeyDown={e => {
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault();
-                      showAtCentroid(code);
+                      activateCountry(code);
                     }
                     if (e.key === 'Escape') {
                       clearActive();
@@ -666,13 +605,35 @@ const TravelMap = () => {
                 emphasized={active === currentCode}
               />
             )}
-          </svg>
 
-          {tooltip && (
-            <div className="tooltip" style={{ left: tooltip.x, top: tooltip.y }} role="status">
-              {tooltip.name}
-            </div>
-          )}
+            {/* Hover: country flag on the country area (no name tooltip) */}
+            {active && activeGeo && (
+              <g
+                className="hover-flag"
+                transform={`translate(${activeGeo.cx} ${activeGeo.cy})`}
+                aria-hidden="true">
+                <rect
+                  x={-15}
+                  y={-11}
+                  width={30}
+                  height={22}
+                  rx={3}
+                  fill="#0f172a"
+                  stroke="var(--green)"
+                  strokeWidth={1.4}
+                />
+                <image
+                  href={`https://flagcdn.com/w80/${active.toLowerCase()}.png`}
+                  xlinkHref={`https://flagcdn.com/w80/${active.toLowerCase()}.png`}
+                  x={-12.5}
+                  y={-9}
+                  width={25}
+                  height={18}
+                  preserveAspectRatio="xMidYMid slice"
+                />
+              </g>
+            )}
+          </svg>
         </div>
 
         <div className="stats">
