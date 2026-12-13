@@ -35,14 +35,12 @@ const StyledAboutSection = styled.section`
 const StyledText = styled.div`
   ul.skills-list {
     display: grid;
-    grid-template-columns: repeat(2, minmax(140px, 1fr));
-    grid-gap: 0 12px;
+    grid-template-columns: repeat(2, minmax(140px, 200px));
+    grid-gap: 0 10px;
     padding: 0;
     margin: 20px 0 0 0;
     overflow: hidden;
     list-style: none;
-    width: 100%;
-    max-width: 520px;
 
     li {
       position: relative;
@@ -69,10 +67,6 @@ const StyledPic = styled.div`
   width: 100%;
   justify-self: start;
   align-self: start;
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-
   @media (max-width: 1080px) {
     max-width: 356px;
   }
@@ -149,46 +143,6 @@ const StyledPic = styled.div`
       z-index: -1;
     }
   }
-
-  .languages {
-    width: 100%;
-  }
-
-  .languages__title {
-    margin: 0 0 14px;
-    color: var(--green);
-    font-family: var(--font-mono);
-    font-size: var(--fz-xs);
-    font-weight: 400;
-  }
-
-  ul.languages-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-gap: 0 12px;
-    padding: 0;
-    margin: 0;
-    list-style: none;
-    width: 100%;
-
-    li {
-      position: relative;
-      margin-bottom: 10px;
-      padding-left: 20px;
-      font-family: var(--font-mono);
-      font-size: var(--fz-xs);
-      color: var(--slate);
-
-      &:before {
-        content: '▹';
-        position: absolute;
-        left: 0;
-        color: var(--green);
-        font-size: var(--fz-sm);
-        line-height: 12px;
-      }
-    }
-  }
 `;
 
 const StyledTravelMap = styled.div`
@@ -253,6 +207,18 @@ const About = () => {
   }, []);
 
   const skills = [
+    'Python',
+    'JavaScript',
+    'TypeScript',
+    'PHP',
+    'SQL',
+    'HTML / CSS',
+    'Bash / Shell',
+    'C / C++',
+    'GraphQL',
+    'JSON / YAML',
+    'Markdown',
+    'Dockerfile',
     'FastAPI',
     'Laravel / Symfony',
     'Node.js',
@@ -269,23 +235,7 @@ const About = () => {
     'Django',
   ];
 
-  const codingLanguages = [
-    'Python',
-    'JavaScript',
-    'TypeScript',
-    'PHP',
-    'SQL',
-    'HTML / CSS',
-    'Bash / Shell',
-    'C / C++',
-    'GraphQL',
-    'JSON / YAML',
-    'Markdown',
-    'Dockerfile',
-  ];
-
   const altSeaside = getCopy(t, 'about.photoAltSeaside', 'Nauman Ilyas by the seaside');
-  const languagesTitle = getCopy(t, 'about.languagesTitle', 'Coding languages:');
   const mapCaption = getCopy(
     t,
     'about.mapCaption',
@@ -362,15 +312,6 @@ const About = () => {
                   alt={altSeaside}
                   imgStyle={{ objectFit: 'cover', objectPosition: '40% 18%' }}
                 />
-              </div>
-
-              <div className="languages">
-                <p className="languages__title">{languagesTitle}</p>
-                <ul className="languages-list">
-                  {codingLanguages.map(language => (
-                    <li key={language}>{language}</li>
-                  ))}
-                </ul>
               </div>
             </StyledPic>
           )}
