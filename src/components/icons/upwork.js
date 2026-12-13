@@ -1,14 +1,12 @@
 import React from 'react';
 
+// Do not add className="feather": GlobalStyle sets svg.feather { fill: none },
+// which hides this filled Font Awesome glyph.
 const IconUpwork = () => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    role="img"
-    viewBox="0 0 24 24"
-    fill="currentColor"
-    className="feather feather-upwork">
+  <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 641 512" fill="currentColor">
     <title>Upwork</title>
-    <path d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.248-1.172.011-.042c.559-3.107 1.911-8.048 5.357-8.048 1.399 0 2.586.977 2.586 2.53 0 2.24-2.454 4.959-5.128 4.959zm.457-9.202c-4.139 0-6.109 3.67-6.99 8.08C10.91 9.364 9.607 7.214 7.973 4.756L5.093 3.99v6.504c0 1.385-.56 2.58-2.092 2.58S.91 11.795.91 10.41V3.99H0v6.504c0 2.906 1.627 4.67 4.004 4.67 2.05 0 3.708-1.256 4.154-2.99.79 1.65 2.032 3.79 4.187 3.79 3.096 0 4.388-2.463 4.388-5.505 0-.5-.04-.99-.117-1.46.56.79 1.96 1.79 3.524 1.79 3.132 0 5.56-2.905 5.56-6.355 0-3.352-2.174-5.505-5.139-5.505z" />
+    {/* Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. */}
+    <path d="M494.7 295.6c-50.3 0-83.5-38.9-92.8-53.9c11.9-95.3 46.8-125.4 92.8-125.4c45.5 0 80.9 36.4 80.9 89.7s-35.4 89.7-80.9 89.7zm0-237.8c-81.9 0-127.8 53.4-141 108.4c-14.9-28-25.9-65.5-34.5-100.3H206v141c0 51.1-23.3 89-68.8 89s-71.6-37.8-71.6-89l.5-141H.8v141c0 41.1 13.3 78.4 37.6 105.1c25 27.5 59.2 41.8 98.8 41.8c78.8 0 133.8-60.4 133.8-146.9V112.1c8.2 31.2 27.8 91.1 65.3 143.6l-35 199.4h66.4l23.1-141.3c7.6 6.3 15.7 12 24.2 17c22.2 14 47.7 21.9 73.9 22.8c0 0 4 .2 6.1 .2c81.2 0 145.9-62.9 145.9-147.8s-64.8-148.1-146-148.1z" />
   </svg>
 );
 
