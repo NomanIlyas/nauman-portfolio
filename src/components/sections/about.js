@@ -156,12 +156,13 @@ const About = () => {
               <a href="https://www.techloyce.com/">Techloyce</a>,{' '}
               <a href="https://www.soinskarisma.com/">Soins Karismä</a>, and right now{' '}
               <a href="https://www.convert.com/">Convert</a> — using whatever tools fit, including
-              Laravel, Symfony, and Python.
+              Laravel, Symfony, and Django, and many more.
             </p>
 
             <p>
               I also work with language models: prompt engineering, agentic workflows, retrieval,
-              and MCP, plus TensorFlow, Keras, and OpenCV for the machine-learning side.
+              and MCP, plus TensorFlow, Keras, and OpenCV for the machine-learning side. I also do
+              embedded Arduino-based experimental projects.
             </p>
 
             <p>
@@ -171,9 +172,8 @@ const About = () => {
             </p>
 
             <p>
-              Outside of code, I love exploring different countries and cultures. I’m currently in
-              Spain on an EU Blue Card — and I’m open to more opportunities, whether that’s
-              freelance/contractor work, part-time, or full-time.
+              Currently in Spain on an EU Blue Card — open to freelance/contractor, part-time, or
+              full-time.
             </p>
 
             <p>
