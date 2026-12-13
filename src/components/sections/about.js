@@ -35,12 +35,14 @@ const StyledAboutSection = styled.section`
 const StyledText = styled.div`
   ul.skills-list {
     display: grid;
-    grid-template-columns: repeat(2, minmax(140px, 200px));
-    grid-gap: 0 10px;
+    grid-template-columns: repeat(2, minmax(140px, 1fr));
+    grid-gap: 0 12px;
     padding: 0;
     margin: 20px 0 0 0;
     overflow: hidden;
     list-style: none;
+    width: 100%;
+    max-width: 520px;
 
     li {
       position: relative;
@@ -148,87 +150,44 @@ const StyledPic = styled.div`
     }
   }
 
-  /* EU Blue Card — same frame language as the profile photo */
-  .eu-blue-card {
-    ${({ theme }) => theme.mixins.boxShadow};
-    position: relative;
-    display: grid;
-    grid-template-columns: 96px 1fr;
-    gap: 16px;
-    align-items: center;
+  .languages {
     width: 100%;
-    padding: 14px 16px;
-    border-radius: var(--border-radius);
-    background-color: var(--light-navy);
-
-    &:after {
-      content: '';
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      width: 100%;
-      height: 100%;
-      border: 2px solid var(--green);
-      border-radius: var(--border-radius);
-      z-index: -1;
-      transition: var(--transition);
-      pointer-events: none;
-    }
-
-    &:hover:after {
-      top: 8px;
-      left: 8px;
-    }
   }
 
-  .eu-blue-card__photo {
-    width: 96px;
-    height: 120px;
-    border-radius: var(--border-radius);
-    overflow: hidden;
-    background-color: var(--green);
-    flex-shrink: 0;
-
-    .img {
-      height: 100% !important;
-      mix-blend-mode: multiply;
-      filter: grayscale(100%) contrast(1.05);
-
-      img,
-      [data-main-image] {
-        object-fit: cover !important;
-        object-position: 40% 18% !important;
-      }
-    }
-  }
-
-  .eu-blue-card__meta {
-    min-width: 0;
-    padding-right: 4px;
-  }
-
-  .eu-blue-card__label {
-    margin: 0 0 8px;
+  .languages__title {
+    margin: 0 0 14px;
     color: var(--green);
     font-family: var(--font-mono);
     font-size: var(--fz-xs);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    font-weight: 400;
   }
 
-  .eu-blue-card__name {
-    margin: 0 0 6px;
-    color: var(--lightest-slate);
-    font-size: var(--fz-xl);
-    font-weight: 600;
-    line-height: 1.15;
-  }
-
-  .eu-blue-card__place {
+  ul.languages-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-gap: 0 12px;
+    padding: 0;
     margin: 0;
-    color: var(--slate);
-    font-family: var(--font-mono);
-    font-size: var(--fz-xs);
+    list-style: none;
+    width: 100%;
+
+    li {
+      position: relative;
+      margin-bottom: 10px;
+      padding-left: 20px;
+      font-family: var(--font-mono);
+      font-size: var(--fz-xs);
+      color: var(--slate);
+
+      &:before {
+        content: '▹';
+        position: absolute;
+        left: 0;
+        color: var(--green);
+        font-size: var(--fz-sm);
+        line-height: 12px;
+      }
+    }
   }
 `;
 
@@ -294,10 +253,9 @@ const About = () => {
   }, []);
 
   const skills = [
-    'Python',
     'FastAPI',
     'Laravel / Symfony',
-    'Node.js / TypeScript',
+    'Node.js',
     'React',
     'Secure API design',
     'OAuth / JWT auth',
@@ -308,13 +266,26 @@ const About = () => {
     'TensorFlow / Keras',
     'MySQL / PostgreSQL',
     'AWS / Docker',
+    'Django',
+  ];
+
+  const codingLanguages = [
+    'Python',
+    'JavaScript',
+    'TypeScript',
+    'PHP',
+    'SQL',
+    'HTML / CSS',
+    'Bash / Shell',
+    'C / C++',
+    'GraphQL',
+    'JSON / YAML',
+    'Markdown',
+    'Dockerfile',
   ];
 
   const altSeaside = getCopy(t, 'about.photoAltSeaside', 'Nauman Ilyas by the seaside');
-  const altCard = getCopy(t, 'about.euBlueCardPhotoAlt', 'Portrait of Nauman Ilyas');
-  const euBlueCardLabel = getCopy(t, 'about.euBlueCardLabel', 'EU Blue Card');
-  const euBlueCardName = getCopy(t, 'about.euBlueCardName', 'Nauman Ilyas');
-  const euBlueCardPlace = getCopy(t, 'about.euBlueCardPlace', 'Spain');
+  const languagesTitle = getCopy(t, 'about.languagesTitle', 'Coding languages:');
   const mapCaption = getCopy(
     t,
     'about.mapCaption',
@@ -393,24 +364,13 @@ const About = () => {
                 />
               </div>
 
-              <div className="eu-blue-card" aria-label={`${euBlueCardLabel} — ${euBlueCardName}`}>
-                <div className="eu-blue-card__photo">
-                  <StaticImage
-                    className="img"
-                    src="../../images/me-seaside.jpg"
-                    width={192}
-                    height={240}
-                    quality={90}
-                    formats={['AUTO', 'WEBP', 'AVIF']}
-                    alt={altCard}
-                    imgStyle={{ objectFit: 'cover', objectPosition: '40% 18%' }}
-                  />
-                </div>
-                <div className="eu-blue-card__meta">
-                  <p className="eu-blue-card__label">{euBlueCardLabel}</p>
-                  <p className="eu-blue-card__name">{euBlueCardName}</p>
-                  <p className="eu-blue-card__place">{euBlueCardPlace}</p>
-                </div>
+              <div className="languages">
+                <p className="languages__title">{languagesTitle}</p>
+                <ul className="languages-list">
+                  {codingLanguages.map(language => (
+                    <li key={language}>{language}</li>
+                  ))}
+                </ul>
               </div>
             </StyledPic>
           )}
