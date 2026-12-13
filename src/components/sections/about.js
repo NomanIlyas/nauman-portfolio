@@ -67,6 +67,9 @@ const StyledPic = styled.div`
   width: 100%;
   justify-self: start;
   align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
 
   @media (max-width: 1080px) {
     max-width: 356px;
@@ -143,6 +146,89 @@ const StyledPic = styled.div`
       left: 20px;
       z-index: -1;
     }
+  }
+
+  /* EU Blue Card — same frame language as the profile photo */
+  .eu-blue-card {
+    ${({ theme }) => theme.mixins.boxShadow};
+    position: relative;
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 16px;
+    align-items: center;
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: var(--border-radius);
+    background-color: var(--light-navy);
+
+    &:after {
+      content: '';
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      width: 100%;
+      height: 100%;
+      border: 2px solid var(--green);
+      border-radius: var(--border-radius);
+      z-index: -1;
+      transition: var(--transition);
+      pointer-events: none;
+    }
+
+    &:hover:after {
+      top: 8px;
+      left: 8px;
+    }
+  }
+
+  .eu-blue-card__photo {
+    width: 96px;
+    height: 120px;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    background-color: var(--green);
+    flex-shrink: 0;
+
+    .img {
+      height: 100% !important;
+      mix-blend-mode: multiply;
+      filter: grayscale(100%) contrast(1.05);
+
+      img,
+      [data-main-image] {
+        object-fit: cover !important;
+        object-position: 40% 18% !important;
+      }
+    }
+  }
+
+  .eu-blue-card__meta {
+    min-width: 0;
+    padding-right: 4px;
+  }
+
+  .eu-blue-card__label {
+    margin: 0 0 8px;
+    color: var(--green);
+    font-family: var(--font-mono);
+    font-size: var(--fz-xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .eu-blue-card__name {
+    margin: 0 0 6px;
+    color: var(--lightest-slate);
+    font-size: var(--fz-xl);
+    font-weight: 600;
+    line-height: 1.15;
+  }
+
+  .eu-blue-card__place {
+    margin: 0;
+    color: var(--slate);
+    font-family: var(--font-mono);
+    font-size: var(--fz-xs);
   }
 `;
 
@@ -225,6 +311,10 @@ const About = () => {
   ];
 
   const altSeaside = getCopy(t, 'about.photoAltSeaside', 'Nauman Ilyas by the seaside');
+  const altCard = getCopy(t, 'about.euBlueCardPhotoAlt', 'Portrait of Nauman Ilyas');
+  const euBlueCardLabel = getCopy(t, 'about.euBlueCardLabel', 'EU Blue Card');
+  const euBlueCardName = getCopy(t, 'about.euBlueCardName', 'Nauman Ilyas');
+  const euBlueCardPlace = getCopy(t, 'about.euBlueCardPlace', 'Spain');
   const mapCaption = getCopy(
     t,
     'about.mapCaption',
@@ -301,6 +391,26 @@ const About = () => {
                   alt={altSeaside}
                   imgStyle={{ objectFit: 'cover', objectPosition: '40% 18%' }}
                 />
+              </div>
+
+              <div className="eu-blue-card" aria-label={`${euBlueCardLabel} — ${euBlueCardName}`}>
+                <div className="eu-blue-card__photo">
+                  <StaticImage
+                    className="img"
+                    src="../../images/me-seaside.jpg"
+                    width={192}
+                    height={240}
+                    quality={90}
+                    formats={['AUTO', 'WEBP', 'AVIF']}
+                    alt={altCard}
+                    imgStyle={{ objectFit: 'cover', objectPosition: '40% 18%' }}
+                  />
+                </div>
+                <div className="eu-blue-card__meta">
+                  <p className="eu-blue-card__label">{euBlueCardLabel}</p>
+                  <p className="eu-blue-card__name">{euBlueCardName}</p>
+                  <p className="eu-blue-card__place">{euBlueCardPlace}</p>
+                </div>
               </div>
             </StyledPic>
           )}
