@@ -1,13 +1,13 @@
 ---
-date: '2023-06-01'
+date: '08'
 title: 'AchieveTrack'
+cover: './demo.png'
 github: 'https://github.com/NomanIlyas/IPS-assignement'
 external: ''
 tech:
   - PHP
   - Laravel
   - MySQL
-showInProjects: true
 ---
 
 Achievement unlocking system for course portals — milestone events, badges, and tests for reliable deployment.

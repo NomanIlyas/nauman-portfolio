@@ -8,13 +8,16 @@ import { Icon } from '@components/icons';
 import { usePrefersReducedMotion } from '@hooks';
 import { useLanguage } from '../../context/LanguageContext';
 
-const FEATURED_LIMIT = 4;
+const FEATURED_PAGE_SIZE = 4;
 
 const StyledFeaturedSection = styled.section`
   .more-button {
-    ${({ theme }) => theme.mixins.button};
+    ${({ theme }) => theme.mixins.bigButton};
     margin: 80px auto 0;
     display: block;
+    min-width: 280px;
+    padding: 1.25rem 3.5rem;
+    font-size: var(--fz-md);
   }
 `;
 
@@ -343,13 +346,14 @@ const Featured = () => {
   `);
 
   const featuredProjects = data.featured.edges.filter(({ node }) => node);
-  const [showMore, setShowMore] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(FEATURED_PAGE_SIZE);
   const revealTitle = useRef(null);
   const revealProjects = useRef([]);
   const prefersReducedMotion = usePrefersReducedMotion();
   const { t } = useLanguage();
 
-  const projectsToShow = showMore ? featuredProjects : featuredProjects.slice(0, FEATURED_LIMIT);
+  const projectsToShow = featuredProjects.slice(0, visibleCount);
+  const hasMore = visibleCount < featuredProjects.length;
 
   useEffect(() => {
     if (prefersReducedMotion) {
@@ -358,7 +362,7 @@ const Featured = () => {
 
     sr.reveal(revealTitle.current, srConfig());
     revealProjects.current.forEach((ref, i) => sr.reveal(ref, srConfig(i * 100)));
-  }, [showMore]);
+  }, [visibleCount]);
 
   return (
     <StyledFeaturedSection id="projects">
@@ -374,13 +378,13 @@ const Featured = () => {
             const image = getImage(cover);
 
             return (
-              <StyledProject key={i} ref={el => (revealProjects.current[i] = el)}>
+              <StyledProject key={title} ref={el => (revealProjects.current[i] = el)}>
                 <div className="project-content">
                   <div>
                     <p className="project-overline">{t.featured.overline}</p>
 
                     <h3 className="project-title">
-                      <a href={external}>{title}</a>
+                      <a href={external || github || '#'}>{title}</a>
                     </h3>
 
                     <div
@@ -426,9 +430,11 @@ const Featured = () => {
           })}
       </StyledProjectsGrid>
 
-      {featuredProjects.length > FEATURED_LIMIT && (
-        <button className="more-button" onClick={() => setShowMore(!showMore)}>
-          {showMore ? t.featured.showLess : t.featured.loadMore}
+      {hasMore && (
+        <button
+          className="more-button"
+          onClick={() => setVisibleCount(count => count + FEATURED_PAGE_SIZE)}>
+          {t.featured.loadMore}
         </button>
       )}
     </StyledFeaturedSection>

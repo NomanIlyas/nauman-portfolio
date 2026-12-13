@@ -1,5 +1,5 @@
 ---
-date: '20'
+date: '14'
 title: '4ARTechnologies'
 cover: './demo.png'
 github: ''

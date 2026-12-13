@@ -1,6 +1,7 @@
 ---
-date: '2020-03-01'
+date: '01'
 title: 'Qaraad'
+cover: './demo.png'
 github: ''
 external: 'https://nomanilyas.github.io/Portfolio.github.io/assets/works/qaraad/index.html'
 tech:
@@ -8,7 +9,6 @@ tech:
   - CSS
   - JavaScript
   - Ecommerce
-showInProjects: true
 ---
 
 Ecommerce storefront concept and UI from the earlier personal portfolio showcase.

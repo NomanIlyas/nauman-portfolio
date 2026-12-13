@@ -1,6 +1,7 @@
 ---
-date: '2020-08-01'
+date: '05'
 title: 'Cultivo Media'
+cover: './demo.png'
 github: ''
 external: 'https://cultivomedia.com/'
 tech:
@@ -8,7 +9,6 @@ tech:
   - CSS
   - JavaScript
   - WordPress
-showInProjects: true
 ---
 
 Blogger / media-oriented site from client delivery work.

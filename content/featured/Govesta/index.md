@@ -1,6 +1,7 @@
 ---
-date: '2020-06-01'
+date: '04'
 title: 'Govesta'
+cover: './demo.png'
 github: 'https://github.com/NomanIlyas/govesta'
 external: ''
 tech:
@@ -8,8 +9,6 @@ tech:
   - Laravel
   - MySQL
   - JavaScript
-company: 'Coeus Solutions'
-showInProjects: true
 ---
 
 Real-estate web project from earlier portfolio work — property-focused UI and backend flows built with PHP/Laravel.

@@ -1,6 +1,7 @@
 ---
-date: '2021-09-01'
+date: '09'
 title: 'Personal Portfolio (v1)'
+cover: './demo.png'
 github: 'https://github.com/NomanIlyas/Portfolio.github.io'
 external: 'https://nomanilyas.github.io/Portfolio.github.io/'
 tech:
@@ -8,7 +9,6 @@ tech:
   - CSS
   - JavaScript
   - Bootstrap
-showInProjects: true
 ---
 
 Earlier personal portfolio site showcasing projects, experience, and contact details.
