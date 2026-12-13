@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { StaticImage } from 'gatsby-plugin-image';
 import styled from 'styled-components';
 import { srConfig } from '@config';
@@ -6,6 +6,8 @@ import sr from '@utils/sr';
 import { usePrefersReducedMotion } from '@hooks';
 import { useLanguage } from '../../context/LanguageContext';
 import { getCopy } from '../../i18n/getCopy';
+
+const DESKTOP_COLLAGE_MQ = '(min-width: 769px)';
 
 const StyledAboutSection = styled.section`
   max-width: 900px;
@@ -52,27 +54,20 @@ const StyledText = styled.div`
 
 const StyledPic = styled.div`
   position: relative;
-  max-width: 374px;
+  max-width: 404px;
   width: 100%;
   justify-self: start;
   align-self: start;
   /* room for the overlapping small frame */
-  padding-bottom: 62px;
+  padding-bottom: 67px;
 
   @media (max-width: 1080px) {
-    max-width: 330px;
+    max-width: 356px;
   }
 
+  /* Tablet/phone: About is one column — hide collage entirely */
   @media (max-width: 768px) {
-    margin: 50px auto 0;
-    max-width: 308px;
-    width: 72%;
-    padding-bottom: 53px;
-  }
-
-  @media (max-width: 480px) {
-    width: 78%;
-    max-width: 286px;
+    display: none;
   }
 
   .frame {
@@ -143,12 +138,12 @@ const StyledPic = styled.div`
   }
 
   .frame-large {
-    height: 374px;
+    height: 404px;
     z-index: 1;
 
     .gatsby-image-wrapper,
     .img {
-      height: 374px !important;
+      height: 404px !important;
     }
 
     .img img,
@@ -158,20 +153,11 @@ const StyledPic = styled.div`
     }
 
     @media (max-width: 1080px) {
-      height: 330px;
+      height: 356px;
 
       .gatsby-image-wrapper,
       .img {
-        height: 330px !important;
-      }
-    }
-
-    @media (max-width: 768px) {
-      height: 308px;
-
-      .gatsby-image-wrapper,
-      .img {
-        height: 308px !important;
+        height: 356px !important;
       }
     }
   }
@@ -180,14 +166,14 @@ const StyledPic = styled.div`
     position: absolute;
     /* Sit on the lower-right corner so the large face stays clear */
     width: 52%;
-    height: 209px;
+    height: 226px;
     right: 0;
     bottom: 0;
     z-index: 2;
 
     .gatsby-image-wrapper,
     .img {
-      height: 209px !important;
+      height: 226px !important;
     }
 
     .img img,
@@ -197,21 +183,11 @@ const StyledPic = styled.div`
     }
 
     @media (max-width: 1080px) {
-      height: 187px;
+      height: 202px;
 
       .gatsby-image-wrapper,
       .img {
-        height: 187px !important;
-      }
-    }
-
-    @media (max-width: 768px) {
-      width: 54%;
-      height: 171px;
-
-      .gatsby-image-wrapper,
-      .img {
-        height: 171px !important;
+        height: 202px !important;
       }
     }
   }
@@ -221,6 +197,12 @@ const About = () => {
   const revealContainer = useRef(null);
   const prefersReducedMotion = usePrefersReducedMotion();
   const { t } = useLanguage();
+  const [showCollage, setShowCollage] = useState(() => {
+    if (typeof window === 'undefined') {
+      return false;
+    }
+    return window.matchMedia(DESKTOP_COLLAGE_MQ).matches;
+  });
 
   useEffect(() => {
     if (prefersReducedMotion) {
@@ -228,6 +210,21 @@ const About = () => {
     }
 
     sr.reveal(revealContainer.current, srConfig());
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) {
+      return undefined;
+    }
+    const mq = window.matchMedia(DESKTOP_COLLAGE_MQ);
+    const apply = () => setShowCollage(mq.matches);
+    apply();
+    if (mq.addEventListener) {
+      mq.addEventListener('change', apply);
+      return () => mq.removeEventListener('change', apply);
+    }
+    mq.addListener(apply);
+    return () => mq.removeListener(apply);
   }, []);
 
   const skills = [
@@ -307,30 +304,32 @@ const About = () => {
           </ul>
         </StyledText>
 
-        <StyledPic>
-          <div className="frame frame-large">
-            <StaticImage
-              className="img"
-              src="../../images/me-seaside.jpg"
-              width={500}
-              quality={95}
-              formats={['AUTO', 'WEBP', 'AVIF']}
-              alt={altSeaside}
-              imgStyle={{ objectFit: 'cover', objectPosition: '40% 18%' }}
-            />
-          </div>
-          <div className="frame frame-small">
-            <StaticImage
-              className="img"
-              src="../../images/me.jpg"
-              width={400}
-              quality={95}
-              formats={['AUTO', 'WEBP', 'AVIF']}
-              alt={altStudio}
-              imgStyle={{ objectFit: 'cover', objectPosition: 'center 28%' }}
-            />
-          </div>
-        </StyledPic>
+        {showCollage && (
+          <StyledPic>
+            <div className="frame frame-large">
+              <StaticImage
+                className="img"
+                src="../../images/me-seaside.jpg"
+                width={500}
+                quality={95}
+                formats={['AUTO', 'WEBP', 'AVIF']}
+                alt={altSeaside}
+                imgStyle={{ objectFit: 'cover', objectPosition: '40% 18%' }}
+              />
+            </div>
+            <div className="frame frame-small">
+              <StaticImage
+                className="img"
+                src="../../images/me.jpg"
+                width={400}
+                quality={95}
+                formats={['AUTO', 'WEBP', 'AVIF']}
+                alt={altStudio}
+                imgStyle={{ objectFit: 'cover', objectPosition: 'center 28%' }}
+              />
+            </div>
+          </StyledPic>
+        )}
       </div>
     </StyledAboutSection>
   );

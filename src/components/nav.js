@@ -5,11 +5,12 @@ import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import styled, { css } from 'styled-components';
 import { navLinks } from '@config';
 import { loaderDelay } from '@utils';
-import { useScrollDirection, usePrefersReducedMotion } from '@hooks';
+import { useActiveSection, usePrefersReducedMotion } from '@hooks';
 import { Menu } from '@components';
 import { IconLogo, IconHex } from '@components/icons';
 import { useLanguage } from '../context/LanguageContext';
 import { getCopy } from '../i18n/getCopy';
+import { sectionIdFromHref } from '../hooks/useActiveSection';
 import LanguageSelect from './language-select';
 
 const StyledHeader = styled.header`
@@ -35,26 +36,16 @@ const StyledHeader = styled.header`
     padding: 0 25px;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    ${props =>
-    props.scrollDirection === 'up' &&
-      !props.scrolledToTop &&
-      css`
-        height: var(--nav-scroll-height);
-        transform: translateY(0px);
-        background-color: rgba(10, 25, 47, 0.85);
-        box-shadow: 0 10px 30px -10px var(--navy-shadow);
-      `};
-
-    ${props =>
-    props.scrollDirection === 'down' &&
-      !props.scrolledToTop &&
-      css`
-        height: var(--nav-scroll-height);
-        transform: translateY(calc(var(--nav-scroll-height) * -1));
-        box-shadow: 0 10px 30px -10px var(--navy-shadow);
-      `};
-  }
+  /* Stay visible while scrolling so the active nav highlight remains in view.
+     Compact height + shadow when past the hero (no hide-on-scroll-down). */
+  ${props =>
+    !props.scrolledToTop &&
+    css`
+      height: var(--nav-scroll-height);
+      transform: translateY(0px);
+      background-color: rgba(10, 25, 47, 0.85);
+      box-shadow: 0 10px 30px -10px var(--navy-shadow);
+    `};
 `;
 
 const StyledNav = styled.nav`
@@ -113,6 +104,61 @@ const StyledNav = styled.nav`
   }
 `;
 
+const navLinkActiveStyles = css`
+  a {
+    padding: 10px;
+    color: var(--lightest-slate);
+    position: relative;
+    transition: var(--transition);
+
+    &:before {
+      content: '0' counter(item) '.';
+      margin-right: 5px;
+      color: var(--green);
+      font-size: var(--fz-xxs);
+      text-align: right;
+      transition: var(--transition);
+    }
+
+    &:after {
+      content: '';
+      display: block;
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 4px;
+      height: 1px;
+      background-color: var(--green);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &:after {
+        transition: transform 0.25s var(--easing);
+      }
+    }
+
+    &:hover,
+    &:focus {
+      color: var(--green);
+    }
+
+    &[aria-current='true'] {
+      color: var(--green);
+
+      &:before {
+        color: var(--green);
+      }
+
+      &:after {
+        transform: scaleX(1);
+      }
+    }
+  }
+`;
+
 const StyledLinks = styled.div`
   display: flex;
   align-items: center;
@@ -133,17 +179,7 @@ const StyledLinks = styled.div`
       counter-increment: item 1;
       font-size: var(--fz-xs);
 
-      a {
-        padding: 10px;
-
-        &:before {
-          content: '0' counter(item) '.';
-          margin-right: 5px;
-          color: var(--green);
-          font-size: var(--fz-xxs);
-          text-align: right;
-        }
-      }
+      ${navLinkActiveStyles}
     }
   }
 
@@ -169,20 +205,16 @@ const StyledLinks = styled.div`
 
 const Nav = ({ isHome }) => {
   const [isMounted, setIsMounted] = useState(!isHome);
-  const scrollDirection = useScrollDirection('down');
   const [scrolledToTop, setScrolledToTop] = useState(true);
   const prefersReducedMotion = usePrefersReducedMotion();
   const { t } = useLanguage();
+  const { activeId, setActiveFromHref } = useActiveSection(Boolean(isHome));
 
   const handleScroll = () => {
     setScrolledToTop(window.pageYOffset < 50);
   };
 
   useEffect(() => {
-    if (prefersReducedMotion) {
-      return;
-    }
-
     const timeout = setTimeout(() => {
       setIsMounted(true);
     }, 100);
@@ -229,37 +261,44 @@ const Nav = ({ isHome }) => {
     </a>
   );
 
-  const headerHidden = scrollDirection === 'down' && !scrolledToTop;
-
   const LangSwitch = (
     <div className="lang-switch">
-      <LanguageSelect id="nav-language" variant="nav" forceClose={headerHidden} />
+      <LanguageSelect id="nav-language" variant="nav" />
     </div>
   );
 
+  const renderNavLink = ({ url, name }, i) => {
+    const sectionId = sectionIdFromHref(url);
+    const isActive = Boolean(sectionId && activeId === sectionId);
+
+    return (
+      <li key={i}>
+        <Link
+          to={url}
+          aria-current={isActive ? 'true' : undefined}
+          onClick={() => setActiveFromHref(url)}>
+          {getCopy(t, `nav.${name}`, name)}
+        </Link>
+      </li>
+    );
+  };
+
   return (
-    <StyledHeader scrollDirection={scrollDirection} scrolledToTop={scrolledToTop}>
+    <StyledHeader scrolledToTop={scrolledToTop}>
       <StyledNav>
         {prefersReducedMotion ? (
           <>
             {Logo}
 
             <StyledLinks>
-              <ol>
-                {navLinks &&
-                  navLinks.map(({ url, name }, i) => (
-                    <li key={i}>
-                      <Link to={url}>{getCopy(t, `nav.${name}`, name)}</Link>
-                    </li>
-                  ))}
-              </ol>
+              <ol>{navLinks && navLinks.map(renderNavLink)}</ol>
               <div className="header-actions">
                 {ResumeLink}
                 {LangSwitch}
               </div>
             </StyledLinks>
 
-            <Menu />
+            <Menu activeId={activeId} onNavClick={setActiveFromHref} />
           </>
         ) : (
           <>
@@ -276,13 +315,23 @@ const Nav = ({ isHome }) => {
                 <TransitionGroup component={null}>
                   {isMounted &&
                     navLinks &&
-                    navLinks.map(({ url, name }, i) => (
-                      <CSSTransition key={i} classNames={fadeDownClass} timeout={timeout}>
-                        <li key={i} style={{ transitionDelay: `${isHome ? i * 100 : 0}ms` }}>
-                          <Link to={url}>{getCopy(t, `nav.${name}`, name)}</Link>
-                        </li>
-                      </CSSTransition>
-                    ))}
+                    navLinks.map(({ url, name }, i) => {
+                      const sectionId = sectionIdFromHref(url);
+                      const isActive = Boolean(sectionId && activeId === sectionId);
+
+                      return (
+                        <CSSTransition key={i} classNames={fadeDownClass} timeout={timeout}>
+                          <li key={i} style={{ transitionDelay: `${isHome ? i * 100 : 0}ms` }}>
+                            <Link
+                              to={url}
+                              aria-current={isActive ? 'true' : undefined}
+                              onClick={() => setActiveFromHref(url)}>
+                              {getCopy(t, `nav.${name}`, name)}
+                            </Link>
+                          </li>
+                        </CSSTransition>
+                      );
+                    })}
                 </TransitionGroup>
               </ol>
 
@@ -303,7 +352,7 @@ const Nav = ({ isHome }) => {
             <TransitionGroup component={null}>
               {isMounted && (
                 <CSSTransition classNames={fadeClass} timeout={timeout}>
-                  <Menu />
+                  <Menu activeId={activeId} onNavClick={setActiveFromHref} />
                 </CSSTransition>
               )}
             </TransitionGroup>

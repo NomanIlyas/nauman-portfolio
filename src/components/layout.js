@@ -5,6 +5,7 @@ import { Head, Loader, Nav, Social, Email, Footer } from '@components';
 import { GlobalStyle, theme } from '@styles';
 import { LanguageProvider, useLanguage } from '../context/LanguageContext';
 import { getCopy } from '../i18n/getCopy';
+import CursorSpotlight from './cursor-spotlight';
 
 const StyledContent = styled.div`
   display: flex;
@@ -67,6 +68,8 @@ const LayoutInner = ({ children, location, isLoading, setIsLoading }) => {
             <Loader finishLoading={() => setIsLoading(false)} />
           ) : (
             <StyledContent>
+              {/* After loader only; pointer-events none; below header/menu */}
+              <CursorSpotlight />
               <Nav isHome={isHome} />
               <Social isHome={isHome} />
               <Email isHome={isHome} />

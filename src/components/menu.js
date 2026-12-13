@@ -1,12 +1,14 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Helmet } from 'react-helmet';
 import { Link } from 'gatsby';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import { navLinks } from '@config';
 import { KEY_CODES } from '@utils';
 import { useOnClickOutside } from '@hooks';
 import { useLanguage } from '../context/LanguageContext';
 import { getCopy } from '../i18n/getCopy';
+import { sectionIdFromHref } from '../hooks/useActiveSection';
 import LanguageSelect from './language-select';
 
 const StyledMenu = styled.div`
@@ -157,6 +159,41 @@ const StyledSidebar = styled.aside`
       padding: 3px 12px 20px;
       overflow-wrap: anywhere;
       box-sizing: border-box;
+      position: relative;
+      color: var(--lightest-slate);
+      transition: var(--transition);
+
+      &:after {
+        content: '';
+        display: block;
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        height: 1px;
+        background-color: var(--green);
+        transform: scaleX(0);
+        transform-origin: center;
+        transition: none;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        &:after {
+          transition: transform 0.25s var(--easing);
+        }
+      }
+
+      &[aria-current='true'] {
+        color: var(--green);
+
+        &:after {
+          transform: scaleX(1);
+        }
+      }
+    }
+
+    li[data-active='true']:before {
+      color: var(--green);
     }
   }
 
@@ -180,7 +217,7 @@ const StyledSidebar = styled.aside`
   }
 `;
 
-const Menu = () => {
+const Menu = ({ activeId = null, onNavClick }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const { t } = useLanguage();
 
@@ -285,13 +322,26 @@ const Menu = () => {
           <nav ref={navRef}>
             {navLinks && (
               <ol>
-                {navLinks.map(({ url, name }, i) => (
-                  <li key={i}>
-                    <Link to={url} onClick={() => setMenuOpen(false)}>
-                      {getCopy(t, `nav.${name}`, name)}
-                    </Link>
-                  </li>
-                ))}
+                {navLinks.map(({ url, name }, i) => {
+                  const sectionId = sectionIdFromHref(url);
+                  const isActive = Boolean(sectionId && activeId === sectionId);
+
+                  return (
+                    <li key={i} data-active={isActive ? 'true' : 'false'}>
+                      <Link
+                        to={url}
+                        aria-current={isActive ? 'true' : undefined}
+                        onClick={() => {
+                          if (typeof onNavClick === 'function') {
+                            onNavClick(url);
+                          }
+                          setMenuOpen(false);
+                        }}>
+                        {getCopy(t, `nav.${name}`, name)}
+                      </Link>
+                    </li>
+                  );
+                })}
               </ol>
             )}
 
@@ -307,6 +357,11 @@ const Menu = () => {
       </div>
     </StyledMenu>
   );
+};
+
+Menu.propTypes = {
+  activeId: PropTypes.string,
+  onNavClick: PropTypes.func,
 };
 
 export default Menu;

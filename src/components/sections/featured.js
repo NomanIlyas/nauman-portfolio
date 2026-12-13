@@ -347,7 +347,9 @@ const Featured = () => {
     }
   `);
 
-  const featuredProjects = data.featured.edges.filter(({ node }) => node);
+  const featuredProjects = (data?.featured?.edges || []).filter(
+    ({ node }) => node && node.frontmatter && node.frontmatter.title,
+  );
   const [visibleCount, setVisibleCount] = useState(FEATURED_PAGE_SIZE);
   const revealTitle = useRef(null);
   const revealProjects = useRef([]);
@@ -362,8 +364,14 @@ const Featured = () => {
       return;
     }
 
-    sr.reveal(revealTitle.current, srConfig());
-    revealProjects.current.forEach((ref, i) => sr.reveal(ref, srConfig(i * 100)));
+    if (revealTitle.current) {
+      sr.reveal(revealTitle.current, srConfig());
+    }
+    revealProjects.current.forEach((ref, i) => {
+      if (ref) {
+        sr.reveal(ref, srConfig(i * 100));
+      }
+    });
   }, [visibleCount]);
 
   return (
@@ -376,12 +384,14 @@ const Featured = () => {
         {projectsToShow &&
           projectsToShow.map(({ node }, i) => {
             const { frontmatter, html } = node;
-            const { external, title, tech, github, cover, cta, projectId } = frontmatter;
-            const image = getImage(cover);
+            const { external, title, tech, github, cover, cta, projectId } = frontmatter || {};
+            const image = cover ? getImage(cover) : null;
             const translated = projectId ? getCopy(t, `featured.projects.${projectId}`, '') : '';
+            const descriptionHtml = html || '';
+            const projectHref = external || github || '#';
 
             return (
-              <StyledProject key={title} ref={el => (revealProjects.current[i] = el)}>
+              <StyledProject key={projectId || title} ref={el => (revealProjects.current[i] = el)}>
                 <div className="project-content">
                   <div>
                     <p className="project-overline">
@@ -389,24 +399,24 @@ const Featured = () => {
                     </p>
 
                     <h3 className="project-title">
-                      <a href={external || github || '#'}>{title}</a>
+                      <a href={projectHref}>{title}</a>
                     </h3>
 
                     {translated ? (
                       <div className="project-description">
                         <p>{translated}</p>
                       </div>
-                    ) : (
+                    ) : descriptionHtml ? (
                       <div
                         className="project-description"
-                        dangerouslySetInnerHTML={{ __html: html }}
+                        dangerouslySetInnerHTML={{ __html: descriptionHtml }}
                       />
-                    )}
+                    ) : null}
 
                     {tech && tech.length > 0 && (
                       <ul className="project-tech-list">
-                        {tech.map((tech, i) => (
-                          <li key={i}>{tech}</li>
+                        {tech.map((item, idx) => (
+                          <li key={idx}>{item}</li>
                         ))}
                       </ul>
                     )}
@@ -440,8 +450,8 @@ const Featured = () => {
                 </div>
 
                 <div className="project-image">
-                  <a href={external ? external : github ? github : '#'}>
-                    <GatsbyImage image={image} alt={title} className="img" />
+                  <a href={projectHref}>
+                    {image ? <GatsbyImage image={image} alt={title || ''} className="img" /> : null}
                   </a>
                 </div>
               </StyledProject>

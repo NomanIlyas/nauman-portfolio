@@ -21,14 +21,15 @@ module.exports = {
       resolve: `gatsby-plugin-manifest`,
       options: {
         name: 'Nauman Ilyas',
-        short_name: 'Nauman Ilyas',
+        short_name: 'NI',
         start_url: '/',
         background_color: config.colors.darkNavy,
         theme_color: config.colors.navy,
         display: 'minimal-ui',
         icon: 'src/images/logo.png',
+        // Head owns tab favicons via /brand/ni-* so Safari cannot keep the old "B" URL
         cache_busting_mode: 'query',
-        include_favicon: true,
+        include_favicon: false,
       },
     },
     `gatsby-plugin-offline`,

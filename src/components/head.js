@@ -8,6 +8,8 @@ import { getCopy } from '../i18n/getCopy';
 
 // https://www.gatsbyjs.com/docs/add-seo-component/
 
+const ICON_V = 'ni-20261213';
+
 const Head = ({ title, description, image }) => {
   const { pathname } = useLocation();
   const { lang, t } = useLanguage();
@@ -36,21 +38,30 @@ const Head = ({ title, description, image }) => {
     twitterUsername,
   } = site.siteMetadata;
 
+  const portfolioWebsite = getCopy(t, 'seo.portfolioWebsite', 'Portfolio Website');
+  const homeTitle = `${defaultTitle} | ${portfolioWebsite}`;
+  const pageTitle = title ? `${title} | ${defaultTitle}` : homeTitle;
+
   const seo = {
-    title: title || defaultTitle,
+    title: pageTitle,
     description: description || getCopy(t, 'seo.description', defaultDescription),
     image: `${siteUrl}${image || defaultImage}`,
     url: `${siteUrl}${pathname}`,
   };
 
   return (
-    <Helmet title={title} defaultTitle={seo.title} titleTemplate={`%s | ${defaultTitle}`}>
+    <Helmet
+      defaultTitle={homeTitle}
+      titleTemplate={`%s | ${defaultTitle}`}
+      {...(title ? { title } : {})}>
       <html lang={lang || 'en'} />
 
-      <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=ni" />
-      <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=ni" />
-      <link rel="shortcut icon" href="/favicon-32x32.png?v=ni" />
-      <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png?v=ni" />
+      {/* Unique paths + query so Safari does not keep the old template "B" favicon */}
+      <link rel="icon" href={`/brand/ni-favicon.ico?v=${ICON_V}`} sizes="any" />
+      <link rel="icon" type="image/png" sizes="32x32" href={`/brand/ni-32.png?v=${ICON_V}`} />
+      <link rel="icon" type="image/png" sizes="48x48" href={`/brand/ni-48.png?v=${ICON_V}`} />
+      <link rel="shortcut icon" href={`/brand/ni-favicon.ico?v=${ICON_V}`} />
+      <link rel="apple-touch-icon" sizes="180x180" href={`/brand/ni-180.png?v=${ICON_V}`} />
 
       <meta name="description" content={seo.description} />
       <meta name="image" content={seo.image} />
