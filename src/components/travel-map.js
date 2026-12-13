@@ -15,13 +15,27 @@ const VB_H = VIEW_PARTS[3];
 /** Area-aware pop scale — tiny countries grow more, huge ones barely. */
 function popScaleForArea(area) {
   const a = area || 0;
-  if (a < 15) {return 2.15;}
-  if (a < SMALL_AREA) {return 1.85;}
-  if (a < 120) {return 1.45;}
-  if (a < 400) {return 1.3;}
-  if (a < 1200) {return 1.22;}
-  if (a < 4000) {return 1.14;}
-  if (a < 10000) {return 1.08;}
+  if (a < 15) {
+    return 2.15;
+  }
+  if (a < SMALL_AREA) {
+    return 1.85;
+  }
+  if (a < 120) {
+    return 1.45;
+  }
+  if (a < 400) {
+    return 1.3;
+  }
+  if (a < 1200) {
+    return 1.22;
+  }
+  if (a < 4000) {
+    return 1.14;
+  }
+  if (a < 10000) {
+    return 1.08;
+  }
   return 1.05;
 }
 
@@ -216,14 +230,17 @@ const StyledMap = styled.div`
 `;
 
 function codeFromEventTarget(target) {
-  if (!target || typeof target.closest !== 'function') {return null;}
+  if (!target || typeof target.closest !== 'function') {
+    return null;
+  }
   const el = target.closest('[data-code]');
   return el ? el.getAttribute('data-code') : null;
 }
 
 /** Current-location map pin: teal ring + Spain flag, tip points at (cx, cy). */
 function SpainLocationPin({ cx, cy, emphasized }) {
-  const scale = emphasized ? 1.08 : 1;
+  // ~30% larger than the original pin; slightly bigger again when hovered
+  const scale = emphasized ? 1.4 : 1.3;
   return (
     <g className="home-pin" transform={`translate(${cx} ${cy}) scale(${scale})`} aria-hidden="true">
       <ellipse cx="0" cy="1.2" rx="5.5" ry="2.2" fill="#020617" fillOpacity="0.35" />
@@ -288,13 +305,23 @@ const TravelMap = () => {
   const landEntries = useMemo(() => Object.entries(worldPaths.countries || {}), []);
 
   useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) {return undefined;}
+    if (typeof window === 'undefined' || !window.matchMedia) {
+      return undefined;
+    }
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     const sync = () => setReduceMotion(Boolean(mq.matches));
     sync();
-    if (mq.addEventListener) {mq.addEventListener('change', sync);} else if (mq.addListener) {mq.addListener(sync);}
+    if (mq.addEventListener) {
+      mq.addEventListener('change', sync);
+    } else if (mq.addListener) {
+      mq.addListener(sync);
+    }
     return () => {
-      if (mq.removeEventListener) {mq.removeEventListener('change', sync);} else if (mq.removeListener) {mq.removeListener(sync);}
+      if (mq.removeEventListener) {
+        mq.removeEventListener('change', sync);
+      } else if (mq.removeListener) {
+        mq.removeListener(sync);
+      }
     };
   }, []);
 
@@ -304,7 +331,9 @@ const TravelMap = () => {
       const fallback = visitedNameByCode[code] || (geo && geo.name) || code;
       try {
         const name = displayNames && displayNames.of(code);
-        if (name) {return name;}
+        if (name) {
+          return name;
+        }
       } catch (e) {
         // English fallback from geometry dataset
       }
@@ -315,7 +344,9 @@ const TravelMap = () => {
 
   const placeTooltip = useCallback(
     (code, x, y) => {
-      if (!stageRef.current || !code || !worldPaths.countries[code]) {return;}
+      if (!stageRef.current || !code || !worldPaths.countries[code]) {
+        return;
+      }
       const rect = stageRef.current.getBoundingClientRect();
       const pad = 12;
       const nextX = Math.min(Math.max(x, pad + 40), rect.width - pad - 40);
@@ -338,7 +369,9 @@ const TravelMap = () => {
 
   const showAtClient = useCallback(
     (code, clientX, clientY) => {
-      if (!stageRef.current || !code) {return;}
+      if (!stageRef.current || !code) {
+        return;
+      }
       const rect = stageRef.current.getBoundingClientRect();
       placeTooltip(code, clientX - rect.left, clientY - rect.top);
     },
@@ -348,7 +381,9 @@ const TravelMap = () => {
   const showAtCentroid = useCallback(
     code => {
       const geo = worldPaths.countries[code];
-      if (!geo || !stageRef.current || !svgRef.current) {return;}
+      if (!geo || !stageRef.current || !svgRef.current) {
+        return;
+      }
       const svgRect = svgRef.current.getBoundingClientRect();
       const stageRect = stageRef.current.getBoundingClientRect();
       const x = svgRect.left - stageRect.left + (geo.cx / VB_W) * svgRect.width;
@@ -370,26 +405,54 @@ const TravelMap = () => {
 
   const onSvgPointerMove = useCallback(
     e => {
-      if (touchArmed.current && e.pointerType === 'touch') {return;}
+      if (touchArmed.current && e.pointerType === 'touch') {
+        return;
+      }
       const code = codeFromEventTarget(e.target);
-      if (!code) {return;}
+      // Leaving a country onto ocean / empty map → drop name instantly
+      if (!code) {
+        clearActive();
+        return;
+      }
       showAtClient(code, e.clientX, e.clientY);
     },
-    [showAtClient],
+    [clearActive, showAtClient],
   );
 
   const onSvgPointerOver = useCallback(
     e => {
-      if (touchArmed.current && e.pointerType === 'touch') {return;}
+      if (touchArmed.current && e.pointerType === 'touch') {
+        return;
+      }
       const code = codeFromEventTarget(e.target);
-      if (!code) {return;}
+      if (!code) {
+        clearActive();
+        return;
+      }
       showAtClient(code, e.clientX, e.clientY);
     },
-    [showAtClient],
+    [clearActive, showAtClient],
+  );
+
+  const onSvgPointerOut = useCallback(
+    e => {
+      if (touchArmed.current) {
+        return;
+      }
+      // Only clear when leaving a country for a non-country target (not into a child)
+      const fromCode = codeFromEventTarget(e.target);
+      const toCode = codeFromEventTarget(e.relatedTarget);
+      if (fromCode && !toCode) {
+        clearActive();
+      }
+    },
+    [clearActive],
   );
 
   const onSvgPointerLeave = useCallback(() => {
-    if (touchArmed.current) {return;}
+    if (touchArmed.current) {
+      return;
+    }
     clearActive();
   }, [clearActive]);
 
@@ -410,7 +473,9 @@ const TravelMap = () => {
         showAtClient(code, e.clientX, e.clientY);
         return;
       }
-      if (code) {showAtClient(code, e.clientX, e.clientY);}
+      if (code) {
+        showAtClient(code, e.clientX, e.clientY);
+      }
     },
     [active, clearActive, showAtClient],
   );
@@ -441,7 +506,9 @@ const TravelMap = () => {
     });
     return () => {
       cancelAnimationFrame(raf1);
-      if (raf2) {cancelAnimationFrame(raf2);}
+      if (raf2) {
+        cancelAnimationFrame(raf2);
+      }
     };
   }, [active]);
 
@@ -460,7 +527,9 @@ const TravelMap = () => {
           className="map-stage"
           ref={stageRef}
           onMouseLeave={() => {
-            if (!touchArmed.current) {clearActive();}
+            if (!touchArmed.current) {
+              clearActive();
+            }
           }}
           onPointerDown={onStagePointerDown}>
           <svg
@@ -471,6 +540,7 @@ const TravelMap = () => {
             aria-label={mapAria}
             onPointerMove={onSvgPointerMove}
             onPointerOver={onSvgPointerOver}
+            onPointerOut={onSvgPointerOut}
             onPointerLeave={onSvgPointerLeave}
             onPointerDown={onSvgPointerDown}>
             <title>{mapAria}</title>
@@ -502,7 +572,9 @@ const TravelMap = () => {
 
             {/* Base land — all countries; pointer targets via data-code */}
             {landEntries.map(([code, geo]) => {
-              if (!geo.d) {return null;}
+              if (!geo.d) {
+                return null;
+              }
               const isVisited = visitedCodes.has(code);
               const isTinyVisited = isVisited && (geo.area || 0) < SMALL_AREA;
               const isActive = active === code;
@@ -517,14 +589,18 @@ const TravelMap = () => {
                   aria-label={nameFor(code)}
                   onFocus={() => showAtCentroid(code)}
                   onBlur={() => {
-                    if (!touchArmed.current) {clearActive();}
+                    if (!touchArmed.current) {
+                      clearActive();
+                    }
                   }}
                   onKeyDown={e => {
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault();
                       showAtCentroid(code);
                     }
-                    if (e.key === 'Escape') {clearActive();}
+                    if (e.key === 'Escape') {
+                      clearActive();
+                    }
                   }}>
                   <path
                     data-code={code}
