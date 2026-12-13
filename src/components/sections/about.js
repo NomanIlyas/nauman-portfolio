@@ -130,6 +130,10 @@ const About = () => {
     'Node.js / TypeScript',
     'Python (FastAPI)',
     'React',
+    'LLMs & prompt engineering',
+    'Agentic workflows & MCP',
+    'Retrieval algorithms',
+    'TensorFlow / Keras',
     'MySQL / PostgreSQL',
     'AWS / Docker',
   ];
@@ -149,6 +153,11 @@ const About = () => {
               <a href="https://www.techloyce.com/">Techloyce</a>,{' '}
               <a href="https://www.soinskarisma.com/">Soins Karismä</a>, and right now{' '}
               <a href="https://www.convert.com/">Convert</a>.
+            </p>
+
+            <p>
+              I also work with language models: prompt engineering, agentic workflows, retrieval,
+              and MCP, plus TensorFlow, Keras, and OpenCV for the machine-learning side.
             </p>
 
             <p>
