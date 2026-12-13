@@ -114,6 +114,14 @@ const StyledMap = styled.div`
     }
   }
 
+  /* Current location (Spain): always fill with full 3-band flag (red / yellow / red) */
+  .land-visited.is-home {
+    fill: url(#spain-stripes);
+    fill-opacity: 1;
+    stroke: #5eead4;
+    stroke-width: 0.65;
+  }
+
   .pop-layer {
     pointer-events: none;
   }
@@ -141,6 +149,12 @@ const StyledMap = styled.div`
   }
 
   .pop-land.is-visited {
+    stroke: var(--green);
+    stroke-width: 1;
+  }
+
+  .pop-land.is-home {
+    fill: url(#spain-stripes);
     stroke: var(--green);
     stroke-width: 1;
   }
@@ -508,8 +522,19 @@ const TravelMap = () => {
               <clipPath id="spain-flag-clip">
                 <circle cx="0" cy="-18.2" r="6.6" />
               </clipPath>
+              {/* Spain flag: official 1:2:1 red / yellow / red (three bands, not two) */}
+              <pattern
+                id="spain-stripes"
+                patternUnits="objectBoundingBox"
+                patternContentUnits="objectBoundingBox"
+                width={1}
+                height={1}>
+                <rect x={0} y={0} width={1} height={0.25} fill="#c60b1e" />
+                <rect x={0} y={0.25} width={1} height={0.5} fill="#ffc400" />
+                <rect x={0} y={0.75} width={1} height={0.25} fill="#c60b1e" />
+              </pattern>
               {/* Hover: stretch the flag across the country’s bounding box */}
-              {active && (
+              {active && active !== 'ES' && (
                 <pattern
                   id="hover-flag-pattern"
                   patternUnits="objectBoundingBox"
@@ -535,8 +560,14 @@ const TravelMap = () => {
                 return null;
               }
               const isVisited = visitedCodes.has(code);
-              const isTinyVisited = isVisited && (geo.area || 0) < SMALL_AREA;
+              const isHome = currentCode && code === currentCode;
+              const isTinyVisited = isVisited && !isHome && (geo.area || 0) < SMALL_AREA;
               const isActive = active === code;
+              const visitedClass = isHome
+                ? 'land-visited is-home'
+                : isVisited
+                  ? 'land-visited'
+                  : `land${active && !isActive ? ' is-dim' : ''}`;
 
               return (
                 <g
@@ -563,9 +594,7 @@ const TravelMap = () => {
                   }}>
                   <path
                     data-code={code}
-                    className={
-                      isVisited ? 'land-visited' : `land${active && !isActive ? ' is-dim' : ''}`
-                    }
+                    className={visitedClass}
                     d={geo.d}
                     opacity={isActive && !reduceMotion ? 0.35 : 1}
                   />
@@ -601,7 +630,9 @@ const TravelMap = () => {
                     transform: reduceMotion || !popReady ? 'scale(1)' : `scale(${activeScale})`,
                   }}>
                   <path
-                    className={`pop-land${activeVisited ? ' is-visited' : ''}`}
+                    className={`pop-land${
+                      active === currentCode ? ' is-home' : activeVisited ? ' is-visited' : ''
+                    }`}
                     d={activeGeo.d}
                   />
                 </g>
