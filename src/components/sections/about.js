@@ -33,16 +33,17 @@ const StyledAboutSection = styled.section`
 `;
 
 const StyledText = styled.div`
-  .skills-block {
+  .skills-row {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    grid-gap: 0 36px;
     margin-top: 20px;
-  }
+    align-items: start;
 
-  .skills-block + .skills-block {
-    margin-top: 28px;
-  }
-
-  .skills-block__intro {
-    margin: 0 0 20px;
+    @media (max-width: 600px) {
+      grid-template-columns: max-content;
+      grid-gap: 16px 0;
+    }
   }
 
   ul.skills-list {
@@ -218,6 +219,23 @@ const About = () => {
     return () => mq.removeListener(apply);
   }, []);
 
+  const skills = [
+    'Python',
+    'FastAPI',
+    'Laravel / Symfony',
+    'Node.js / TypeScript',
+    'React',
+    'Secure API design',
+    'OAuth / JWT auth',
+    'HIPAA / GDPR practices',
+    'LLMs & prompt engineering',
+    'Agentic workflows & MCP',
+    'Retrieval algorithms',
+    'TensorFlow / Keras',
+    'MySQL / PostgreSQL',
+    'AWS / Docker',
+  ];
+
   const codingLanguages = [
     'Python',
     'JavaScript',
@@ -233,29 +251,7 @@ const About = () => {
     'Dockerfile',
   ];
 
-  const skills = [
-    'FastAPI',
-    'Laravel / Symfony',
-    'Node.js',
-    'React',
-    'Secure API design',
-    'OAuth / JWT auth',
-    'HIPAA / GDPR practices',
-    'LLMs & prompt engineering',
-    'Agentic workflows & MCP',
-    'Retrieval algorithms',
-    'TensorFlow / Keras',
-    'MySQL / PostgreSQL',
-    'AWS / Docker',
-    'Django',
-  ];
-
   const altSeaside = getCopy(t, 'about.photoAltSeaside', 'Nauman Ilyas by the seaside');
-  const languagesIntro = getCopy(
-    t,
-    'about.languagesIntro',
-    'Here are the coding languages I work with:',
-  );
   const mapCaption = getCopy(
     t,
     'about.mapCaption',
@@ -311,22 +307,21 @@ const About = () => {
                 </a>
                 .
               </p>
+
+              <p>{getCopy(t, 'about.skillsIntro')}</p>
             </div>
 
-            <div className="skills-block">
-              <p className="skills-block__intro">{languagesIntro}</p>
-              <ul className="skills-list">
-                {codingLanguages.map(language => (
-                  <li key={language}>{language}</li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="skills-block">
-              <p className="skills-block__intro">{getCopy(t, 'about.skillsIntro')}</p>
+            <div className="skills-row">
               <ul className="skills-list">
                 {skills.map(skill => (
                   <li key={skill}>{skill}</li>
+                ))}
+              </ul>
+              <ul
+                className="skills-list"
+                aria-label={getCopy(t, 'about.languagesLabel', 'Coding languages')}>
+                {codingLanguages.map(language => (
+                  <li key={language}>{language}</li>
                 ))}
               </ul>
             </div>
