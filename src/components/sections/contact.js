@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import styled from 'styled-components';
-import { srConfig, email, phone, phoneHref, whatsapp } from '@config';
+import { srConfig, email, phone, phoneHref, whatsapp, calendar } from '@config';
 import sr from '@utils/sr';
 import { usePrefersReducedMotion } from '@hooks';
 
@@ -92,6 +92,9 @@ const Contact = () => {
         </a>
         <a className="alt-link" href={whatsapp} target="_blank" rel="noreferrer">
           WhatsApp
+        </a>
+        <a className="alt-link" href={calendar} target="_blank" rel="noreferrer">
+          Schedule a meeting
         </a>
       </div>
 

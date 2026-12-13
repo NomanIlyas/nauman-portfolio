@@ -3,6 +3,7 @@ module.exports = {
   phone: '+34-637035856',
   phoneHref: 'tel:+34637035856',
   whatsapp: 'https://wa.me/34637035856',
+  calendar: 'https://calendar.app.google/MGsBAr1vR4JZHPwZ6',
 
   socialMedia: [
     {

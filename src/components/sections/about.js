@@ -112,35 +112,6 @@ const StyledPic = styled.div`
     }
   }
 `;
-const StyledGallery = styled.div`
-  position: relative;
-  margin-top: 70px;
-  max-width: 760px;
-
-  .frame {
-    position: relative;
-    border-radius: var(--border-radius);
-
-    &:after {
-      content: '';
-      display: block;
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      border: 2px solid var(--green);
-      border-radius: var(--border-radius);
-      top: 14px;
-      left: 14px;
-      z-index: -1;
-    }
-  }
-
-  .img {
-    display: block;
-    width: 100%;
-    border-radius: var(--border-radius);
-  }
-`;
 
 const About = () => {
   const revealContainer = useRef(null);
@@ -242,20 +213,6 @@ const About = () => {
           </div>
         </StyledPic>
       </div>
-
-      <StyledGallery>
-        <div className="frame">
-          <StaticImage
-            className="img"
-            src="../../images/gallery/cafe.jpg"
-            width={1200}
-            height={800}
-            quality={90}
-            formats={['AUTO', 'WEBP', 'AVIF']}
-            alt="Nauman working on a laptop in a cafe"
-          />
-        </div>
-      </StyledGallery>
     </StyledAboutSection>
   );
 };
