@@ -44,9 +44,10 @@ const Head = ({ title, description, image }) => {
     <Helmet title={title} defaultTitle={seo.title} titleTemplate={`%s | ${defaultTitle}`}>
       <html lang="en" />
 
-      <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-      <link rel="icon" href="/favicon.ico" />
-      <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png" />
+      <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=ni" />
+      <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=ni" />
+      <link rel="shortcut icon" href="/favicon-32x32.png?v=ni" />
+      <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png?v=ni" />
 
       <meta name="description" content={seo.description} />
       <meta name="image" content={seo.image} />

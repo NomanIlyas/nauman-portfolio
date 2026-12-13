@@ -245,7 +245,7 @@ export default ArchivePage;
 export const pageQuery = graphql`
   {
     allMarkdownRemark(
-      filter: { fileAbsolutePath: { regex: "/content/projects/" } }
+      filter: { fileAbsolutePath: { regex: "/content/featured/" } }
       sort: { fields: [frontmatter___date], order: DESC }
     ) {
       edges {

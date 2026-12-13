@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import styled from 'styled-components';
 import { srConfig, email, phone, phoneHref, whatsapp, calendar } from '@config';
 import sr from '@utils/sr';
+import { Icon } from '@components/icons';
 import { usePrefersReducedMotion } from '@hooks';
 import { useLanguage } from '../../context/LanguageContext';
 
@@ -52,6 +53,17 @@ const StyledContactSection = styled.section`
     ${({ theme }) => theme.mixins.bigButton};
   }
 
+  .upwork-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
   .contact-meta {
     margin-top: 30px;
     color: var(--slate);
@@ -96,10 +108,11 @@ const Contact = () => {
           {t.contact.meeting}
         </a>
         <a
-          className="alt-link"
+          className="alt-link upwork-link"
           href="https://www.upwork.com/freelancers/~0159a56a118273d26c"
           target="_blank"
           rel="noreferrer">
+          <Icon name="Upwork" />
           {t.contact.upwork}
         </a>
       </div>

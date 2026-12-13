@@ -15,6 +15,7 @@ import {
   IconPlayStore,
   IconStar,
   IconTwitter,
+  IconUpwork,
   IconWhatsApp,
 } from '@components/icons';
 
@@ -48,6 +49,8 @@ const Icon = ({ name }) => {
       return <IconStar />;
     case 'Twitter':
       return <IconTwitter />;
+    case 'Upwork':
+      return <IconUpwork />;
     case 'WhatsApp':
       return <IconWhatsApp />;
     default:
