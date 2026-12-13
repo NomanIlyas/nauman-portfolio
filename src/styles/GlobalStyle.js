@@ -116,10 +116,11 @@ const GlobalStyle = createGlobalStyle`
     width: 100%;
     max-width: 1600px;
     min-height: 100vh;
-    padding: 200px 150px;
+    /* Tighter side gutters so header + content read wider (still clear side rails) */
+    padding: 200px 100px;
 
     @media (max-width: 1080px) {
-      padding: 200px 100px;
+      padding: 200px 80px;
     }
     @media (max-width: 768px) {
       padding: 150px 50px;
@@ -129,10 +130,10 @@ const GlobalStyle = createGlobalStyle`
     }
 
     &.fillHeight {
-      padding: 0 150px;
+      padding: 0 100px;
 
       @media (max-width: 1080px) {
-        padding: 0 100px;
+        padding: 0 80px;
       }
       @media (max-width: 768px) {
         padding: 0 50px;
@@ -146,7 +147,7 @@ const GlobalStyle = createGlobalStyle`
   section {
     margin: 0 auto;
     padding: 100px 0;
-    max-width: 1000px;
+    max-width: 1200px;
 
     @media (max-width: 768px) {
       padding: 80px 0;

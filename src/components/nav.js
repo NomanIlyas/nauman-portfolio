@@ -18,7 +18,7 @@ const StyledHeader = styled.header`
   position: fixed;
   top: 0;
   z-index: 11;
-  padding: 0px 50px;
+  padding: 0px 40px;
   width: 100%;
   height: var(--nav-height);
   background-color: var(--nav-bg);
@@ -30,7 +30,7 @@ const StyledHeader = styled.header`
   transition: var(--transition);
 
   @media (max-width: 1080px) {
-    padding: 0 40px;
+    padding: 0 30px;
   }
   @media (max-width: 768px) {
     padding: 0 25px;
