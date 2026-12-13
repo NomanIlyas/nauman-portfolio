@@ -20,6 +20,7 @@ const StyledAboutSection = styled.section`
     }
   }
 `;
+
 const StyledText = styled.div`
   ul.skills-list {
     display: grid;
@@ -48,30 +49,47 @@ const StyledText = styled.div`
     }
   }
 `;
+
 const StyledPic = styled.div`
   position: relative;
-  max-width: 280px;
+  max-width: 374px;
+  width: 100%;
+  justify-self: start;
   align-self: start;
+  /* room for the overlapping small frame */
+  padding-bottom: 62px;
+
+  @media (max-width: 1080px) {
+    max-width: 330px;
+  }
 
   @media (max-width: 768px) {
     margin: 50px auto 0;
-    width: 70%;
+    max-width: 308px;
+    width: 72%;
+    padding-bottom: 53px;
   }
 
-  .wrapper {
+  @media (max-width: 480px) {
+    width: 78%;
+    max-width: 286px;
+  }
+
+  .frame {
     ${({ theme }) => theme.mixins.boxShadow};
     display: block;
     position: relative;
     width: 100%;
-    max-height: 220px;
     overflow: hidden;
     border-radius: var(--border-radius);
     background-color: var(--green);
+    transition: var(--transition);
 
     &:hover,
-    &:focus {
+    &:focus-within {
       outline: 0;
       transform: translate(-4px, -4px);
+      z-index: 3;
 
       &:after {
         transform: translate(8px, 8px);
@@ -86,13 +104,16 @@ const StyledPic = styled.div`
     .img {
       position: relative;
       width: 100%;
-      height: 220px;
-      object-fit: cover;
-      object-position: center 18%;
+      height: 100%;
       border-radius: var(--border-radius);
       mix-blend-mode: multiply;
       filter: grayscale(100%) contrast(1);
       transition: var(--transition);
+    }
+
+    .img img,
+    .img [data-main-image] {
+      object-fit: cover !important;
     }
 
     &:before,
@@ -118,6 +139,80 @@ const StyledPic = styled.div`
       top: 14px;
       left: 14px;
       z-index: -1;
+    }
+  }
+
+  .frame-large {
+    height: 374px;
+    z-index: 1;
+
+    .gatsby-image-wrapper,
+    .img {
+      height: 374px !important;
+    }
+
+    .img img,
+    .img [data-main-image] {
+      /* Seaside portrait: keep full face inside the larger frame */
+      object-position: 40% 18% !important;
+    }
+
+    @media (max-width: 1080px) {
+      height: 330px;
+
+      .gatsby-image-wrapper,
+      .img {
+        height: 330px !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      height: 308px;
+
+      .gatsby-image-wrapper,
+      .img {
+        height: 308px !important;
+      }
+    }
+  }
+
+  .frame-small {
+    position: absolute;
+    /* Sit on the lower-right corner so the large face stays clear */
+    width: 52%;
+    height: 209px;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+
+    .gatsby-image-wrapper,
+    .img {
+      height: 209px !important;
+    }
+
+    .img img,
+    .img [data-main-image] {
+      /* Studio headshot: keep full head, face, and shoulders */
+      object-position: center 28% !important;
+    }
+
+    @media (max-width: 1080px) {
+      height: 187px;
+
+      .gatsby-image-wrapper,
+      .img {
+        height: 187px !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      width: 54%;
+      height: 171px;
+
+      .gatsby-image-wrapper,
+      .img {
+        height: 171px !important;
+      }
     }
   }
 `;
@@ -151,6 +246,9 @@ const About = () => {
     'MySQL / PostgreSQL',
     'AWS / Docker',
   ];
+
+  const altStudio = getCopy(t, 'about.photoAlt', 'Studio headshot of Nauman Ilyas');
+  const altSeaside = getCopy(t, 'about.photoAltSeaside', 'Nauman Ilyas by the seaside');
 
   return (
     <StyledAboutSection id="about" ref={revealContainer}>
@@ -210,15 +308,26 @@ const About = () => {
         </StyledText>
 
         <StyledPic>
-          <div className="wrapper">
+          <div className="frame frame-large">
+            <StaticImage
+              className="img"
+              src="../../images/me-seaside.jpg"
+              width={500}
+              quality={95}
+              formats={['AUTO', 'WEBP', 'AVIF']}
+              alt={altSeaside}
+              imgStyle={{ objectFit: 'cover', objectPosition: '40% 18%' }}
+            />
+          </div>
+          <div className="frame frame-small">
             <StaticImage
               className="img"
               src="../../images/me.jpg"
-              width={700}
-              height={500}
+              width={400}
               quality={95}
               formats={['AUTO', 'WEBP', 'AVIF']}
-              alt={getCopy(t, 'about.photoAlt', 'Headshot of Nauman Ilyas')}
+              alt={altStudio}
+              imgStyle={{ objectFit: 'cover', objectPosition: 'center 28%' }}
             />
           </div>
         </StyledPic>
