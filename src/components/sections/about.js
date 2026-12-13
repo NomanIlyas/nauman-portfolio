@@ -33,17 +33,19 @@ const StyledAboutSection = styled.section`
 `;
 
 const StyledText = styled.div`
-  .skills-row {
-    display: grid;
-    grid-template-columns: repeat(2, max-content);
-    grid-gap: 0 36px;
+  .skills-categories {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
     margin-top: 20px;
-    align-items: start;
+  }
 
-    @media (max-width: 600px) {
-      grid-template-columns: max-content;
-      grid-gap: 16px 0;
-    }
+  .skills-category__title {
+    margin: 0 0 12px;
+    color: var(--green);
+    font-family: var(--font-mono);
+    font-size: var(--fz-xs);
+    font-weight: 400;
   }
 
   ul.skills-list {
@@ -54,6 +56,11 @@ const StyledText = styled.div`
     margin: 0;
     overflow: hidden;
     list-style: none;
+
+    @media (min-width: 900px) {
+      grid-template-columns: repeat(4, minmax(140px, 200px));
+      grid-gap: 0 18px;
+    }
 
     li {
       position: relative;
@@ -219,36 +226,81 @@ const About = () => {
     return () => mq.removeListener(apply);
   }, []);
 
-  const skills = [
-    'Python',
-    'FastAPI',
-    'Laravel / Symfony',
-    'Node.js / TypeScript',
-    'React',
-    'Secure API design',
-    'OAuth / JWT auth',
-    'HIPAA / GDPR practices',
-    'LLMs & prompt engineering',
-    'Agentic workflows & MCP',
-    'Retrieval algorithms',
-    'TensorFlow / Keras',
-    'MySQL / PostgreSQL',
-    'AWS / Docker',
-  ];
-
-  const codingLanguages = [
-    'Python',
-    'JavaScript',
-    'TypeScript',
-    'PHP',
-    'SQL',
-    'HTML / CSS',
-    'Bash / Shell',
-    'C / C++',
-    'GraphQL',
-    'JSON / YAML',
-    'Markdown',
-    'Dockerfile',
+  const skillCategories = [
+    {
+      id: 'ai',
+      title: getCopy(t, 'about.skillsAi', 'AI'),
+      items: [
+        'LLMs & prompt engineering',
+        'Agentic workflows & MCP',
+        'Retrieval algorithms',
+        'TensorFlow / Keras',
+        'OpenCV',
+        'Embeddings & RAG',
+        'Model evaluation',
+        'Computer vision',
+      ],
+    },
+    {
+      id: 'languages',
+      title: getCopy(t, 'about.skillsLanguages', 'Languages'),
+      items: [
+        'Python',
+        'JavaScript',
+        'TypeScript',
+        'PHP',
+        'SQL',
+        'HTML / CSS',
+        'Bash / Shell',
+        'C / C++',
+        'GraphQL',
+        'JSON / YAML',
+        'Markdown',
+        'Dockerfile',
+      ],
+    },
+    {
+      id: 'backend',
+      title: getCopy(t, 'about.skillsBackend', 'Backend & frontend'),
+      items: [
+        'FastAPI',
+        'Laravel / Symfony',
+        'Node.js',
+        'React',
+        'Django',
+        'MySQL / PostgreSQL',
+        'REST APIs',
+        'Webhooks',
+      ],
+    },
+    {
+      id: 'security',
+      title: getCopy(t, 'about.skillsSecurity', 'Security & privacy'),
+      items: [
+        'Secure API design',
+        'OAuth / JWT auth',
+        'HIPAA / GDPR practices',
+        'Privacy controls',
+        'Auth hardening',
+        'PCI awareness',
+        'Input validation',
+        'Secrets management',
+      ],
+    },
+    {
+      id: 'infra',
+      title: getCopy(t, 'about.skillsInfra', 'Infrastructure & hardware'),
+      items: [
+        'AWS / Docker',
+        'Networking',
+        'Arduino programming',
+        'Linux servers',
+        'CI / CD',
+        'CDN / Cloudflare',
+        'Redis',
+        'Monitoring',
+      ],
+    },
   ];
 
   const altSeaside = getCopy(t, 'about.photoAltSeaside', 'Nauman Ilyas by the seaside');
@@ -311,19 +363,17 @@ const About = () => {
               <p>{getCopy(t, 'about.skillsIntro')}</p>
             </div>
 
-            <div className="skills-row">
-              <ul className="skills-list">
-                {skills.map(skill => (
-                  <li key={skill}>{skill}</li>
-                ))}
-              </ul>
-              <ul
-                className="skills-list"
-                aria-label={getCopy(t, 'about.languagesLabel', 'Coding languages')}>
-                {codingLanguages.map(language => (
-                  <li key={language}>{language}</li>
-                ))}
-              </ul>
+            <div className="skills-categories">
+              {skillCategories.map(category => (
+                <div className="skills-category" key={category.id}>
+                  <h3 className="skills-category__title">{category.title}</h3>
+                  <ul className="skills-list" aria-label={category.title}>
+                    {category.items.map(item => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
           </StyledText>
 
