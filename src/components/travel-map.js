@@ -237,12 +237,19 @@ function codeFromEventTarget(target) {
   return el ? el.getAttribute('data-code') : null;
 }
 
-/** Current-location map pin: teal ring + Spain flag, tip points at (cx, cy). */
+/** Gap (viewBox units) between Spain’s land and the pin tip */
+const PIN_LIFT = 16;
+
+/** Current-location map pin: teal ring + Spain flag, tip floats above (cx, cy). */
 function SpainLocationPin({ cx, cy, emphasized }) {
   // ~30% larger than the original pin; slightly bigger again when hovered
   const scale = emphasized ? 1.4 : 1.3;
+  // Lift the whole marker so the tip sits clear of the country fill
   return (
-    <g className="home-pin" transform={`translate(${cx} ${cy}) scale(${scale})`} aria-hidden="true">
+    <g
+      className="home-pin"
+      transform={`translate(${cx} ${cy - PIN_LIFT}) scale(${scale})`}
+      aria-hidden="true">
       <ellipse cx="0" cy="1.2" rx="5.5" ry="2.2" fill="#020617" fillOpacity="0.35" />
       <path
         d="M0,0 C-0.2,-2.2 -9.8,-11.2 -9.8,-18.2 A9.8,9.8 0 1,1 9.8,-18.2 C9.8,-11.2 0.2,-2.2 0,0 Z"
