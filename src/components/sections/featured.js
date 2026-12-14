@@ -57,7 +57,7 @@ const StyledFeaturedSection = styled.section`
     width: 100%;
     margin: 0;
     padding: 0;
-    transition: opacity 0.7s var(--easing), transform 0.7s var(--easing), filter 0.7s var(--easing);
+    transition: opacity 0.7s var(--easing), transform 0.7s var(--easing);
 
     &[data-active='false'] {
       position: absolute;
@@ -66,7 +66,6 @@ const StyledFeaturedSection = styled.section`
       right: 0;
       opacity: 0;
       transform: translateY(-36px);
-      filter: blur(8px);
       pointer-events: none;
       visibility: hidden;
     }
@@ -75,7 +74,6 @@ const StyledFeaturedSection = styled.section`
       position: relative;
       opacity: 1;
       transform: translateY(0);
-      filter: blur(0);
       visibility: visible;
       z-index: 1;
     }
@@ -84,12 +82,10 @@ const StyledFeaturedSection = styled.section`
       visibility: visible;
       opacity: 0;
       transform: translateY(36px);
-      filter: blur(10px);
     }
 
     @media (prefers-reduced-motion: reduce) {
       transition: opacity 0.2s ease;
-      filter: none !important;
       transform: none !important;
     }
   }
@@ -524,7 +520,7 @@ const Featured = () => {
               title
               cover {
                 childImageSharp {
-                  gatsbyImageData(width: 700, placeholder: BLURRED, formats: [AUTO, WEBP, AVIF])
+                  gatsbyImageData(width: 1200, placeholder: NONE, formats: [AUTO, WEBP, AVIF])
                 }
               }
               tech
