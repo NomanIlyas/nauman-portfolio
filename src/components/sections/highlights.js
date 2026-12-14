@@ -87,6 +87,41 @@ const StyledHighlightsSection = styled.section`
     margin-bottom: 10px;
   }
 
+  .stat-tenure {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px 10px;
+    margin: 0 0 12px;
+    width: 100%;
+  }
+
+  .stat-tenure__part {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-width: 0;
+  }
+
+  .stat-tenure__number {
+    margin: 0;
+    color: var(--green);
+    font-family: var(--font-mono);
+    font-size: clamp(22px, 3.6vw, 28px);
+    font-weight: 600;
+    line-height: 1.1;
+  }
+
+  .stat-tenure__unit {
+    margin: 4px 0 0;
+    color: var(--slate);
+    font-family: var(--font-mono);
+    font-size: clamp(10px, 2.2vw, var(--fz-xs));
+    line-height: 1.2;
+    text-transform: lowercase;
+  }
+
   .stat-label {
     margin: 0;
     color: var(--slate);
@@ -94,7 +129,16 @@ const StyledHighlightsSection = styled.section`
     font-size: var(--fz-xs);
   }
 
-  .stat-card--hero .stat-label {
+  .stat-card--experience {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .stat-card--hero .stat-label,
+  .stat-card--experience .stat-label {
     text-align: center;
   }
 
@@ -186,15 +230,35 @@ const Highlights = () => {
             {getCopy(t, 'highlights.freelanceLabel', 'Freelancing projects')}
           </p>
         </div>
-        <div className="stat-card focus-item">
-          <p className="stat-value">
-            <CountUp value={tenureParts.years} />{' '}
-            {tenureParts.years === 1 ? tenureLabels.year : tenureLabels.years},{' '}
-            <CountUp value={tenureParts.months} />{' '}
-            {tenureParts.months === 1 ? tenureLabels.month : tenureLabels.months},{' '}
-            <CountUp value={tenureParts.days} />{' '}
-            {tenureParts.days === 1 ? tenureLabels.day : tenureLabels.days}
-          </p>
+        <div className="stat-card stat-card--experience focus-item">
+          <div
+            className="stat-tenure"
+            aria-label={getCopy(t, 'highlights.experienceLabel', 'Professional experience')}>
+            <div className="stat-tenure__part">
+              <p className="stat-tenure__number">
+                <CountUp value={tenureParts.years} />
+              </p>
+              <p className="stat-tenure__unit">
+                {tenureParts.years === 1 ? tenureLabels.year : tenureLabels.years}
+              </p>
+            </div>
+            <div className="stat-tenure__part">
+              <p className="stat-tenure__number">
+                <CountUp value={tenureParts.months} />
+              </p>
+              <p className="stat-tenure__unit">
+                {tenureParts.months === 1 ? tenureLabels.month : tenureLabels.months}
+              </p>
+            </div>
+            <div className="stat-tenure__part">
+              <p className="stat-tenure__number">
+                <CountUp value={tenureParts.days} />
+              </p>
+              <p className="stat-tenure__unit">
+                {tenureParts.days === 1 ? tenureLabels.day : tenureLabels.days}
+              </p>
+            </div>
+          </div>
           <p className="stat-label">
             {getCopy(t, 'highlights.experienceLabel', 'Professional experience')}
           </p>
