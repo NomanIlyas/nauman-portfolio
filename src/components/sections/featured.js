@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import PropTypes from 'prop-types';
 import { useStaticQuery, graphql } from 'gatsby';
 import { GatsbyImage, getImage } from 'gatsby-plugin-image';
 import styled from 'styled-components';
@@ -9,16 +10,99 @@ import { usePrefersReducedMotion } from '@hooks';
 import { useLanguage } from '../../context/LanguageContext';
 import { getCopy } from '../../i18n/getCopy';
 
-const FEATURED_PAGE_SIZE = 4;
+const PROJECTS_PER_SLIDE = 2;
+const SLIDE_COUNT = 4;
+const SLIDE_MS = 10000;
 
 const StyledFeaturedSection = styled.section`
-  .more-button {
-    ${({ theme }) => theme.mixins.bigButton};
-    margin: 80px auto 0;
-    display: block;
-    min-width: 280px;
-    padding: 1.25rem 3.5rem;
-    font-size: var(--fz-md);
+  .slider-shell {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 18px;
+    align-items: stretch;
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  }
+
+  .slider-viewport {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .slider-track {
+    display: flex;
+    width: 100%;
+    transition: transform 0.55s var(--easing);
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  .slider-slide {
+    ${({ theme }) => theme.mixins.resetList};
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .slider-dots {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 8px 0;
+    list-style: none;
+    margin: 0;
+
+    @media (max-width: 768px) {
+      flex-direction: row;
+      justify-content: center;
+      order: 2;
+    }
+  }
+
+  .slider-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 1px solid var(--lightest-navy);
+    border-radius: 50%;
+    background: var(--light-navy);
+    color: var(--slate);
+    cursor: pointer;
+    transition: var(--transition);
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    &:hover,
+    &:focus-visible {
+      outline: none;
+      color: var(--green);
+      border-color: var(--green);
+      transform: scale(1.08);
+    }
+
+    &[aria-current='true'] {
+      color: var(--navy);
+      background: var(--green);
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px var(--green-tint);
+    }
   }
 `;
 
@@ -283,7 +367,6 @@ const StyledProject = styled.li.attrs({ className: 'focus-item' })`
 
     .img {
       border-radius: var(--border-radius);
-      /* Original project screenshots — no green/navy colour wash */
       mix-blend-mode: normal;
       filter: none;
 
@@ -295,6 +378,88 @@ const StyledProject = styled.li.attrs({ className: 'focus-item' })`
     }
   }
 `;
+
+const DOT_ICONS = ['Folder', 'Bookmark', 'Star', 'Codepen'];
+
+const FeaturedProject = ({ node, t }) => {
+  const { frontmatter, html } = node;
+  const { external, title, tech, github, cover, cta, projectId } = frontmatter || {};
+  const image = cover ? getImage(cover) : null;
+  const translated = projectId ? getCopy(t, `featured.projects.${projectId}`, '') : '';
+  const descriptionHtml = html || '';
+  const projectHref = external || github || '#';
+
+  return (
+    <StyledProject>
+      <div className="project-content">
+        <div>
+          <p className="project-overline">{getCopy(t, 'featured.overline', 'Featured Project')}</p>
+
+          <h3 className="project-title">
+            <a href={projectHref}>{title}</a>
+          </h3>
+
+          {translated ? (
+            <div className="project-description">
+              <p>{translated}</p>
+            </div>
+          ) : descriptionHtml ? (
+            <div
+              className="project-description"
+              dangerouslySetInnerHTML={{ __html: descriptionHtml }}
+            />
+          ) : null}
+
+          {tech && tech.length > 0 && (
+            <ul className="project-tech-list">
+              {tech.map((item, idx) => (
+                <li key={idx}>{item}</li>
+              ))}
+            </ul>
+          )}
+
+          <div className="project-links">
+            {cta && (
+              <a
+                href={cta}
+                aria-label={getCopy(t, 'a11y.courseLink', 'Course Link')}
+                className="cta">
+                {getCopy(t, 'featured.learnMore', 'Learn More')}
+              </a>
+            )}
+            {github && (
+              <a href={github} aria-label={getCopy(t, 'featured.githubLink', 'GitHub Link')}>
+                <Icon name="GitHub" />
+              </a>
+            )}
+            {external && !cta && (
+              <a
+                href={external}
+                aria-label={getCopy(t, 'featured.externalLink', 'External Link')}
+                className="external">
+                <Icon name="External" />
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <div className="project-image">
+        <a href={projectHref}>
+          {image ? <GatsbyImage image={image} alt={title || ''} className="img" /> : null}
+        </a>
+      </div>
+    </StyledProject>
+  );
+};
+
+FeaturedProject.propTypes = {
+  node: PropTypes.shape({
+    html: PropTypes.string,
+    frontmatter: PropTypes.object,
+  }).isRequired,
+  t: PropTypes.object.isRequired,
+};
 
 const Featured = () => {
   const data = useStaticQuery(graphql`
@@ -328,14 +493,32 @@ const Featured = () => {
   const featuredProjects = (data?.featured?.edges || []).filter(
     ({ node }) => node && node.frontmatter && node.frontmatter.title,
   );
-  const [visibleCount, setVisibleCount] = useState(FEATURED_PAGE_SIZE);
+
+  const slides = useMemo(() => {
+    const chunked = [];
+    for (let i = 0; i < featuredProjects.length; i += PROJECTS_PER_SLIDE) {
+      chunked.push(featuredProjects.slice(i, i + PROJECTS_PER_SLIDE));
+    }
+    return chunked.slice(0, SLIDE_COUNT);
+  }, [featuredProjects]);
+
+  const slideTotal = slides.length;
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
   const revealTitle = useRef(null);
-  const revealProjects = useRef([]);
+  const revealShell = useRef(null);
   const prefersReducedMotion = usePrefersReducedMotion();
   const { t } = useLanguage();
 
-  const projectsToShow = featuredProjects.slice(0, visibleCount);
-  const hasMore = visibleCount < featuredProjects.length;
+  const goTo = useCallback(
+    index => {
+      if (slideTotal < 1) {
+        return;
+      }
+      setActive(((index % slideTotal) + slideTotal) % slideTotal);
+    },
+    [slideTotal],
+  );
 
   useEffect(() => {
     if (prefersReducedMotion) {
@@ -345,12 +528,20 @@ const Featured = () => {
     if (revealTitle.current) {
       sr.reveal(revealTitle.current, srConfig());
     }
-    revealProjects.current.forEach((ref, i) => {
-      if (ref) {
-        sr.reveal(ref, srConfig(i * 100));
-      }
-    });
-  }, [visibleCount]);
+    if (revealShell.current) {
+      sr.reveal(revealShell.current, srConfig(100));
+    }
+  }, []);
+
+  useEffect(() => {
+    if (prefersReducedMotion || paused || slideTotal < 2) {
+      return undefined;
+    }
+    const id = window.setInterval(() => {
+      setActive(current => (current + 1) % slideTotal);
+    }, SLIDE_MS);
+    return () => window.clearInterval(id);
+  }, [paused, prefersReducedMotion, slideTotal]);
 
   return (
     <StyledFeaturedSection id="projects">
@@ -358,92 +549,66 @@ const Featured = () => {
         {getCopy(t, 'featured.title', 'Some Things I’ve Built')}
       </h2>
 
-      <StyledProjectsGrid className="focus-group">
-        {projectsToShow &&
-          projectsToShow.map(({ node }, i) => {
-            const { frontmatter, html } = node;
-            const { external, title, tech, github, cover, cta, projectId } = frontmatter || {};
-            const image = cover ? getImage(cover) : null;
-            const translated = projectId ? getCopy(t, `featured.projects.${projectId}`, '') : '';
-            const descriptionHtml = html || '';
-            const projectHref = external || github || '#';
+      <div
+        className="slider-shell"
+        ref={revealShell}
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        onFocusCapture={() => setPaused(true)}
+        onBlurCapture={event => {
+          if (!event.currentTarget.contains(event.relatedTarget)) {
+            setPaused(false);
+          }
+        }}>
+        <div
+          className="slider-viewport"
+          aria-roledescription="carousel"
+          aria-label={getCopy(t, 'featured.title', 'Some Things I’ve Built')}>
+          <div
+            className="slider-track"
+            style={{ transform: `translateX(-${active * 100}%)` }}
+            aria-live="polite">
+            {slides.map((slideProjects, slideIndex) => (
+              <StyledProjectsGrid
+                className="slider-slide focus-group"
+                key={`slide-${slideIndex}`}
+                aria-hidden={slideIndex !== active}>
+                {slideProjects.map(({ node }) => (
+                  <FeaturedProject
+                    key={node.frontmatter.projectId || node.frontmatter.title}
+                    node={node}
+                    t={t}
+                  />
+                ))}
+              </StyledProjectsGrid>
+            ))}
+          </div>
+        </div>
 
-            return (
-              <StyledProject key={projectId || title} ref={el => (revealProjects.current[i] = el)}>
-                <div className="project-content">
-                  <div>
-                    <p className="project-overline">
-                      {getCopy(t, 'featured.overline', 'Featured Project')}
-                    </p>
-
-                    <h3 className="project-title">
-                      <a href={projectHref}>{title}</a>
-                    </h3>
-
-                    {translated ? (
-                      <div className="project-description">
-                        <p>{translated}</p>
-                      </div>
-                    ) : descriptionHtml ? (
-                      <div
-                        className="project-description"
-                        dangerouslySetInnerHTML={{ __html: descriptionHtml }}
-                      />
-                    ) : null}
-
-                    {tech && tech.length > 0 && (
-                      <ul className="project-tech-list">
-                        {tech.map((item, idx) => (
-                          <li key={idx}>{item}</li>
-                        ))}
-                      </ul>
-                    )}
-
-                    <div className="project-links">
-                      {cta && (
-                        <a
-                          href={cta}
-                          aria-label={getCopy(t, 'a11y.courseLink', 'Course Link')}
-                          className="cta">
-                          {getCopy(t, 'featured.learnMore', 'Learn More')}
-                        </a>
-                      )}
-                      {github && (
-                        <a
-                          href={github}
-                          aria-label={getCopy(t, 'featured.githubLink', 'GitHub Link')}>
-                          <Icon name="GitHub" />
-                        </a>
-                      )}
-                      {external && !cta && (
-                        <a
-                          href={external}
-                          aria-label={getCopy(t, 'featured.externalLink', 'External Link')}
-                          className="external">
-                          <Icon name="External" />
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="project-image">
-                  <a href={projectHref}>
-                    {image ? <GatsbyImage image={image} alt={title || ''} className="img" /> : null}
-                  </a>
-                </div>
-              </StyledProject>
-            );
-          })}
-      </StyledProjectsGrid>
-
-      {hasMore && (
-        <button
-          className="more-button"
-          onClick={() => setVisibleCount(count => count + FEATURED_PAGE_SIZE)}>
-          {getCopy(t, 'featured.loadMore', 'Load more')}
-        </button>
-      )}
+        {slideTotal > 1 && (
+          <ul className="slider-dots" aria-label={getCopy(t, 'featured.slides', 'Featured slides')}>
+            {slides.map((slideProjects, index) => {
+              const label =
+                slideProjects
+                  .map(({ node }) => node.frontmatter.title)
+                  .filter(Boolean)
+                  .join(', ') || `Slide ${index + 1}`;
+              return (
+                <li key={`dot-${index}`}>
+                  <button
+                    type="button"
+                    className="slider-dot"
+                    aria-label={label}
+                    aria-current={index === active ? 'true' : undefined}
+                    onClick={() => goTo(index)}>
+                    <Icon name={DOT_ICONS[index] || 'Folder'} />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
     </StyledFeaturedSection>
   );
 };
