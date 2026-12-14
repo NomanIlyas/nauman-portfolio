@@ -28,16 +28,22 @@ const StyledSocialList = styled.ul`
     }
 
     a {
+      display: inline-flex;
       padding: 10px;
+      transition: transform 0.2s var(--easing), color 0.2s var(--easing);
 
       &:hover,
-      &:focus {
-        transform: translateY(-3px);
+      &:focus,
+      &:focus-visible {
+        transform: scale(1.7);
+        color: var(--green);
+        outline: none;
       }
 
       svg {
         width: 20px;
         height: 20px;
+        transition: transform 0.2s var(--easing);
       }
     }
   }
