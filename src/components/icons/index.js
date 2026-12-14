@@ -3,6 +3,8 @@ export { default as IconBookmark } from './bookmark';
 export { default as IconCalendar } from './calendar';
 export { default as IconCodepen } from './codepen';
 export { default as IconEmail } from './email';
+export { default as IconMessage } from './message';
+export { default as IconSend } from './send';
 export { default as IconExternal } from './external';
 export { default as IconFolder } from './folder';
 export { default as IconFork } from './fork';

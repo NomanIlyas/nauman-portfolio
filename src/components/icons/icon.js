@@ -14,8 +14,10 @@ import {
   IconLinkedin,
   IconLoader,
   IconLogo,
+  IconMessage,
   IconPhone,
   IconPlayStore,
+  IconSend,
   IconStar,
   IconTwitter,
   IconUpwork,
@@ -50,10 +52,14 @@ const Icon = ({ name }) => {
       return <IconLoader />;
     case 'Logo':
       return <IconLogo />;
+    case 'Message':
+      return <IconMessage />;
     case 'Phone':
       return <IconPhone />;
     case 'PlayStore':
       return <IconPlayStore />;
+    case 'Send':
+      return <IconSend />;
     case 'Star':
       return <IconStar />;
     case 'Twitter':
