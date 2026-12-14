@@ -551,8 +551,11 @@ const Featured = () => {
   const [active, setActive] = useState(0);
   const [exiting, setExiting] = useState(null);
   const [paused, setPaused] = useState(false);
+  const [engaged, setEngaged] = useState(false);
   const revealTitle = useRef(null);
   const revealShell = useRef(null);
+  const sectionRef = useRef(null);
+  const visibleRef = useRef(false);
   const transitionTimer = useRef(null);
   const prefersReducedMotion = usePrefersReducedMotion();
   const { t } = useLanguage();
@@ -618,17 +621,46 @@ const Featured = () => {
   );
 
   useEffect(() => {
-    if (prefersReducedMotion || paused || slideTotal < 2) {
+    const node = sectionRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setEngaged(true);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      entries => {
+        const visible = entries.some(entry => entry.isIntersecting);
+        visibleRef.current = visible;
+        const focused = node.contains(document.activeElement);
+        setEngaged(visible || focused);
+      },
+      { threshold: 0.4 },
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (prefersReducedMotion || paused || !engaged || slideTotal < 2) {
       return undefined;
     }
     const id = window.setInterval(() => {
       goNext();
     }, SLIDE_MS);
     return () => window.clearInterval(id);
-  }, [goNext, paused, prefersReducedMotion, slideTotal]);
+  }, [engaged, goNext, paused, prefersReducedMotion, slideTotal]);
 
   return (
-    <StyledFeaturedSection id="projects">
+    <StyledFeaturedSection
+      id="projects"
+      ref={sectionRef}
+      onFocusCapture={() => setEngaged(true)}
+      onBlurCapture={event => {
+        if (!event.currentTarget.contains(event.relatedTarget) && !visibleRef.current) {
+          setEngaged(false);
+        }
+      }}>
       <h2 className="numbered-heading" ref={revealTitle}>
         {getCopy(t, 'featured.title', 'Some Things I’ve Built')}
       </h2>

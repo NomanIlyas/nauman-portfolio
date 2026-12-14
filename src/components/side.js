@@ -6,7 +6,7 @@ import { loaderDelay } from '@utils';
 import { usePrefersReducedMotion } from '@hooks';
 
 const StyledSideElement = styled.div`
-  width: 40px;
+  width: ${props => (props.$expand ? 'auto' : '40px')};
   position: fixed;
   bottom: 0;
   left: ${props => (props.orientation === 'left' ? '40px' : 'auto')};
@@ -24,7 +24,7 @@ const StyledSideElement = styled.div`
   }
 `;
 
-const Side = ({ children, isHome, orientation }) => {
+const Side = ({ children, isHome, orientation, expand }) => {
   const prefersReducedMotion = usePrefersReducedMotion();
   const [isMounted, setIsMounted] = useState(() => !isHome || prefersReducedMotion);
   const [playIntro, setPlayIntro] = useState(() => Boolean(isHome) && !prefersReducedMotion);
@@ -43,7 +43,7 @@ const Side = ({ children, isHome, orientation }) => {
   }, [isHome, prefersReducedMotion, isMounted]);
 
   return (
-    <StyledSideElement orientation={orientation}>
+    <StyledSideElement orientation={orientation} $expand={expand}>
       {prefersReducedMotion ? (
         <div>{children}</div>
       ) : (
@@ -67,6 +67,7 @@ Side.propTypes = {
   children: PropTypes.node.isRequired,
   isHome: PropTypes.bool,
   orientation: PropTypes.string,
+  expand: PropTypes.bool,
 };
 
 export default Side;

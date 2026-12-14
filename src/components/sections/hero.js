@@ -6,6 +6,8 @@ import { usePrefersReducedMotion } from '@hooks';
 import { useLanguage } from '../../context/LanguageContext';
 import { getCopy } from '../../i18n/getCopy';
 import highlights from '../../data/highlights';
+import TravelMap from '../travel-map';
+import TravelStats from '../travel-stats';
 
 function completedYears(startIso) {
   const start = new Date(`${startIso}T00:00:00`);
@@ -20,11 +22,59 @@ function completedYears(startIso) {
 
 const StyledHeroSection = styled.section`
   ${({ theme }) => theme.mixins.flexCenter};
+  position: relative;
   flex-direction: column;
   align-items: flex-start;
   min-height: 100vh;
   height: 100vh;
   padding: 0;
+
+  .hero-map {
+    position: absolute;
+    z-index: 0;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 100vw;
+    margin-left: -50vw;
+    pointer-events: none;
+    /* Keep the headline readable while the map stays visible across the hero */
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.2) 0%,
+      rgba(0, 0, 0, 0.55) 18%,
+      rgba(0, 0, 0, 0.92) 42%,
+      #000 68%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.2) 0%,
+      rgba(0, 0, 0, 0.55) 18%,
+      rgba(0, 0, 0, 0.92) 42%,
+      #000 68%
+    );
+  }
+
+  .hero-copy {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    width: 100%;
+    min-height: 100%;
+  }
+
+  .hero-travel {
+    display: none;
+
+    @media (max-width: 768px) {
+      display: block;
+      align-self: flex-end;
+      margin-top: 36px;
+    }
+  }
 
   @media (max-height: 700px) and (min-width: 700px), (max-width: 360px) {
     height: auto;
@@ -139,9 +189,9 @@ const Hero = () => {
   const one = <h1>{getCopy(t, 'hero.greeting')}</h1>;
   const two = <h2 className="big-heading">Nauman Ilyas.</h2>;
   const three = <h3 className="big-heading">{getCopy(t, 'hero.headline')}</h3>;
-  const withSpacePlus = value => `${String(value).replace(/\s*\+$/, '')} +`;
-  const yearsExp = withSpacePlus(completedYears(highlights.careerStart));
-  const projectsStat = withSpacePlus(highlights.freelanceProjects);
+  const withPlus = value => `${String(value).replace(/\s*\+$/, '')}+`;
+  const yearsExp = withPlus(completedYears(highlights.careerStart));
+  const projectsStat = withPlus(highlights.freelanceProjects);
   const four = (
     <div className="intro-row">
       <p>
@@ -174,27 +224,35 @@ const Hero = () => {
 
   return (
     <StyledHeroSection>
-      {prefersReducedMotion ? (
-        <>
-          {items.map((item, i) => (
-            <div key={i}>{item}</div>
-          ))}
-        </>
-      ) : (
-        <TransitionGroup component={null}>
-          {isMounted &&
-            items.map((item, i) => (
-              <CSSTransition
-                key={i}
-                classNames={playIntro ? 'fadeup' : ''}
-                timeout={playIntro ? loaderDelay : 0}
-                appear={false}
-                onEntered={i === items.length - 1 ? () => setPlayIntro(false) : undefined}>
-                <div style={{ transitionDelay: playIntro ? `${i + 1}00ms` : '0ms' }}>{item}</div>
-              </CSSTransition>
+      <div className="hero-map" aria-hidden="true">
+        <TravelMap variant="backdrop" />
+      </div>
+      <div className="hero-copy">
+        {prefersReducedMotion ? (
+          <>
+            {items.map((item, i) => (
+              <div key={i}>{item}</div>
             ))}
-        </TransitionGroup>
-      )}
+          </>
+        ) : (
+          <TransitionGroup component={null}>
+            {isMounted &&
+              items.map((item, i) => (
+                <CSSTransition
+                  key={i}
+                  classNames={playIntro ? 'fadeup' : ''}
+                  timeout={playIntro ? loaderDelay : 0}
+                  appear={false}
+                  onEntered={i === items.length - 1 ? () => setPlayIntro(false) : undefined}>
+                  <div style={{ transitionDelay: playIntro ? `${i + 1}00ms` : '0ms' }}>{item}</div>
+                </CSSTransition>
+              ))}
+          </TransitionGroup>
+        )}
+        <div className="hero-travel">
+          <TravelStats />
+        </div>
+      </div>
     </StyledHeroSection>
   );
 };

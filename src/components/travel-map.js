@@ -255,6 +255,36 @@ const StyledMap = styled.div`
     cursor: pointer;
     pointer-events: all;
   }
+
+  &.is-backdrop {
+    height: 100%;
+    overflow: visible;
+
+    .map-layout,
+    .map-stage {
+      display: block;
+      height: 100%;
+    }
+
+    .map-stage {
+      padding: 0;
+      border-radius: 0;
+      background: transparent;
+      overflow: visible;
+    }
+
+    .map-svg {
+      width: min(1180px, 96%);
+      height: 100%;
+      margin-left: auto;
+      margin-right: 1%;
+    }
+
+    .land,
+    .land.is-dim {
+      fill: #3d4f66;
+    }
+  }
 `;
 
 function codeFromEventTarget(target) {
@@ -303,7 +333,8 @@ SpainLocationPin.propTypes = {
   emphasized: PropTypes.bool,
 };
 
-const TravelMap = () => {
+const TravelMap = ({ variant }) => {
+  const backdrop = variant === 'backdrop';
   const { lang, t } = useLanguage();
   const stageRef = useRef(null);
   const svgRef = useRef(null);
@@ -518,7 +549,7 @@ const TravelMap = () => {
   );
 
   return (
-    <StyledMap>
+    <StyledMap className={backdrop ? 'is-backdrop' : undefined}>
       <div className="map-layout">
         <div
           className="map-stage"
@@ -533,6 +564,7 @@ const TravelMap = () => {
             ref={svgRef}
             className="map-svg"
             viewBox={VIEW}
+            preserveAspectRatio={backdrop ? 'xMidYMid meet' : undefined}
             role="img"
             aria-label={mapAria}
             onPointerMove={onSvgPointerMove}
@@ -622,8 +654,8 @@ const TravelMap = () => {
                   key={code}
                   className="country-hit"
                   data-code={code}
-                  tabIndex={isVisited ? 0 : -1}
-                  role={isVisited ? 'button' : undefined}
+                  tabIndex={!backdrop && isVisited ? 0 : -1}
+                  role={!backdrop && isVisited ? 'button' : undefined}
                   aria-label={nameFor(code)}
                   onFocus={() => activateCountry(code)}
                   onBlur={() => {
@@ -698,23 +730,33 @@ const TravelMap = () => {
           </svg>
         </div>
 
-        <div className="stats">
-          <div>
-            <p className="stat-value">
-              <CountUp value={travel.stats.countriesVisited} />
-            </p>
-            <p className="stat-label">{countriesLabel}</p>
+        {!backdrop && (
+          <div className="stats">
+            <div>
+              <p className="stat-value">
+                <CountUp value={travel.stats.countriesVisited} />
+              </p>
+              <p className="stat-label">{countriesLabel}</p>
+            </div>
+            <div>
+              <p className="stat-value">
+                <CountUp value={travel.stats.continentsExplored} />
+              </p>
+              <p className="stat-label">{continentsLabel}</p>
+            </div>
           </div>
-          <div>
-            <p className="stat-value">
-              <CountUp value={travel.stats.continentsExplored} />
-            </p>
-            <p className="stat-label">{continentsLabel}</p>
-          </div>
-        </div>
+        )}
       </div>
     </StyledMap>
   );
+};
+
+TravelMap.propTypes = {
+  variant: PropTypes.oneOf(['panel', 'backdrop']),
+};
+
+TravelMap.defaultProps = {
+  variant: 'panel',
 };
 
 export default TravelMap;

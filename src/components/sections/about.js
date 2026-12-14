@@ -6,7 +6,6 @@ import sr from '@utils/sr';
 import { usePrefersReducedMotion } from '@hooks';
 import { useLanguage } from '../../context/LanguageContext';
 import { getCopy } from '../../i18n/getCopy';
-import TravelMap from '../travel-map';
 
 const DESKTOP_PHOTO_MQ = '(min-width: 769px)';
 
@@ -135,28 +134,6 @@ const StyledPic = styled.div`
   }
 `;
 
-const StyledTravelMap = styled.div`
-  margin-top: 50px;
-  width: 100%;
-  max-width: 100%;
-  overflow-x: hidden;
-
-  .map-caption {
-    margin: 0 0 20px;
-    color: var(--light-slate);
-    font-family: var(--font-mono);
-    font-size: var(--fz-sm);
-    font-weight: 400;
-    text-align: center;
-  }
-
-  .map-fallback {
-    min-height: 220px;
-    border-radius: var(--border-radius);
-    background: var(--navy);
-  }
-`;
-
 const About = () => {
   const revealContainer = useRef(null);
   const prefersReducedMotion = usePrefersReducedMotion();
@@ -266,11 +243,6 @@ const About = () => {
   ];
 
   const altSeaside = getCopy(t, 'about.photoAltSeaside', 'Nauman Ilyas by the seaside');
-  const mapCaption = getCopy(
-    t,
-    'about.mapCaption',
-    'I love exploring different countries and cultures — here’s a rough map of where that’s taken me.',
-  );
 
   return (
     <StyledAboutSection id="about" ref={revealContainer}>
@@ -355,11 +327,6 @@ const About = () => {
           </div>
         </div>
       </div>
-
-      <StyledTravelMap>
-        <h3 className="map-caption">{mapCaption}</h3>
-        <TravelMap />
-      </StyledTravelMap>
     </StyledAboutSection>
   );
 };

@@ -3,20 +3,29 @@ import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import { email } from '@config';
 import { Side } from '@components';
+import TravelStats from './travel-stats';
 
 const StyledLinkWrapper = styled.div`
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
+  justify-content: flex-end;
+  gap: 22px;
   position: relative;
 
-  &:after {
-    content: '';
-    display: block;
-    width: 1px;
-    height: 90px;
-    margin: 0 auto;
-    background-color: var(--light-slate);
+  .email-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    &:after {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 90px;
+      margin: 0 auto;
+      background-color: var(--light-slate);
+    }
   }
 
   a {
@@ -36,9 +45,12 @@ const StyledLinkWrapper = styled.div`
 `;
 
 const Email = ({ isHome }) => (
-  <Side isHome={isHome} orientation="right">
+  <Side isHome={isHome} orientation="right" expand>
     <StyledLinkWrapper>
-      <a href={`mailto:${email}`}>{email}</a>
+      <TravelStats />
+      <div className="email-col">
+        <a href={`mailto:${email}`}>{email}</a>
+      </div>
     </StyledLinkWrapper>
   </Side>
 );
