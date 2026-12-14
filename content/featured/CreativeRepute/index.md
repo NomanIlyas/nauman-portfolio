@@ -8,4 +8,4 @@ external: 'https://www.creativerepute.com'
 tech: []
 ---
 
-I worked with this agency as a developer and built most of the pages on their website.
+Creative Repute is an award-winning branding and web agency. I worked with them as a developer across multiple client projects and shipped most of the pages on their own site.

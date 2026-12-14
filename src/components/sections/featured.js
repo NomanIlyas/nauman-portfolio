@@ -35,22 +35,50 @@ const StyledFeaturedSection = styled.section`
   }
 
   .slider-track {
-    display: flex;
+    position: relative;
     width: 100%;
-    transition: transform 0.55s var(--easing);
-
-    @media (prefers-reduced-motion: reduce) {
-      transition: none;
-    }
   }
 
   .slider-slide {
     ${({ theme }) => theme.mixins.resetList};
-    flex: 0 0 100%;
     width: 100%;
-    min-width: 100%;
     margin: 0;
     padding: 0;
+    transition: opacity 0.7s var(--easing), transform 0.7s var(--easing), filter 0.7s var(--easing);
+
+    &[data-active='false'] {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      opacity: 0;
+      transform: translateY(-36px);
+      filter: blur(8px);
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    &[data-active='true'] {
+      position: relative;
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+      visibility: visible;
+      z-index: 1;
+    }
+
+    &[data-active='false'][data-exit='true'] {
+      visibility: visible;
+      opacity: 0;
+      transform: translateY(36px);
+      filter: blur(10px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: opacity 0.2s ease;
+      filter: none !important;
+      transform: none !important;
+    }
   }
 
   .slider-dots {
@@ -58,7 +86,7 @@ const StyledFeaturedSection = styled.section`
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 14px;
+    gap: 16px;
     padding: 8px 0;
     list-style: none;
     margin: 0;
@@ -71,37 +99,25 @@ const StyledFeaturedSection = styled.section`
   }
 
   .slider-dot {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 42px;
-    height: 42px;
+    display: block;
+    width: 12px;
+    height: 12px;
     padding: 0;
-    border: 1px solid var(--lightest-navy);
+    border: 2px solid var(--green);
     border-radius: 50%;
-    background: var(--light-navy);
-    color: var(--slate);
+    background: transparent;
     cursor: pointer;
     transition: var(--transition);
-
-    svg {
-      width: 18px;
-      height: 18px;
-    }
 
     &:hover,
     &:focus-visible {
       outline: none;
-      color: var(--green);
-      border-color: var(--green);
-      transform: scale(1.08);
+      transform: scale(1.2);
+      box-shadow: 0 0 0 3px var(--green-tint);
     }
 
     &[aria-current='true'] {
-      color: var(--navy);
       background: var(--green);
-      border-color: var(--green);
-      box-shadow: 0 0 0 3px var(--green-tint);
     }
   }
 `;
@@ -260,6 +276,14 @@ const StyledProject = styled.li.attrs({ className: 'focus-item' })`
     color: var(--light-slate);
     font-size: var(--fz-lg);
 
+    p {
+      margin: 0;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      overflow: hidden;
+    }
+
     @media (max-width: 768px) {
       padding: 20px 0;
       background-color: transparent;
@@ -378,8 +402,6 @@ const StyledProject = styled.li.attrs({ className: 'focus-item' })`
     }
   }
 `;
-
-const DOT_ICONS = ['Folder', 'Bookmark', 'Star', 'Codepen'];
 
 const FeaturedProject = ({ node, t }) => {
   const { frontmatter, html } = node;
@@ -504,21 +526,51 @@ const Featured = () => {
 
   const slideTotal = slides.length;
   const [active, setActive] = useState(0);
+  const [exiting, setExiting] = useState(null);
   const [paused, setPaused] = useState(false);
   const revealTitle = useRef(null);
   const revealShell = useRef(null);
+  const transitionTimer = useRef(null);
   const prefersReducedMotion = usePrefersReducedMotion();
   const { t } = useLanguage();
 
-  const goTo = useCallback(
-    index => {
+  const beginExit = useCallback(fromIndex => {
+    if (transitionTimer.current) {
+      window.clearTimeout(transitionTimer.current);
+    }
+    setExiting(fromIndex);
+    transitionTimer.current = window.setTimeout(() => {
+      setExiting(null);
+      transitionTimer.current = null;
+    }, 700);
+  }, []);
+
+  const changeSlide = useCallback(
+    nextIndex => {
       if (slideTotal < 1) {
         return;
       }
-      setActive(((index % slideTotal) + slideTotal) % slideTotal);
+      const target = ((nextIndex % slideTotal) + slideTotal) % slideTotal;
+      setActive(current => {
+        if (current === target) {
+          return current;
+        }
+        beginExit(current);
+        return target;
+      });
     },
-    [slideTotal],
+    [beginExit, slideTotal],
   );
+
+  const goNext = useCallback(() => {
+    setActive(current => {
+      if (slideTotal < 2) {
+        return current;
+      }
+      beginExit(current);
+      return (current + 1) % slideTotal;
+    });
+  }, [beginExit, slideTotal]);
 
   useEffect(() => {
     if (prefersReducedMotion) {
@@ -533,15 +585,24 @@ const Featured = () => {
     }
   }, []);
 
+  useEffect(
+    () => () => {
+      if (transitionTimer.current) {
+        window.clearTimeout(transitionTimer.current);
+      }
+    },
+    [],
+  );
+
   useEffect(() => {
     if (prefersReducedMotion || paused || slideTotal < 2) {
       return undefined;
     }
     const id = window.setInterval(() => {
-      setActive(current => (current + 1) % slideTotal);
+      goNext();
     }, SLIDE_MS);
     return () => window.clearInterval(id);
-  }, [paused, prefersReducedMotion, slideTotal]);
+  }, [goNext, paused, prefersReducedMotion, slideTotal]);
 
   return (
     <StyledFeaturedSection id="projects">
@@ -564,14 +625,13 @@ const Featured = () => {
           className="slider-viewport"
           aria-roledescription="carousel"
           aria-label={getCopy(t, 'featured.title', 'Some Things I’ve Built')}>
-          <div
-            className="slider-track"
-            style={{ transform: `translateX(-${active * 100}%)` }}
-            aria-live="polite">
+          <div className="slider-track" aria-live="polite">
             {slides.map((slideProjects, slideIndex) => (
               <StyledProjectsGrid
                 className="slider-slide focus-group"
                 key={`slide-${slideIndex}`}
+                data-active={slideIndex === active ? 'true' : 'false'}
+                data-exit={slideIndex === exiting ? 'true' : undefined}
                 aria-hidden={slideIndex !== active}>
                 {slideProjects.map(({ node }) => (
                   <FeaturedProject
@@ -600,9 +660,8 @@ const Featured = () => {
                     className="slider-dot"
                     aria-label={label}
                     aria-current={index === active ? 'true' : undefined}
-                    onClick={() => goTo(index)}>
-                    <Icon name={DOT_ICONS[index] || 'Folder'} />
-                  </button>
+                    onClick={() => changeSlide(index)}
+                  />
                 </li>
               );
             })}
