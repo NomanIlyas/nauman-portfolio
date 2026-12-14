@@ -274,10 +274,9 @@ const StyledMap = styled.div`
     }
 
     .map-svg {
-      width: min(1180px, 96%);
+      display: block;
+      width: 100%;
       height: 100%;
-      margin-left: auto;
-      margin-right: 1%;
     }
 
     .land,
@@ -564,7 +563,7 @@ const TravelMap = ({ variant }) => {
             ref={svgRef}
             className="map-svg"
             viewBox={VIEW}
-            preserveAspectRatio={backdrop ? 'xMidYMid meet' : undefined}
+            preserveAspectRatio={backdrop ? 'xMidYMin meet' : undefined}
             role="img"
             aria-label={mapAria}
             onPointerMove={onSvgPointerMove}

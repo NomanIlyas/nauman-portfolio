@@ -33,26 +33,18 @@ const StyledHeroSection = styled.section`
     position: absolute;
     z-index: 0;
     top: 0;
-    bottom: 0;
+    height: 68%;
     left: 50%;
     width: 100vw;
     margin-left: -50vw;
     pointer-events: none;
-    /* Keep the headline readable while the map stays visible across the hero */
     -webkit-mask-image: linear-gradient(
       90deg,
-      rgba(0, 0, 0, 0.2) 0%,
-      rgba(0, 0, 0, 0.55) 18%,
-      rgba(0, 0, 0, 0.92) 42%,
-      #000 68%
+      rgba(0, 0, 0, 0.42) 0%,
+      rgba(0, 0, 0, 0.72) 18%,
+      #000 42%
     );
-    mask-image: linear-gradient(
-      90deg,
-      rgba(0, 0, 0, 0.2) 0%,
-      rgba(0, 0, 0, 0.55) 18%,
-      rgba(0, 0, 0, 0.92) 42%,
-      #000 68%
-    );
+    mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.72) 18%, #000 42%);
   }
 
   .hero-copy {
@@ -67,10 +59,26 @@ const StyledHeroSection = styled.section`
   }
 
   .hero-travel {
-    display: none;
+    position: absolute;
+    z-index: 2;
+    top: 33%;
+    /* Sit on the map's right edge, inboard of the vertical email */
+    right: calc(96px - (100vw - 100%) / 2);
+    display: flex;
+    align-items: stretch;
+    gap: 18px;
+    pointer-events: none;
+
+    &::before {
+      content: '';
+      width: 1px;
+      background-color: var(--lightest-slate);
+      opacity: 0.55;
+    }
 
     @media (max-width: 768px) {
-      display: block;
+      position: static;
+      right: auto;
       align-self: flex-end;
       margin-top: 36px;
     }
