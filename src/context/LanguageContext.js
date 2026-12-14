@@ -13,6 +13,20 @@ import { en, isLocale, loadLocale, prefetchLocale } from '../i18n/loadLocale';
 
 const STORAGE_KEY = 'portfolio-lang';
 
+const readStoredLanguage = () => {
+  try {
+    if (typeof window !== 'undefined' && window.localStorage) {
+      const stored = window.localStorage.getItem(STORAGE_KEY);
+      if (isLocale(stored)) {
+        return stored;
+      }
+    }
+  } catch (e) {
+    // ignore
+  }
+  return null;
+};
+
 const LanguageContext = createContext({
   lang: 'en',
   setLang: () => {},
@@ -21,23 +35,31 @@ const LanguageContext = createContext({
 });
 
 export const LanguageProvider = ({ children }) => {
-  const [lang, setLangState] = useState('en');
-  const [t, setT] = useState(en);
+  // One object so lang + copy always commit in a single render (React 17 does
+  // not batch setState after await — two updates caused a visible blink).
+  const [bundle, setBundle] = useState(() => ({
+    lang: 'en',
+    t: en,
+  }));
   const requestId = useRef(0);
+  const booted = useRef(false);
 
   const commitLanguage = useCallback(async (code, { persist } = { persist: false }) => {
     const value = isLocale(code) ? code : 'en';
     const id = requestId.current + 1;
     requestId.current = id;
 
-    // Keep current lang + copy on screen until the new locale is ready.
     const strings = await loadLocale(value);
     if (requestId.current !== id) {
       return;
     }
 
-    setT(strings);
-    setLangState(value);
+    setBundle(prev => {
+      if (prev.lang === value && prev.t === strings) {
+        return prev;
+      }
+      return { lang: value, t: strings };
+    });
 
     if (persist) {
       try {
@@ -51,23 +73,22 @@ export const LanguageProvider = ({ children }) => {
   }, []);
 
   useEffect(() => {
+    if (booted.current) {
+      return undefined;
+    }
+    booted.current = true;
+
     let cancelled = false;
 
     const boot = async () => {
-      let next = 'en';
-      try {
-        if (typeof window !== 'undefined' && window.localStorage) {
-          const stored = window.localStorage.getItem(STORAGE_KEY);
-          if (isLocale(stored)) {
-            next = stored;
-          } else {
-            next = detectVisitorLanguage() || 'en';
-          }
-        } else {
+      const stored = readStoredLanguage();
+      let next = stored;
+      if (!next) {
+        try {
           next = detectVisitorLanguage() || 'en';
+        } catch (e) {
+          next = 'en';
         }
-      } catch (e) {
-        next = 'en';
       }
 
       if (cancelled || next === 'en') {
@@ -78,8 +99,7 @@ export const LanguageProvider = ({ children }) => {
       if (cancelled) {
         return;
       }
-      setT(strings);
-      setLangState(next);
+      setBundle({ lang: next, t: strings });
     };
 
     boot();
@@ -91,9 +111,9 @@ export const LanguageProvider = ({ children }) => {
 
   useEffect(() => {
     if (typeof document !== 'undefined') {
-      document.documentElement.lang = lang;
+      document.documentElement.lang = bundle.lang;
     }
-  }, [lang]);
+  }, [bundle.lang]);
 
   const setLang = useCallback(
     next => {
@@ -108,12 +128,12 @@ export const LanguageProvider = ({ children }) => {
 
   const value = useMemo(
     () => ({
-      lang,
+      lang: bundle.lang,
       setLang,
       prefetchLang,
-      t,
+      t: bundle.t,
     }),
-    [lang, setLang, prefetchLang, t],
+    [bundle.lang, bundle.t, setLang, prefetchLang],
   );
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;

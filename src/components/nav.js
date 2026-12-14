@@ -205,6 +205,7 @@ const StyledLinks = styled.div`
 
 const Nav = ({ isHome }) => {
   const [isMounted, setIsMounted] = useState(!isHome);
+  const [playIntro, setPlayIntro] = useState(Boolean(isHome));
   const [scrolledToTop, setScrolledToTop] = useState(true);
   const prefersReducedMotion = usePrefersReducedMotion();
   const { t } = useLanguage();
@@ -227,9 +228,10 @@ const Nav = ({ isHome }) => {
     };
   }, []);
 
-  const timeout = isHome ? loaderDelay : 0;
-  const fadeClass = isHome ? 'fade' : '';
-  const fadeDownClass = isHome ? 'fadedown' : '';
+  const timeout = isHome && playIntro ? loaderDelay : 0;
+  const fadeClass = isHome && playIntro ? 'fade' : '';
+  const fadeDownClass = isHome && playIntro ? 'fadedown' : '';
+  const endIntro = () => setPlayIntro(false);
 
   const Logo = (
     <div className="logo" tabIndex="-1">
@@ -304,8 +306,12 @@ const Nav = ({ isHome }) => {
           <>
             <TransitionGroup component={null}>
               {isMounted && (
-                <CSSTransition classNames={fadeClass} timeout={timeout}>
-                  <>{Logo}</>
+                <CSSTransition
+                  classNames={fadeClass}
+                  timeout={timeout}
+                  appear={false}
+                  onEntered={endIntro}>
+                  <div>{Logo}</div>
                 </CSSTransition>
               )}
             </TransitionGroup>
@@ -320,8 +326,12 @@ const Nav = ({ isHome }) => {
                       const isActive = Boolean(sectionId && activeId === sectionId);
 
                       return (
-                        <CSSTransition key={i} classNames={fadeDownClass} timeout={timeout}>
-                          <li key={i} style={{ transitionDelay: `${isHome ? i * 100 : 0}ms` }}>
+                        <CSSTransition
+                          key={i}
+                          classNames={fadeDownClass}
+                          timeout={timeout}
+                          appear={false}>
+                          <li style={{ transitionDelay: `${isHome && playIntro ? i * 100 : 0}ms` }}>
                             <Link
                               to={url}
                               aria-current={isActive ? 'true' : undefined}
@@ -337,10 +347,16 @@ const Nav = ({ isHome }) => {
 
               <TransitionGroup component={null}>
                 {isMounted && (
-                  <CSSTransition classNames={fadeDownClass} timeout={timeout}>
+                  <CSSTransition
+                    classNames={fadeDownClass}
+                    timeout={timeout}
+                    appear={false}
+                    onEntered={endIntro}>
                     <div
                       className="header-actions"
-                      style={{ transitionDelay: `${isHome ? navLinks.length * 100 : 0}ms` }}>
+                      style={{
+                        transitionDelay: `${isHome && playIntro ? navLinks.length * 100 : 0}ms`,
+                      }}>
                       {ResumeLink}
                       {LangSwitch}
                     </div>
@@ -351,8 +367,14 @@ const Nav = ({ isHome }) => {
 
             <TransitionGroup component={null}>
               {isMounted && (
-                <CSSTransition classNames={fadeClass} timeout={timeout}>
-                  <Menu activeId={activeId} onNavClick={setActiveFromHref} />
+                <CSSTransition
+                  classNames={fadeClass}
+                  timeout={timeout}
+                  appear={false}
+                  onEntered={endIntro}>
+                  <div>
+                    <Menu activeId={activeId} onNavClick={setActiveFromHref} />
+                  </div>
                 </CSSTransition>
               )}
             </TransitionGroup>

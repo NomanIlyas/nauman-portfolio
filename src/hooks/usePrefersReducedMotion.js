@@ -1,29 +1,38 @@
 /**
  * https://www.joshwcomeau.com/snippets/react-hooks/use-prefers-reduced-motion/
+ *
+ * Default to "motion OK" on SSR so hydration matches typical clients and we
+ * do not flash static → empty TransitionGroup → fade-in on first paint.
  */
 
 import { useState, useEffect } from 'react';
-const QUERY = '(prefers-reduced-motion: no-preference)';
-const isRenderingOnServer = typeof window === 'undefined';
 
-const getInitialState = () =>
-  // For our initial server render, we won't know if the user
-  // prefers reduced motion, but it doesn't matter. This value
-  // will be overwritten on the client, before any animations
-  // occur.
-  isRenderingOnServer ? true : !window.matchMedia(QUERY).matches;
+const QUERY = '(prefers-reduced-motion: no-preference)';
+
+const getInitialState = () => {
+  if (typeof window === 'undefined') {
+    return false;
+  }
+  return !window.matchMedia(QUERY).matches;
+};
+
 function usePrefersReducedMotion() {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(getInitialState);
+
   useEffect(() => {
     const mediaQueryList = window.matchMedia(QUERY);
-    const listener = event => {
-      setPrefersReducedMotion(!event.matches);
+    const sync = () => {
+      setPrefersReducedMotion(!mediaQueryList.matches);
     };
-    mediaQueryList.addListener(listener);
-    return () => {
-      mediaQueryList.removeListener(listener);
-    };
+    sync();
+    if (mediaQueryList.addEventListener) {
+      mediaQueryList.addEventListener('change', sync);
+      return () => mediaQueryList.removeEventListener('change', sync);
+    }
+    mediaQueryList.addListener(sync);
+    return () => mediaQueryList.removeListener(sync);
   }, []);
+
   return prefersReducedMotion;
 }
 

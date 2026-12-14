@@ -178,17 +178,26 @@ const LanguageSelect = ({ id, variant, forceClose }) => {
   const selectedIndex = Math.max(0, LOCALE_CODES.indexOf(lang));
 
   const warmLocales = useCallback(() => {
-    if (warmedRef.current || typeof prefetchLang !== 'function') {
+    if (typeof prefetchLang !== 'function') {
+      return;
+    }
+    // Prefetch only a couple of likely picks — warming every locale at once
+    // jammed the main thread and looked like a page blink.
+    if (warmedRef.current) {
       return;
     }
     warmedRef.current = true;
-    // Prefetch locale chunks once so the first pick does not wait on the network.
-    LOCALE_CODES.forEach(code => {
-      if (code !== 'en') {
+    ['es', 'en', 'de', 'fr'].forEach(code => prefetchLang(code));
+  }, [prefetchLang]);
+
+  const warmOne = useCallback(
+    code => {
+      if (typeof prefetchLang === 'function' && code && code !== 'en') {
         prefetchLang(code);
       }
-    });
-  }, [prefetchLang]);
+    },
+    [prefetchLang],
+  );
 
   const close = useCallback(() => setOpen(false), []);
   const openMenu = useCallback(() => {
@@ -398,7 +407,10 @@ const LanguageSelect = ({ id, variant, forceClose }) => {
               data-active={open && index === activeIndex ? 'true' : 'false'}
               tabIndex={-1}
               onClick={() => choose(index)}
-              onMouseEnter={() => setActiveIndex(index)}>
+              onMouseEnter={() => {
+                setActiveIndex(index);
+                warmOne(code);
+              }}>
               {LOCALE_NATIVE_NAMES[code]}
             </button>
           </li>

@@ -25,26 +25,36 @@ const StyledSideElement = styled.div`
 `;
 
 const Side = ({ children, isHome, orientation }) => {
-  const [isMounted, setIsMounted] = useState(!isHome);
   const prefersReducedMotion = usePrefersReducedMotion();
+  const [isMounted, setIsMounted] = useState(() => !isHome || prefersReducedMotion);
+  const [playIntro, setPlayIntro] = useState(() => Boolean(isHome) && !prefersReducedMotion);
 
   useEffect(() => {
     if (!isHome || prefersReducedMotion) {
-      return;
+      setIsMounted(true);
+      setPlayIntro(false);
+      return undefined;
+    }
+    if (isMounted) {
+      return undefined;
     }
     const timeout = setTimeout(() => setIsMounted(true), loaderDelay);
     return () => clearTimeout(timeout);
-  }, []);
+  }, [isHome, prefersReducedMotion, isMounted]);
 
   return (
     <StyledSideElement orientation={orientation}>
       {prefersReducedMotion ? (
-        <>{children}</>
+        <div>{children}</div>
       ) : (
         <TransitionGroup component={null}>
           {isMounted && (
-            <CSSTransition classNames={isHome ? 'fade' : ''} timeout={isHome ? loaderDelay : 0}>
-              {children}
+            <CSSTransition
+              classNames={playIntro ? 'fade' : ''}
+              timeout={playIntro ? loaderDelay : 0}
+              appear={false}
+              onEntered={() => setPlayIntro(false)}>
+              <div>{children}</div>
             </CSSTransition>
           )}
         </TransitionGroup>

@@ -50,17 +50,20 @@ const StyledHeroSection = styled.section`
 
 const Hero = () => {
   const [isMounted, setIsMounted] = useState(false);
+  const [playIntro, setPlayIntro] = useState(true);
   const prefersReducedMotion = usePrefersReducedMotion();
   const { t } = useLanguage();
 
   useEffect(() => {
     if (prefersReducedMotion) {
+      setIsMounted(true);
+      setPlayIntro(false);
       return;
     }
 
     const timeout = setTimeout(() => setIsMounted(true), navDelay);
     return () => clearTimeout(timeout);
-  }, []);
+  }, [prefersReducedMotion]);
 
   const one = <h1>{getCopy(t, 'hero.greeting')}</h1>;
   const two = <h2 className="big-heading">Nauman Ilyas.</h2>;
@@ -96,8 +99,13 @@ const Hero = () => {
         <TransitionGroup component={null}>
           {isMounted &&
             items.map((item, i) => (
-              <CSSTransition key={i} classNames="fadeup" timeout={loaderDelay}>
-                <div style={{ transitionDelay: `${i + 1}00ms` }}>{item}</div>
+              <CSSTransition
+                key={i}
+                classNames={playIntro ? 'fadeup' : ''}
+                timeout={playIntro ? loaderDelay : 0}
+                appear={false}
+                onEntered={i === items.length - 1 ? () => setPlayIntro(false) : undefined}>
+                <div style={{ transitionDelay: playIntro ? `${i + 1}00ms` : '0ms' }}>{item}</div>
               </CSSTransition>
             ))}
         </TransitionGroup>
