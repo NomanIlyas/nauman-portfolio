@@ -33,18 +33,19 @@ const StyledHeroSection = styled.section`
     position: absolute;
     z-index: 0;
     top: 0;
-    height: 68%;
+    bottom: 0;
     left: 50%;
     width: 100vw;
     margin-left: -50vw;
+    overflow: hidden;
     pointer-events: none;
     -webkit-mask-image: linear-gradient(
       90deg,
-      rgba(0, 0, 0, 0.42) 0%,
-      rgba(0, 0, 0, 0.72) 18%,
-      #000 42%
+      rgba(0, 0, 0, 0.5) 0%,
+      rgba(0, 0, 0, 0.82) 20%,
+      #000 46%
     );
-    mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.72) 18%, #000 42%);
+    mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.82) 20%, #000 46%);
   }
 
   .hero-copy {
@@ -61,9 +62,10 @@ const StyledHeroSection = styled.section`
   .hero-travel {
     position: absolute;
     z-index: 2;
-    top: 33%;
-    /* Sit on the map's right edge, inboard of the vertical email */
-    right: calc(96px - (100vw - 100%) / 2);
+    top: 27%;
+    /* Same spot as the reference: right of the map, beside Indonesia */
+    left: calc(76vw - (100vw - 100%) / 2);
+    right: auto;
     display: flex;
     align-items: stretch;
     gap: 18px;

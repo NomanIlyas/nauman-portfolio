@@ -267,16 +267,22 @@ const StyledMap = styled.div`
     }
 
     .map-stage {
+      position: relative;
       padding: 0;
       border-radius: 0;
       background: transparent;
       overflow: visible;
     }
 
+    /* Sized so the Spain pin lands where it does in the reference frame */
     .map-svg {
+      position: absolute;
       display: block;
-      width: 100%;
-      height: 100%;
+      width: 105.4%;
+      height: auto;
+      aspect-ratio: 1000 / 480;
+      left: 7.6%;
+      top: 0.8%;
     }
 
     .land,
@@ -563,7 +569,7 @@ const TravelMap = ({ variant }) => {
             ref={svgRef}
             className="map-svg"
             viewBox={VIEW}
-            preserveAspectRatio={backdrop ? 'xMidYMin meet' : undefined}
+            preserveAspectRatio={backdrop ? 'xMidYMid meet' : undefined}
             role="img"
             aria-label={mapAria}
             onPointerMove={onSvgPointerMove}
