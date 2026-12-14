@@ -8,7 +8,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { getCopy } from '../../i18n/getCopy';
 
 const StyledContactSection = styled.section`
-  max-width: 600px;
+  max-width: 700px;
   margin: 0 auto 100px;
   text-align: center;
 
@@ -46,33 +46,43 @@ const StyledContactSection = styled.section`
     margin-top: 50px;
   }
 
-  .email-link {
+  .action-link {
     ${({ theme }) => theme.mixins.bigButton};
-  }
-
-  .alt-link {
-    ${({ theme }) => theme.mixins.bigButton};
-  }
-
-  .upwork-link {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    justify-content: center;
+    gap: 10px;
 
     svg {
-      width: 20px;
-      height: 20px;
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
     }
   }
 
   .contact-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px 18px;
     margin-top: 30px;
     color: var(--slate);
     font-family: var(--font-mono);
     font-size: var(--fz-sm);
 
     a {
+      ${({ theme }) => theme.mixins.inlineLink};
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       color: var(--green);
+
+      svg {
+        width: 15px;
+        height: 15px;
+        flex-shrink: 0;
+      }
     }
   }
 `;
@@ -98,30 +108,42 @@ const Contact = () => {
 
       <p>{getCopy(t, 'contact.body')}</p>
 
-      <div className="contact-actions">
-        <a className="email-link" href={`mailto:${email}`}>
-          {getCopy(t, 'contact.sayHello')}
+      <div className="contact-actions focus-group">
+        <a className="action-link focus-item" href={`mailto:${email}`}>
+          <Icon name="Email" />
+          {getCopy(t, 'contact.sayHello', 'Say Hello')}
         </a>
-        <a className="alt-link" href={whatsapp} target="_blank" rel="noreferrer">
-          {getCopy(t, 'contact.whatsapp')}
+        <a className="action-link focus-item" href={phoneHref}>
+          <Icon name="Phone" />
+          {getCopy(t, 'contact.call', 'Call')}
         </a>
-        <a className="alt-link" href={calendar} target="_blank" rel="noreferrer">
-          {getCopy(t, 'contact.meeting')}
+        <a className="action-link focus-item" href={whatsapp} target="_blank" rel="noreferrer">
+          <Icon name="WhatsApp" />
+          {getCopy(t, 'contact.whatsapp', 'WhatsApp')}
+        </a>
+        <a className="action-link focus-item" href={calendar} target="_blank" rel="noreferrer">
+          <Icon name="Calendar" />
+          {getCopy(t, 'contact.meeting', 'Schedule a meeting')}
         </a>
         <a
-          className="alt-link upwork-link"
+          className="action-link focus-item"
           href="https://www.upwork.com/freelancers/~0159a56a118273d26c"
           target="_blank"
           rel="noreferrer">
           <Icon name="Upwork" />
-          {getCopy(t, 'contact.upwork')}
+          {getCopy(t, 'contact.upwork', 'Upwork')}
         </a>
       </div>
 
       <p className="contact-meta">
-        <a href={phoneHref}>{phone}</a>
-        {' · '}
-        <a href={`mailto:${email}`}>{email}</a>
+        <a href={phoneHref}>
+          <Icon name="Phone" />
+          {phone}
+        </a>
+        <a href={`mailto:${email}`}>
+          <Icon name="Email" />
+          {email}
+        </a>
       </p>
     </StyledContactSection>
   );
