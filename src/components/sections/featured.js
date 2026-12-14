@@ -24,59 +24,114 @@ const StyledFeaturedSection = styled.section`
 
 const StyledProjectsGrid = styled.ul`
   ${({ theme }) => theme.mixins.resetList};
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
 
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
+  a {
+    position: relative;
+    z-index: 1;
   }
 `;
 
 const StyledProject = styled.li.attrs({ className: 'focus-item' })`
-  ${({ theme }) => theme.mixins.boxShadow};
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  overflow: hidden;
-  background-color: var(--light-navy);
-  border: 1px solid rgba(100, 255, 218, 0.12);
-  border-radius: var(--border-radius);
+  position: relative;
+  display: grid;
+  grid-gap: 10px;
+  grid-template-columns: repeat(12, 1fr);
+  align-items: center;
 
-  &:hover,
-  &:focus-within {
-    border-color: rgba(100, 255, 218, 0.45);
+  @media (max-width: 768px) {
+    ${({ theme }) => theme.mixins.boxShadow};
   }
 
-  .project-image {
-    display: block;
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    background-color: var(--navy);
+  &:not(:last-of-type) {
+    margin-bottom: 100px;
 
-    .img {
-      width: 100%;
-      height: 100%;
+    @media (max-width: 768px) {
+      margin-bottom: 70px;
+    }
 
-      img,
-      [data-main-image] {
-        object-fit: cover !important;
-        object-position: top center !important;
+    @media (max-width: 480px) {
+      margin-bottom: 30px;
+    }
+  }
+
+  &:nth-of-type(odd) {
+    .project-content {
+      grid-column: 7 / -1;
+      text-align: right;
+
+      @media (max-width: 1080px) {
+        grid-column: 5 / -1;
+      }
+      @media (max-width: 768px) {
+        grid-column: 1 / -1;
+        padding: 40px 40px 30px;
+        text-align: left;
+      }
+      @media (max-width: 480px) {
+        padding: 25px 25px 20px;
+      }
+    }
+    .project-tech-list {
+      justify-content: flex-end;
+
+      @media (max-width: 768px) {
+        justify-content: flex-start;
+      }
+
+      li {
+        margin: 0 0 5px 20px;
+
+        @media (max-width: 768px) {
+          margin: 0 10px 5px 0;
+        }
+      }
+    }
+    .project-links {
+      justify-content: flex-end;
+      margin-left: 0;
+      margin-right: -10px;
+
+      @media (max-width: 768px) {
+        justify-content: flex-start;
+        margin-left: -10px;
+        margin-right: 0;
+      }
+    }
+    .project-image {
+      grid-column: 1 / 8;
+
+      @media (max-width: 768px) {
+        grid-column: 1 / -1;
       }
     }
   }
 
   .project-content {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    padding: 22px 22px 20px;
+    position: relative;
+    grid-column: 1 / 7;
+    grid-row: 1 / -1;
+
+    @media (max-width: 1080px) {
+      grid-column: 1 / 9;
+    }
+
+    @media (max-width: 768px) {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 100%;
+      grid-column: 1 / -1;
+      padding: 40px 40px 30px;
+      z-index: 5;
+    }
+
+    @media (max-width: 480px) {
+      padding: 30px 25px 20px;
+    }
   }
 
   .project-overline {
-    margin: 0 0 8px;
+    margin: 10px 0;
     color: var(--green);
     font-family: var(--font-mono);
     font-size: var(--fz-xs);
@@ -84,77 +139,159 @@ const StyledProject = styled.li.attrs({ className: 'focus-item' })`
   }
 
   .project-title {
-    margin: 0 0 12px;
     color: var(--lightest-slate);
-    font-size: clamp(22px, 3vw, 26px);
+    font-size: clamp(24px, 5vw, 28px);
 
-    a {
-      ${({ theme }) => theme.mixins.inlineLink};
-      color: inherit;
+    @media (min-width: 768px) {
+      margin: 0 0 20px;
+    }
 
-      &:hover,
-      &:focus {
-        color: var(--green);
+    @media (max-width: 768px) {
+      color: var(--white);
+
+      a {
+        position: static;
+
+        &:before {
+          content: '';
+          display: block;
+          position: absolute;
+          z-index: 0;
+          width: 100%;
+          height: 100%;
+          top: 0;
+          left: 0;
+        }
       }
     }
   }
 
   .project-description {
-    margin: 0 0 16px;
+    ${({ theme }) => theme.mixins.boxShadow};
+    position: relative;
+    z-index: 2;
+    padding: 25px;
+    border-radius: var(--border-radius);
+    background-color: var(--light-navy);
     color: var(--light-slate);
-    font-size: var(--fz-md);
-    line-height: 1.5;
+    font-size: var(--fz-lg);
 
-    p {
-      margin: 0;
+    @media (max-width: 768px) {
+      padding: 20px 0;
+      background-color: transparent;
+      box-shadow: none;
+
+      &:hover {
+        box-shadow: none;
+      }
     }
 
     a {
       ${({ theme }) => theme.mixins.inlineLink};
+    }
+
+    strong {
+      color: var(--white);
+      font-weight: normal;
     }
   }
 
   .project-tech-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 14px;
-    margin: auto 0 14px;
+    position: relative;
+    z-index: 2;
+    margin: 25px 0 10px;
     padding: 0;
     list-style: none;
 
     li {
-      color: var(--slate);
+      margin: 0 20px 5px 0;
+      color: var(--light-slate);
       font-family: var(--font-mono);
       font-size: var(--fz-xs);
       white-space: nowrap;
+    }
+
+    @media (max-width: 768px) {
+      margin: 10px 0;
+
+      li {
+        margin: 0 10px 5px 0;
+        color: var(--lightest-slate);
+      }
     }
   }
 
   .project-links {
     display: flex;
     align-items: center;
-    gap: 4px;
-    margin-left: -8px;
+    position: relative;
+    margin-top: 10px;
+    margin-left: -10px;
     color: var(--lightest-slate);
 
     a {
       ${({ theme }) => theme.mixins.flexCenter};
-      padding: 8px;
+      padding: 10px;
 
-      &.external svg {
-        width: 20px;
-        height: 20px;
+      &.external {
+        svg {
+          width: 22px;
+          height: 22px;
+          margin-top: -4px;
+        }
       }
 
       svg {
-        width: 18px;
-        height: 18px;
+        width: 20px;
+        height: 20px;
       }
     }
 
     .cta {
       ${({ theme }) => theme.mixins.smallButton};
-      margin: 0 8px;
+      margin: 10px;
+    }
+  }
+
+  .project-image {
+    ${({ theme }) => theme.mixins.boxShadow};
+    grid-column: 6 / -1;
+    grid-row: 1 / -1;
+    position: relative;
+    z-index: 1;
+
+    @media (max-width: 768px) {
+      grid-column: 1 / -1;
+      height: 100%;
+      opacity: 0.25;
+    }
+
+    a {
+      width: 100%;
+      height: 100%;
+      border-radius: var(--border-radius);
+      vertical-align: middle;
+      background-color: transparent;
+
+      &:hover,
+      &:focus {
+        outline: 0;
+      }
+    }
+
+    .img {
+      border-radius: var(--border-radius);
+      /* Original project screenshots — no green/navy colour wash */
+      mix-blend-mode: normal;
+      filter: none;
+
+      @media (max-width: 768px) {
+        object-fit: cover;
+        width: auto;
+        height: 100%;
+      }
     }
   }
 `;
@@ -173,7 +310,7 @@ const Featured = () => {
               title
               cover {
                 childImageSharp {
-                  gatsbyImageData(width: 900, placeholder: BLURRED, formats: [AUTO, WEBP, AVIF])
+                  gatsbyImageData(width: 700, placeholder: BLURRED, formats: [AUTO, WEBP, AVIF])
                 }
               }
               tech
@@ -233,63 +370,67 @@ const Featured = () => {
 
             return (
               <StyledProject key={projectId || title} ref={el => (revealProjects.current[i] = el)}>
-                <a className="project-image" href={projectHref}>
-                  {image ? <GatsbyImage image={image} alt={title || ''} className="img" /> : null}
-                </a>
-
                 <div className="project-content">
-                  <p className="project-overline">
-                    {getCopy(t, 'featured.overline', 'Featured Project')}
-                  </p>
+                  <div>
+                    <p className="project-overline">
+                      {getCopy(t, 'featured.overline', 'Featured Project')}
+                    </p>
 
-                  <h3 className="project-title">
-                    <a href={projectHref}>{title}</a>
-                  </h3>
+                    <h3 className="project-title">
+                      <a href={projectHref}>{title}</a>
+                    </h3>
 
-                  {translated ? (
-                    <div className="project-description">
-                      <p>{translated}</p>
+                    {translated ? (
+                      <div className="project-description">
+                        <p>{translated}</p>
+                      </div>
+                    ) : descriptionHtml ? (
+                      <div
+                        className="project-description"
+                        dangerouslySetInnerHTML={{ __html: descriptionHtml }}
+                      />
+                    ) : null}
+
+                    {tech && tech.length > 0 && (
+                      <ul className="project-tech-list">
+                        {tech.map((item, idx) => (
+                          <li key={idx}>{item}</li>
+                        ))}
+                      </ul>
+                    )}
+
+                    <div className="project-links">
+                      {cta && (
+                        <a
+                          href={cta}
+                          aria-label={getCopy(t, 'a11y.courseLink', 'Course Link')}
+                          className="cta">
+                          {getCopy(t, 'featured.learnMore', 'Learn More')}
+                        </a>
+                      )}
+                      {github && (
+                        <a
+                          href={github}
+                          aria-label={getCopy(t, 'featured.githubLink', 'GitHub Link')}>
+                          <Icon name="GitHub" />
+                        </a>
+                      )}
+                      {external && !cta && (
+                        <a
+                          href={external}
+                          aria-label={getCopy(t, 'featured.externalLink', 'External Link')}
+                          className="external">
+                          <Icon name="External" />
+                        </a>
+                      )}
                     </div>
-                  ) : descriptionHtml ? (
-                    <div
-                      className="project-description"
-                      dangerouslySetInnerHTML={{ __html: descriptionHtml }}
-                    />
-                  ) : null}
-
-                  {tech && tech.length > 0 && (
-                    <ul className="project-tech-list">
-                      {tech.map((item, idx) => (
-                        <li key={idx}>{item}</li>
-                      ))}
-                    </ul>
-                  )}
-
-                  <div className="project-links">
-                    {cta && (
-                      <a
-                        href={cta}
-                        aria-label={getCopy(t, 'a11y.courseLink', 'Course Link')}
-                        className="cta">
-                        {getCopy(t, 'featured.learnMore', 'Learn More')}
-                      </a>
-                    )}
-                    {github && (
-                      <a
-                        href={github}
-                        aria-label={getCopy(t, 'featured.githubLink', 'GitHub Link')}>
-                        <Icon name="GitHub" />
-                      </a>
-                    )}
-                    {external && !cta && (
-                      <a
-                        href={external}
-                        aria-label={getCopy(t, 'featured.externalLink', 'External Link')}
-                        className="external">
-                        <Icon name="External" />
-                      </a>
-                    )}
                   </div>
+                </div>
+
+                <div className="project-image">
+                  <a href={projectHref}>
+                    {image ? <GatsbyImage image={image} alt={title || ''} className="img" /> : null}
+                  </a>
                 </div>
               </StyledProject>
             );
