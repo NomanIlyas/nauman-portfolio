@@ -5,6 +5,18 @@ import { navDelay, loaderDelay } from '@utils';
 import { usePrefersReducedMotion } from '@hooks';
 import { useLanguage } from '../../context/LanguageContext';
 import { getCopy } from '../../i18n/getCopy';
+import highlights from '../../data/highlights';
+
+function completedYears(startIso) {
+  const start = new Date(`${startIso}T00:00:00`);
+  const now = new Date();
+  let years = now.getFullYear() - start.getFullYear();
+  const monthDelta = now.getMonth() - start.getMonth();
+  if (monthDelta < 0 || (monthDelta === 0 && now.getDate() < start.getDate())) {
+    years -= 1;
+  }
+  return Math.max(0, years);
+}
 
 const StyledHeroSection = styled.section`
   ${({ theme }) => theme.mixins.flexCenter};
@@ -42,6 +54,64 @@ const StyledHeroSection = styled.section`
     max-width: 540px;
   }
 
+  .intro-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 36px;
+    width: 100%;
+    max-width: 860px;
+    margin-top: 20px;
+
+    p {
+      margin: 0;
+      flex: 1;
+    }
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
+    }
+  }
+
+  .hero-stats {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-shrink: 0;
+  }
+
+  .hero-stat {
+    display: flex;
+    flex-direction: column;
+    min-width: 72px;
+
+    strong {
+      color: var(--lightest-slate);
+      font-size: clamp(32px, 4vw, 40px);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    span {
+      margin-top: 6px;
+      color: var(--slate);
+      font-family: var(--font-sans);
+      font-size: var(--fz-sm);
+      line-height: 1.2;
+    }
+  }
+
+  .hero-stats__rule {
+    width: 1px;
+    align-self: stretch;
+    min-height: 48px;
+    background-color: var(--light-slate);
+    opacity: 0.35;
+  }
+
   .email-link {
     ${({ theme }) => theme.mixins.bigButton};
     margin-top: 50px;
@@ -68,8 +138,9 @@ const Hero = () => {
   const one = <h1>{getCopy(t, 'hero.greeting')}</h1>;
   const two = <h2 className="big-heading">Nauman Ilyas.</h2>;
   const three = <h3 className="big-heading">{getCopy(t, 'hero.headline')}</h3>;
+  const yearsExp = `${completedYears(highlights.careerStart)}+`;
   const four = (
-    <>
+    <div className="intro-row">
       <p>
         {getCopy(t, 'hero.introBefore')}{' '}
         <a href="https://www.convert.com/" target="_blank" rel="noreferrer">
@@ -77,7 +148,18 @@ const Hero = () => {
         </a>
         {getCopy(t, 'hero.introAfter')}
       </p>
-    </>
+      <div className="hero-stats">
+        <div className="hero-stat">
+          <strong>{yearsExp}</strong>
+          <span>{getCopy(t, 'hero.yearsExp', 'Years Exp.')}</span>
+        </div>
+        <div className="hero-stats__rule" aria-hidden="true" />
+        <div className="hero-stat">
+          <strong>{highlights.freelanceProjects}</strong>
+          <span>{getCopy(t, 'hero.projectsLabel', 'Projects')}</span>
+        </div>
+      </div>
+    </div>
   );
   const five = (
     <a className="email-link" href="/resume.pdf" target="_blank" rel="noreferrer">
