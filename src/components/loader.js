@@ -36,12 +36,21 @@ const StyledLoader = styled.div`
   }
 `;
 
+const LOADER_SEEN = 'ni-loader-seen';
+
 const Loader = ({ finishLoading }) => {
   const [isMounted, setIsMounted] = useState(false);
 
   const animate = () => {
     const loader = anime.timeline({
-      complete: () => finishLoading(),
+      complete: () => {
+        try {
+          window.sessionStorage.setItem(LOADER_SEEN, '1');
+        } catch (e) {
+          // ignore
+        }
+        finishLoading();
+      },
     });
 
     loader
@@ -76,6 +85,15 @@ const Loader = ({ finishLoading }) => {
   };
 
   useEffect(() => {
+    try {
+      if (window.sessionStorage.getItem(LOADER_SEEN) === '1') {
+        finishLoading();
+        return undefined;
+      }
+    } catch (e) {
+      // ignore and play the intro
+    }
+
     const timeout = setTimeout(() => setIsMounted(true), 10);
     animate();
     return () => clearTimeout(timeout);

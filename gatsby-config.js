@@ -32,7 +32,8 @@ module.exports = {
         include_favicon: false,
       },
     },
-    `gatsby-plugin-offline`,
+    // Offline worker reloads the dev site while chunks compile ("Preparing requested page").
+    ...(process.env.NODE_ENV === 'production' ? [`gatsby-plugin-offline`] : []),
     {
       resolve: `gatsby-source-filesystem`,
       options: {

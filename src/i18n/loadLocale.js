@@ -1,4 +1,27 @@
 import en from './locales/en.json';
+import bg from './locales/bg.json';
+import hr from './locales/hr.json';
+import cs from './locales/cs.json';
+import da from './locales/da.json';
+import nl from './locales/nl.json';
+import et from './locales/et.json';
+import fi from './locales/fi.json';
+import fr from './locales/fr.json';
+import de from './locales/de.json';
+import el from './locales/el.json';
+import hu from './locales/hu.json';
+import ga from './locales/ga.json';
+import it from './locales/it.json';
+import lv from './locales/lv.json';
+import lt from './locales/lt.json';
+import mt from './locales/mt.json';
+import pl from './locales/pl.json';
+import pt from './locales/pt.json';
+import ro from './locales/ro.json';
+import sk from './locales/sk.json';
+import sl from './locales/sl.json';
+import es from './locales/es.json';
+import sv from './locales/sv.json';
 
 export const LOCALE_CODES = [
   'bg',
@@ -54,34 +77,34 @@ export const LOCALE_NATIVE_NAMES = {
   sv: 'Svenska',
 };
 
-const loaders = {
-  bg: () => import(/* webpackChunkName: "locale-bg" */ './locales/bg.json'),
-  hr: () => import(/* webpackChunkName: "locale-hr" */ './locales/hr.json'),
-  cs: () => import(/* webpackChunkName: "locale-cs" */ './locales/cs.json'),
-  da: () => import(/* webpackChunkName: "locale-da" */ './locales/da.json'),
-  nl: () => import(/* webpackChunkName: "locale-nl" */ './locales/nl.json'),
-  et: () => import(/* webpackChunkName: "locale-et" */ './locales/et.json'),
-  fi: () => import(/* webpackChunkName: "locale-fi" */ './locales/fi.json'),
-  fr: () => import(/* webpackChunkName: "locale-fr" */ './locales/fr.json'),
-  de: () => import(/* webpackChunkName: "locale-de" */ './locales/de.json'),
-  el: () => import(/* webpackChunkName: "locale-el" */ './locales/el.json'),
-  hu: () => import(/* webpackChunkName: "locale-hu" */ './locales/hu.json'),
-  ga: () => import(/* webpackChunkName: "locale-ga" */ './locales/ga.json'),
-  it: () => import(/* webpackChunkName: "locale-it" */ './locales/it.json'),
-  lv: () => import(/* webpackChunkName: "locale-lv" */ './locales/lv.json'),
-  lt: () => import(/* webpackChunkName: "locale-lt" */ './locales/lt.json'),
-  mt: () => import(/* webpackChunkName: "locale-mt" */ './locales/mt.json'),
-  pl: () => import(/* webpackChunkName: "locale-pl" */ './locales/pl.json'),
-  pt: () => import(/* webpackChunkName: "locale-pt" */ './locales/pt.json'),
-  ro: () => import(/* webpackChunkName: "locale-ro" */ './locales/ro.json'),
-  sk: () => import(/* webpackChunkName: "locale-sk" */ './locales/sk.json'),
-  sl: () => import(/* webpackChunkName: "locale-sl" */ './locales/sl.json'),
-  es: () => import(/* webpackChunkName: "locale-es" */ './locales/es.json'),
-  sv: () => import(/* webpackChunkName: "locale-sv" */ './locales/sv.json'),
+const locales = {
+  bg,
+  hr,
+  cs,
+  da,
+  nl,
+  en,
+  et,
+  fi,
+  fr,
+  de,
+  el,
+  hu,
+  ga,
+  it,
+  lv,
+  lt,
+  mt,
+  pl,
+  pt,
+  ro,
+  sk,
+  sl,
+  es,
+  sv,
 };
 
 const cache = Object.create(null);
-cache.en = Promise.resolve(en);
 
 const isPlainObject = value => value && typeof value === 'object' && !Array.isArray(value);
 
@@ -106,33 +129,14 @@ export const isLocale = code => LOCALE_CODES.indexOf(code) !== -1;
 
 export const loadLocale = async code => {
   const key = isLocale(code) ? code : 'en';
-  if (cache[key]) {
-    return cache[key];
+  if (!cache[key]) {
+    const data = locales[key] || en;
+    cache[key] = key === 'en' ? en : mergeLocale(en, data);
   }
-
-  const loader = loaders[key];
-  if (!loader) {
-    cache[key] = Promise.resolve(en);
-    return cache[key];
-  }
-
-  cache[key] = loader()
-    .then(mod => {
-      const data = mod && mod.default ? mod.default : mod;
-      return mergeLocale(en, data);
-    })
-    .catch(() => en);
-
   return cache[key];
 };
 
-/** Warm a locale chunk so the first language switch does not hitch. */
-export const prefetchLocale = code => {
-  const key = isLocale(code) ? code : 'en';
-  if (key === 'en' || cache[key]) {
-    return cache[key] || cache.en;
-  }
-  return loadLocale(key);
-};
+/** Locales are bundled, so warming does not fetch a new chunk. */
+export const prefetchLocale = code => loadLocale(code);
 
 export { en };

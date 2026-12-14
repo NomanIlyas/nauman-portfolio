@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, Suspense } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { StaticImage } from 'gatsby-plugin-image';
 import styled from 'styled-components';
 import { srConfig } from '@config';
@@ -6,8 +6,7 @@ import sr from '@utils/sr';
 import { usePrefersReducedMotion } from '@hooks';
 import { useLanguage } from '../../context/LanguageContext';
 import { getCopy } from '../../i18n/getCopy';
-
-const TravelMap = React.lazy(() => import('../travel-map'));
+import TravelMap from '../travel-map';
 
 const DESKTOP_PHOTO_MQ = '(min-width: 769px)';
 
@@ -168,7 +167,6 @@ const About = () => {
     }
     return window.matchMedia(DESKTOP_PHOTO_MQ).matches;
   });
-  const [canLazyMap, setCanLazyMap] = useState(false);
 
   useEffect(() => {
     if (prefersReducedMotion) {
@@ -176,10 +174,6 @@ const About = () => {
     }
 
     sr.reveal(revealContainer.current, srConfig());
-  }, []);
-
-  useEffect(() => {
-    setCanLazyMap(true);
   }, []);
 
   useEffect(() => {
@@ -364,13 +358,7 @@ const About = () => {
 
       <StyledTravelMap>
         <h3 className="map-caption">{mapCaption}</h3>
-        {canLazyMap ? (
-          <Suspense fallback={<div className="map-fallback" aria-hidden="true" />}>
-            <TravelMap />
-          </Suspense>
-        ) : (
-          <div className="map-fallback" aria-hidden="true" />
-        )}
+        <TravelMap />
       </StyledTravelMap>
     </StyledAboutSection>
   );
