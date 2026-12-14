@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'gatsby';
 import PropTypes from 'prop-types';
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
-import styled, { css } from 'styled-components';
+import styled, { css, keyframes } from 'styled-components';
 import { navLinks } from '@config';
 import { loaderDelay } from '@utils';
 import { useActiveSection, usePrefersReducedMotion } from '@hooks';
@@ -13,6 +13,69 @@ import { getCopy } from '../i18n/getCopy';
 import { sectionIdFromHref } from '../hooks/useActiveSection';
 import LanguageSelect from './language-select';
 
+const turnToRail = keyframes`
+  from {
+    top: 0;
+    right: 0;
+    left: 0;
+    width: 100%;
+    height: var(--nav-height);
+    padding: 0 40px;
+    background-color: var(--navy);
+    border-left-color: transparent;
+  }
+  to {
+    top: 0;
+    right: 0;
+    left: auto;
+    width: 148px;
+    height: 100vh;
+    padding: 28px 14px 20px;
+    background-color: var(--light-navy);
+    border-left-color: rgba(100, 255, 218, 0.28);
+  }
+`;
+
+const linkTurn = keyframes`
+  from {
+    opacity: 0;
+    transform: rotate(-90deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+`;
+
+const navItemFocus = css`
+  ol:hover > li:not(:hover):not(:focus-within),
+  .header-actions:hover > *:not(:hover):not(:focus-within) {
+    opacity: 0.38;
+  }
+
+  ol > li,
+  .header-actions > * {
+    transition: transform 0.22s var(--easing), opacity 0.22s var(--easing);
+  }
+
+  ol > li:hover,
+  ol > li:focus-within,
+  .header-actions > *:hover,
+  .header-actions > *:focus-within {
+    opacity: 1;
+    transform: scale(1.16);
+    z-index: 3;
+  }
+
+  ol > li:hover a,
+  ol > li:focus-within a,
+  .resume-button:hover,
+  .resume-button:focus-visible {
+    color: var(--green);
+    font-weight: 700;
+  }
+`;
+
 const StyledHeader = styled.header`
   ${({ theme }) => theme.mixins.flexBetween};
   position: fixed;
@@ -21,8 +84,8 @@ const StyledHeader = styled.header`
   padding: 0px 40px;
   width: 100%;
   height: var(--nav-height);
-  /* Same page background — no frosted bar so the cursor glow continues into the header */
-  background-color: transparent;
+  /* Home: same colour as the page so the cursor glow reads as one surface */
+  background-color: var(--navy);
   filter: none !important;
   pointer-events: auto !important;
   user-select: auto !important;
@@ -37,14 +100,49 @@ const StyledHeader = styled.header`
     padding: 0 25px;
   }
 
-  /* Stay visible while scrolling; keep the same transparent page look (no header seam). */
   ${props =>
     !props.scrolledToTop &&
+    !props.$rail &&
     css`
       height: var(--nav-scroll-height);
       transform: translateY(0px);
-      background-color: transparent;
+      background-color: var(--navy);
       box-shadow: none;
+    `};
+
+  ${props =>
+    props.$rail &&
+    css`
+      top: 0;
+      right: 0;
+      left: auto;
+      z-index: 13;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: stretch;
+      width: 148px;
+      height: 100vh;
+      padding: 28px 14px 20px;
+      background-color: var(--light-navy);
+      border-left: 1px solid rgba(100, 255, 218, 0.28);
+      box-shadow: -16px 0 40px -24px var(--navy-shadow);
+      animation: ${turnToRail} 0.7s var(--easing);
+
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+      }
+
+      @media (max-width: 768px) {
+        left: 0;
+        flex-direction: row;
+        width: 100%;
+        height: var(--nav-height);
+        padding: 0 25px;
+        border-left: 0;
+        box-shadow: none;
+        animation: none;
+        background-color: var(--light-navy);
+      }
     `};
 `;
 
@@ -56,6 +154,23 @@ const StyledNav = styled.nav`
   font-family: var(--font-mono);
   counter-reset: item 0;
   z-index: 12;
+
+  ${props =>
+    props.$rail &&
+    css`
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      height: 100%;
+      gap: 28px;
+
+      @media (max-width: 768px) {
+        flex-direction: row;
+        align-items: center;
+        height: auto;
+        gap: 0;
+      }
+    `};
 
   .logo {
     ${({ theme }) => theme.mixins.flexCenter};
@@ -163,6 +278,8 @@ const StyledLinks = styled.div`
   display: flex;
   align-items: center;
 
+  ${navItemFocus};
+
   @media (max-width: 768px) {
     display: none;
   }
@@ -180,6 +297,10 @@ const StyledLinks = styled.div`
       font-size: var(--fz-xs);
 
       ${navLinkActiveStyles}
+
+      a {
+        font-weight: 400;
+      }
     }
   }
 
@@ -187,6 +308,7 @@ const StyledLinks = styled.div`
     ${({ theme }) => theme.mixins.smallButton};
     margin-left: 15px;
     font-size: var(--fz-xs);
+    font-weight: 400;
   }
 
   .header-actions {
@@ -201,8 +323,83 @@ const StyledLinks = styled.div`
     position: relative;
     z-index: 13;
   }
-`;
 
+  ${props =>
+    props.$rail &&
+    css`
+      flex: 1;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: space-between;
+      width: 100%;
+      min-height: 0;
+
+      ol {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        width: 100%;
+
+        li {
+          margin: 0;
+          animation: ${linkTurn} 0.55s var(--easing) both;
+
+          &:nth-child(1) {
+            animation-delay: 0.12s;
+          }
+          &:nth-child(2) {
+            animation-delay: 0.2s;
+          }
+          &:nth-child(3) {
+            animation-delay: 0.28s;
+          }
+          &:nth-child(4) {
+            animation-delay: 0.36s;
+          }
+
+          a {
+            display: block;
+            padding: 8px 6px;
+            text-align: center;
+            white-space: nowrap;
+
+            &:before {
+              display: block;
+              margin: 0 0 2px;
+              text-align: center;
+            }
+          }
+        }
+      }
+
+      .header-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        width: 100%;
+        margin-top: 16px;
+        animation: ${linkTurn} 0.55s var(--easing) 0.42s both;
+      }
+
+      .resume-button,
+      .lang-switch {
+        margin-left: 0;
+      }
+
+      .resume-button {
+        width: 100%;
+        padding: 0.7rem 0.4rem;
+        text-align: center;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        ol li,
+        .header-actions {
+          animation: none;
+        }
+      }
+    `};
+`;
 const Nav = ({ isHome }) => {
   const [isMounted, setIsMounted] = useState(!isHome);
   const [playIntro, setPlayIntro] = useState(Boolean(isHome));
@@ -286,13 +483,13 @@ const Nav = ({ isHome }) => {
   };
 
   return (
-    <StyledHeader scrolledToTop={scrolledToTop}>
-      <StyledNav>
+    <StyledHeader scrolledToTop={scrolledToTop} $rail={!isHome}>
+      <StyledNav $rail={!isHome}>
         {prefersReducedMotion ? (
           <>
             {Logo}
 
-            <StyledLinks>
+            <StyledLinks $rail={!isHome}>
               <ol>{navLinks && navLinks.map(renderNavLink)}</ol>
               <div className="header-actions">
                 {ResumeLink}
@@ -316,7 +513,7 @@ const Nav = ({ isHome }) => {
               )}
             </TransitionGroup>
 
-            <StyledLinks>
+            <StyledLinks $rail={!isHome}>
               <ol>
                 <TransitionGroup component={null}>
                   {isMounted &&

@@ -177,6 +177,26 @@ const GlobalStyle = createGlobalStyle`
     }
   }
 
+  /* Inner pages: header becomes a right rail, so content clears that edge */
+  [data-layout='inner'] main {
+    padding-top: 72px;
+    padding-right: 180px;
+
+    @media (max-width: 1080px) {
+      padding-right: 168px;
+    }
+
+    @media (max-width: 768px) {
+      padding-top: 150px;
+      padding-right: 50px;
+    }
+
+    @media (max-width: 480px) {
+      padding-top: 125px;
+      padding-right: 25px;
+    }
+  }
+
   section {
     margin: 0 auto;
     padding: 100px 0;

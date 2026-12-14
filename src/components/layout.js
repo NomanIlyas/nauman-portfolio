@@ -67,12 +67,12 @@ const LayoutInner = ({ children, location, isLoading, setIsLoading }) => {
           {isLoading && isHome ? (
             <Loader finishLoading={() => setIsLoading(false)} />
           ) : (
-            <StyledContent>
+            <StyledContent data-layout={isHome ? 'home' : 'inner'}>
               {/* After loader only; pointer-events none; below header/menu */}
               <CursorSpotlight />
               <Nav isHome={isHome} />
               <Social isHome={isHome} />
-              <Email isHome={isHome} />
+              {isHome ? <Email isHome={isHome} /> : null}
 
               <div id="content">
                 {children}
