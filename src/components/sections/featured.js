@@ -31,7 +31,7 @@ const StyledProjectsGrid = styled.ul`
   }
 `;
 
-const StyledProject = styled.li`
+const StyledProject = styled.li.attrs({ className: 'focus-item' })`
   position: relative;
   display: grid;
   grid-gap: 10px;
@@ -380,7 +380,7 @@ const Featured = () => {
         {getCopy(t, 'featured.title', 'Some Things I’ve Built')}
       </h2>
 
-      <StyledProjectsGrid>
+      <StyledProjectsGrid className="focus-group">
         {projectsToShow &&
           projectsToShow.map(({ node }, i) => {
             const { frontmatter, html } = node;

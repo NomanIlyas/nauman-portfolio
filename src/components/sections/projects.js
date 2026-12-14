@@ -45,7 +45,7 @@ const StyledProjectsSection = styled.section`
   }
 `;
 
-const StyledProject = styled.li`
+const StyledProject = styled.li.attrs({ className: 'focus-item' })`
   position: relative;
   cursor: default;
   transition: var(--transition);
@@ -274,7 +274,7 @@ const Projects = () => {
         {getCopy(t, 'projects.archive')}
       </Link>
 
-      <ul className="projects-grid">
+      <ul className="projects-grid focus-group">
         {prefersReducedMotion ? (
           <>
             {projectsToShow &&

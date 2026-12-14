@@ -347,9 +347,9 @@ const About = () => {
 
         <div className="skills-panel">
           <p className="skills-panel__intro">{getCopy(t, 'about.skillsIntro')}</p>
-          <div className="skills-categories">
+          <div className="skills-categories focus-group">
             {skillCategories.map(category => (
-              <div className="skills-category" key={category.id}>
+              <div className="skills-category focus-item" key={category.id}>
                 <h3 className="skills-category__title">{category.title}</h3>
                 <ul className="skills-list" aria-label={category.title}>
                   {category.items.map(item => (

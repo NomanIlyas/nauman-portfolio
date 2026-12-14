@@ -54,6 +54,12 @@ const StyledHighlightsSection = styled.section`
     border: 1px solid rgba(100, 255, 218, 0.12);
     border-radius: var(--border-radius);
     padding: 22px 20px;
+
+    &:hover,
+    &:focus-within {
+      border-color: rgba(100, 255, 218, 0.55);
+      box-shadow: 0 20px 30px -15px var(--navy-shadow);
+    }
   }
 
   .stat-card--hero {
@@ -171,8 +177,8 @@ const Highlights = () => {
     <StyledHighlightsSection id="highlights" ref={revealContainer}>
       <h2 className="numbered-heading">{getCopy(t, 'highlights.title', 'Track Record')}</h2>
 
-      <div className="stats">
-        <div className="stat-card stat-card--hero">
+      <div className="stats focus-group">
+        <div className="stat-card stat-card--hero focus-item">
           <p className="stat-value">
             <CountUp value={highlights.freelanceProjects} />
           </p>
@@ -180,7 +186,7 @@ const Highlights = () => {
             {getCopy(t, 'highlights.freelanceLabel', 'Freelancing projects')}
           </p>
         </div>
-        <div className="stat-card">
+        <div className="stat-card focus-item">
           <p className="stat-value">
             <CountUp value={tenureParts.years} />{' '}
             {tenureParts.years === 1 ? tenureLabels.year : tenureLabels.years},{' '}
@@ -195,8 +201,8 @@ const Highlights = () => {
         </div>
       </div>
 
-      <div className="panels">
-        <div>
+      <div className="panels focus-group">
+        <div className="focus-item">
           <h3 className="panel-title">{getCopy(t, 'highlights.certsTitle', 'Certifications')}</h3>
           <ul className="panel-list">
             {highlights.certifications.map(cert => {
@@ -218,7 +224,7 @@ const Highlights = () => {
           </ul>
         </div>
 
-        <div>
+        <div className="focus-item">
           <h3 className="panel-title">
             {getCopy(t, 'highlights.recognitionTitle', 'Recognition & feedback')}
           </h3>

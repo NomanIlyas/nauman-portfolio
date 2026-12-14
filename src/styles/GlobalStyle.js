@@ -104,6 +104,63 @@ const GlobalStyle = createGlobalStyle`
     }
   }
 
+  /* Map-like focus: dim siblings, lift the hovered section/card */
+  main.fillHeight > section {
+    position: relative;
+    transition: opacity 0.22s var(--easing), transform 0.22s var(--easing), filter 0.22s var(--easing);
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: opacity 0.15s var(--easing);
+    }
+  }
+
+  main.fillHeight:hover > section:not(:hover) {
+    opacity: 0.38;
+    filter: saturate(0.75);
+  }
+
+  main.fillHeight > section:hover {
+    opacity: 1;
+    filter: none;
+    z-index: 2;
+  }
+
+  .focus-group > .focus-item {
+    position: relative;
+    transition: opacity 0.22s var(--easing), transform 0.22s var(--easing),
+      border-color 0.22s var(--easing), box-shadow 0.22s var(--easing), filter 0.22s var(--easing);
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: opacity 0.15s var(--easing), border-color 0.15s var(--easing);
+    }
+  }
+
+  .focus-group:hover > .focus-item:not(:hover):not(:focus-within) {
+    opacity: 0.35;
+    filter: saturate(0.7);
+    transform: scale(0.985);
+  }
+
+  .focus-group > .focus-item:hover,
+  .focus-group > .focus-item:focus-within {
+    opacity: 1;
+    filter: none;
+    transform: scale(1.03);
+    z-index: 2;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    main.fillHeight:hover > section:not(:hover),
+    .focus-group:hover > .focus-item:not(:hover):not(:focus-within) {
+      transform: none;
+    }
+
+    .focus-group > .focus-item:hover,
+    .focus-group > .focus-item:focus-within {
+      transform: none;
+    }
+  }
+
   #root {
     min-height: 100vh;
     display: grid;
