@@ -15,12 +15,23 @@ const SLIDE_COUNT = 4;
 const SLIDE_MS = 10000;
 
 const StyledFeaturedSection = styled.section`
+  position: relative;
+  z-index: 1;
+
+  /* Keep focused project content above the fixed right email rail */
+  .focus-group > .focus-item:hover,
+  .focus-group > .focus-item:focus-within {
+    z-index: 12;
+    transform: scale(1.015);
+  }
+
   .slider-shell {
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: 18px;
+    gap: 22px;
     align-items: stretch;
+    isolation: isolate;
 
     @media (max-width: 768px) {
       grid-template-columns: 1fr;
@@ -30,8 +41,10 @@ const StyledFeaturedSection = styled.section`
 
   .slider-viewport {
     position: relative;
+    z-index: 2;
     min-width: 0;
-    overflow: hidden;
+    overflow: visible;
+    padding-right: 8px;
   }
 
   .slider-track {
@@ -82,19 +95,29 @@ const StyledFeaturedSection = styled.section`
   }
 
   .slider-dots {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    /* Sit one step below the top project content, not beside its title/copy */
+    justify-content: flex-start;
+    align-self: start;
     gap: 16px;
-    padding: 8px 0;
-    list-style: none;
     margin: 0;
+    padding: clamp(220px, 32vh, 340px) 4px 8px;
+    list-style: none;
+
+    @media (max-width: 1080px) {
+      padding-top: clamp(180px, 28vh, 280px);
+    }
 
     @media (max-width: 768px) {
       flex-direction: row;
       justify-content: center;
+      align-self: stretch;
       order: 2;
+      padding: 8px 0 0;
     }
   }
 
@@ -114,6 +137,7 @@ const StyledFeaturedSection = styled.section`
       outline: none;
       transform: scale(1.2);
       box-shadow: 0 0 0 3px var(--green-tint);
+      z-index: 2;
     }
 
     &[aria-current='true'] {
@@ -137,9 +161,12 @@ const StyledProject = styled.li.attrs({ className: 'focus-item' })`
   grid-gap: 10px;
   grid-template-columns: repeat(12, 1fr);
   align-items: center;
+  /* Keep scaled focus content from sliding under the right rail */
+  transform-origin: center left;
 
   @media (max-width: 768px) {
     ${({ theme }) => theme.mixins.boxShadow};
+    transform-origin: center center;
   }
 
   &:not(:last-of-type) {
