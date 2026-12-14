@@ -6,6 +6,7 @@ import { usePrefersReducedMotion } from '@hooks';
 import { useLanguage } from '../../context/LanguageContext';
 import { getCopy } from '../../i18n/getCopy';
 import highlights from '../../data/highlights';
+import CountUp from '../count-up';
 
 function diffYmd(from, to) {
   let years = to.getFullYear() - from.getFullYear();
@@ -26,16 +27,10 @@ function diffYmd(from, to) {
   return { years, months, days };
 }
 
-function formatTenureParts(parts, labels) {
-  const chunks = [];
-  if (parts.years > 0) {
-    chunks.push(`${parts.years} ${parts.years === 1 ? labels.year : labels.years}`);
-  }
-  if (parts.months > 0) {
-    chunks.push(`${parts.months} ${parts.months === 1 ? labels.month : labels.months}`);
-  }
-  chunks.push(`${parts.days} ${parts.days === 1 ? labels.day : labels.days}`);
-  return chunks.join(', ');
+function msUntilNextLocalMidnight() {
+  const now = new Date();
+  const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 1);
+  return Math.max(1000, next.getTime() - now.getTime());
 }
 
 const StyledHighlightsSection = styled.section`
@@ -44,22 +39,33 @@ const StyledHighlightsSection = styled.section`
   .stats {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 40px;
-    margin: 0 0 36px;
+    gap: 16px;
+    margin: 0 0 16px;
 
     @media (max-width: 480px) {
       grid-template-columns: 1fr;
-      gap: 22px;
     }
   }
 
+  .card {
+    ${({ theme }) => theme.mixins.boxShadow};
+    background-color: var(--light-navy);
+    border: 1px solid rgba(100, 255, 218, 0.12);
+    border-radius: var(--border-radius);
+    padding: 22px 20px;
+  }
+
+  .stat-card {
+    min-height: 118px;
+  }
+
   .stat-value {
-    margin: 0 0 6px;
+    margin: 0 0 8px;
     color: var(--green);
     font-family: var(--font-mono);
-    font-size: clamp(22px, 4vw, 32px);
+    font-size: clamp(22px, 4vw, 30px);
     font-weight: 600;
-    line-height: 1.25;
+    line-height: 1.3;
   }
 
   .stat-label {
@@ -72,7 +78,7 @@ const StyledHighlightsSection = styled.section`
   .panels {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 40px;
+    gap: 16px;
 
     @media (max-width: 600px) {
       grid-template-columns: 1fr;
@@ -114,10 +120,17 @@ const Highlights = () => {
     sr.reveal(revealContainer.current, srConfig());
   }, []);
 
+  // Refresh experience at local midnight so days keep counting up.
   useEffect(() => {
-    const tick = () => setNow(new Date());
-    const id = window.setInterval(tick, 60 * 60 * 1000);
-    return () => window.clearInterval(id);
+    let timeoutId;
+    const schedule = () => {
+      timeoutId = window.setTimeout(() => {
+        setNow(new Date());
+        schedule();
+      }, msUntilNextLocalMidnight());
+    };
+    schedule();
+    return () => window.clearTimeout(timeoutId);
   }, []);
 
   const tenureLabels = useMemo(
@@ -132,24 +145,33 @@ const Highlights = () => {
     [t],
   );
 
-  const tenure = useMemo(() => {
+  const tenureParts = useMemo(() => {
     const start = new Date(`${highlights.careerStart}T00:00:00`);
-    return formatTenureParts(diffYmd(start, now), tenureLabels);
-  }, [now, tenureLabels]);
+    return diffYmd(start, now);
+  }, [now]);
 
   return (
     <StyledHighlightsSection id="highlights" ref={revealContainer}>
       <h2 className="numbered-heading">{getCopy(t, 'highlights.title', 'Track Record')}</h2>
 
       <div className="stats">
-        <div>
-          <p className="stat-value">{highlights.freelanceProjects}</p>
+        <div className="card stat-card">
+          <p className="stat-value">
+            <CountUp value={highlights.freelanceProjects} />
+          </p>
           <p className="stat-label">
             {getCopy(t, 'highlights.freelanceLabel', 'Freelancing projects')}
           </p>
         </div>
-        <div>
-          <p className="stat-value">{tenure}</p>
+        <div className="card stat-card">
+          <p className="stat-value">
+            <CountUp value={tenureParts.years} />{' '}
+            {tenureParts.years === 1 ? tenureLabels.year : tenureLabels.years},{' '}
+            <CountUp value={tenureParts.months} />{' '}
+            {tenureParts.months === 1 ? tenureLabels.month : tenureLabels.months},{' '}
+            <CountUp value={tenureParts.days} />{' '}
+            {tenureParts.days === 1 ? tenureLabels.day : tenureLabels.days}
+          </p>
           <p className="stat-label">
             {getCopy(t, 'highlights.experienceLabel', 'Professional experience')}
           </p>
@@ -157,7 +179,7 @@ const Highlights = () => {
       </div>
 
       <div className="panels">
-        <div>
+        <div className="card">
           <h3 className="panel-title">{getCopy(t, 'highlights.certsTitle', 'Certifications')}</h3>
           <ul className="panel-list">
             {highlights.certifications.map(cert => {
@@ -179,7 +201,7 @@ const Highlights = () => {
           </ul>
         </div>
 
-        <div>
+        <div className="card">
           <h3 className="panel-title">
             {getCopy(t, 'highlights.recognitionTitle', 'Recognition & feedback')}
           </h3>

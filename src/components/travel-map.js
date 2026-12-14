@@ -5,6 +5,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { getCopy } from '../i18n/getCopy';
 import travel from '../data/travel';
 import worldPaths from '../data/world-paths.json';
+import CountUp from './count-up';
 
 const VIEW = worldPaths.viewBox || '0 0 1000 480';
 const SMALL_AREA = worldPaths.smallAreaThreshold || 40;
@@ -699,11 +700,15 @@ const TravelMap = () => {
 
         <div className="stats">
           <div>
-            <p className="stat-value">{travel.stats.countriesVisited}</p>
+            <p className="stat-value">
+              <CountUp value={travel.stats.countriesVisited} />
+            </p>
             <p className="stat-label">{countriesLabel}</p>
           </div>
           <div>
-            <p className="stat-value">{travel.stats.continentsExplored}</p>
+            <p className="stat-value">
+              <CountUp value={travel.stats.continentsExplored} />
+            </p>
             <p className="stat-label">{continentsLabel}</p>
           </div>
         </div>
