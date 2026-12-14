@@ -85,14 +85,15 @@ const StyledHeroSection = styled.section`
   .hero-stat {
     display: flex;
     flex-direction: column;
-    min-width: 72px;
+    min-width: 96px;
 
     strong {
       color: var(--lightest-slate);
-      font-size: clamp(32px, 4vw, 40px);
+      font-size: clamp(52px, 6vw, 68px);
       font-weight: 700;
       line-height: 1;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
     }
 
     span {
@@ -138,7 +139,9 @@ const Hero = () => {
   const one = <h1>{getCopy(t, 'hero.greeting')}</h1>;
   const two = <h2 className="big-heading">Nauman Ilyas.</h2>;
   const three = <h3 className="big-heading">{getCopy(t, 'hero.headline')}</h3>;
-  const yearsExp = `${completedYears(highlights.careerStart)}+`;
+  const withSpacePlus = value => `${String(value).replace(/\s*\+$/, '')} +`;
+  const yearsExp = withSpacePlus(completedYears(highlights.careerStart));
+  const projectsStat = withSpacePlus(highlights.freelanceProjects);
   const four = (
     <div className="intro-row">
       <p>
@@ -155,7 +158,7 @@ const Hero = () => {
         </div>
         <div className="hero-stats__rule" aria-hidden="true" />
         <div className="hero-stat">
-          <strong>{highlights.freelanceProjects}</strong>
+          <strong>{projectsStat}</strong>
           <span>{getCopy(t, 'hero.projectsLabel', 'Projects')}</span>
         </div>
       </div>
