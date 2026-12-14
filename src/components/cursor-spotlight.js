@@ -5,8 +5,8 @@ const StyledSpotlight = styled.div`
   position: fixed;
   inset: 0;
   pointer-events: none;
-  /* Above page content tint, below header / menu / dropdowns */
-  z-index: 2;
+  /* Above page + transparent header so the glow continues into the nav band */
+  z-index: 12;
   background: radial-gradient(
     var(--spotlight-size, 600px) circle at var(--spotlight-x, -999px) var(--spotlight-y, -999px),
     var(--spotlight-color, rgba(29, 78, 216, 0.15)),

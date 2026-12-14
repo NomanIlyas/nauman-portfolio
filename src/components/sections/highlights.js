@@ -49,7 +49,7 @@ const StyledHighlightsSection = styled.section`
 
   .stat-card {
     ${({ theme }) => theme.mixins.boxShadow};
-    min-height: 118px;
+    min-height: 140px;
     background-color: var(--light-navy);
     border: 1px solid rgba(100, 255, 218, 0.12);
     border-radius: var(--border-radius);
@@ -108,9 +108,11 @@ const StyledHighlightsSection = styled.section`
     margin: 0;
     color: var(--green);
     font-family: var(--font-mono);
-    font-size: clamp(22px, 3.6vw, 28px);
-    font-weight: 600;
-    line-height: 1.1;
+    /* Match the 50+ hero digit size */
+    font-size: clamp(40px, 7vw, 56px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
   }
 
   .stat-tenure__unit {

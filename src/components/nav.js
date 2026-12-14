@@ -21,11 +21,12 @@ const StyledHeader = styled.header`
   padding: 0px 40px;
   width: 100%;
   height: var(--nav-height);
-  background-color: var(--nav-bg);
+  /* Same page background — no frosted bar so the cursor glow continues into the header */
+  background-color: transparent;
   filter: none !important;
   pointer-events: auto !important;
   user-select: auto !important;
-  backdrop-filter: blur(10px);
+  backdrop-filter: none;
   overflow: visible;
   transition: var(--transition);
 
@@ -36,15 +37,14 @@ const StyledHeader = styled.header`
     padding: 0 25px;
   }
 
-  /* Stay visible while scrolling so the active nav highlight remains in view.
-     Compact height + shadow when past the hero (no hide-on-scroll-down). */
+  /* Stay visible while scrolling; keep the same transparent page look (no header seam). */
   ${props =>
     !props.scrolledToTop &&
     css`
       height: var(--nav-scroll-height);
       transform: translateY(0px);
-      background-color: var(--nav-bg);
-      box-shadow: 0 10px 30px -10px var(--navy-shadow);
+      background-color: transparent;
+      box-shadow: none;
     `};
 `;
 
