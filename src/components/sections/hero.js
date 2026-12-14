@@ -62,20 +62,21 @@ const StyledHeroSection = styled.section`
   .hero-travel {
     position: absolute;
     z-index: 2;
-    top: 27%;
-    /* Same spot as the reference: right of the map, beside Indonesia */
-    left: calc(76vw - (100vw - 100%) / 2);
+    /* Just right of Pakistan, above Indonesia, as in the reference crop */
+    top: 26%;
+    left: calc(78.5vw - (100vw - 100%) / 2);
     right: auto;
     display: flex;
     align-items: stretch;
-    gap: 18px;
+    gap: 16px;
     pointer-events: none;
 
     &::before {
       content: '';
       width: 1px;
-      background-color: var(--lightest-slate);
-      opacity: 0.55;
+      flex-shrink: 0;
+      background-color: var(--light-slate);
+      opacity: 0.85;
     }
 
     @media (max-width: 768px) {
