@@ -40,23 +40,28 @@ const StyledHighlightsSection = styled.section`
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
-    margin: 0 0 16px;
+    margin: 0 0 36px;
 
     @media (max-width: 480px) {
       grid-template-columns: 1fr;
     }
   }
 
-  .card {
+  .stat-card {
     ${({ theme }) => theme.mixins.boxShadow};
+    min-height: 118px;
     background-color: var(--light-navy);
     border: 1px solid rgba(100, 255, 218, 0.12);
     border-radius: var(--border-radius);
     padding: 22px 20px;
   }
 
-  .stat-card {
-    min-height: 118px;
+  .stat-card--hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
   }
 
   .stat-value {
@@ -68,6 +73,14 @@ const StyledHighlightsSection = styled.section`
     line-height: 1.3;
   }
 
+  .stat-card--hero .stat-value {
+    font-size: clamp(40px, 7vw, 56px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+
   .stat-label {
     margin: 0;
     color: var(--slate);
@@ -75,10 +88,14 @@ const StyledHighlightsSection = styled.section`
     font-size: var(--fz-xs);
   }
 
+  .stat-card--hero .stat-label {
+    text-align: center;
+  }
+
   .panels {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+    gap: 28px 40px;
 
     @media (max-width: 600px) {
       grid-template-columns: 1fr;
@@ -155,7 +172,7 @@ const Highlights = () => {
       <h2 className="numbered-heading">{getCopy(t, 'highlights.title', 'Track Record')}</h2>
 
       <div className="stats">
-        <div className="card stat-card">
+        <div className="stat-card stat-card--hero">
           <p className="stat-value">
             <CountUp value={highlights.freelanceProjects} />
           </p>
@@ -163,7 +180,7 @@ const Highlights = () => {
             {getCopy(t, 'highlights.freelanceLabel', 'Freelancing projects')}
           </p>
         </div>
-        <div className="card stat-card">
+        <div className="stat-card">
           <p className="stat-value">
             <CountUp value={tenureParts.years} />{' '}
             {tenureParts.years === 1 ? tenureLabels.year : tenureLabels.years},{' '}
@@ -179,7 +196,7 @@ const Highlights = () => {
       </div>
 
       <div className="panels">
-        <div className="card">
+        <div>
           <h3 className="panel-title">{getCopy(t, 'highlights.certsTitle', 'Certifications')}</h3>
           <ul className="panel-list">
             {highlights.certifications.map(cert => {
@@ -201,7 +218,7 @@ const Highlights = () => {
           </ul>
         </div>
 
-        <div className="card">
+        <div>
           <h3 className="panel-title">
             {getCopy(t, 'highlights.recognitionTitle', 'Recognition & feedback')}
           </h3>
