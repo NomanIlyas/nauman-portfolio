@@ -1,52 +1,88 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import PropTypes from 'prop-types';
 import { detectVisitorLanguage } from '../i18n/detectCountry';
-import { en, isLocale, loadLocale } from '../i18n/loadLocale';
+import { en, isLocale, loadLocale, prefetchLocale } from '../i18n/loadLocale';
 
 const STORAGE_KEY = 'portfolio-lang';
 
 const LanguageContext = createContext({
   lang: 'en',
   setLang: () => {},
+  prefetchLang: () => {},
   t: en,
 });
 
 export const LanguageProvider = ({ children }) => {
   const [lang, setLangState] = useState('en');
   const [t, setT] = useState(en);
+  const requestId = useRef(0);
+
+  const commitLanguage = useCallback(async (code, { persist } = { persist: false }) => {
+    const value = isLocale(code) ? code : 'en';
+    const id = requestId.current + 1;
+    requestId.current = id;
+
+    // Keep current lang + copy on screen until the new locale is ready.
+    const strings = await loadLocale(value);
+    if (requestId.current !== id) {
+      return;
+    }
+
+    setT(strings);
+    setLangState(value);
+
+    if (persist) {
+      try {
+        if (typeof window !== 'undefined' && window.localStorage) {
+          window.localStorage.setItem(STORAGE_KEY, value);
+        }
+      } catch (e) {
+        // ignore
+      }
+    }
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
 
-    const apply = async code => {
-      const next = isLocale(code) ? code : 'en';
+    const boot = async () => {
+      let next = 'en';
+      try {
+        if (typeof window !== 'undefined' && window.localStorage) {
+          const stored = window.localStorage.getItem(STORAGE_KEY);
+          if (isLocale(stored)) {
+            next = stored;
+          } else {
+            next = detectVisitorLanguage() || 'en';
+          }
+        } else {
+          next = detectVisitorLanguage() || 'en';
+        }
+      } catch (e) {
+        next = 'en';
+      }
+
+      if (cancelled || next === 'en') {
+        return;
+      }
+
       const strings = await loadLocale(next);
       if (cancelled) {
         return;
       }
-      setLangState(next);
       setT(strings);
+      setLangState(next);
     };
 
-    try {
-      if (typeof window !== 'undefined' && window.localStorage) {
-        const stored = window.localStorage.getItem(STORAGE_KEY);
-        if (isLocale(stored)) {
-          apply(stored);
-          return () => {
-            cancelled = true;
-          };
-        }
-      }
-    } catch (e) {
-      // ignore storage errors
-    }
-
-    try {
-      apply(detectVisitorLanguage());
-    } catch (e) {
-      apply('en');
-    }
+    boot();
 
     return () => {
       cancelled = true;
@@ -59,33 +95,25 @@ export const LanguageProvider = ({ children }) => {
     }
   }, [lang]);
 
-  const setLang = useCallback(next => {
-    const value = isLocale(next) ? next : 'en';
-    setLangState(value);
-    loadLocale(value)
-      .then(strings => {
-        setT(strings);
-      })
-      .catch(() => {
-        setT(en);
-        setLangState('en');
-      });
-    try {
-      if (typeof window !== 'undefined' && window.localStorage) {
-        window.localStorage.setItem(STORAGE_KEY, value);
-      }
-    } catch (e) {
-      // ignore
-    }
+  const setLang = useCallback(
+    next => {
+      commitLanguage(next, { persist: true });
+    },
+    [commitLanguage],
+  );
+
+  const prefetchLang = useCallback(code => {
+    prefetchLocale(code);
   }, []);
 
   const value = useMemo(
     () => ({
       lang,
       setLang,
+      prefetchLang,
       t,
     }),
-    [lang, setLang, t],
+    [lang, setLang, prefetchLang, t],
   );
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;

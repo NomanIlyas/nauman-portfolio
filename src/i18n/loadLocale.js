@@ -80,6 +80,9 @@ const loaders = {
   sv: () => import(/* webpackChunkName: "locale-sv" */ './locales/sv.json'),
 };
 
+const cache = Object.create(null);
+cache.en = Promise.resolve(en);
+
 const isPlainObject = value => value && typeof value === 'object' && !Array.isArray(value);
 
 export const mergeLocale = (base, overlay) => {
@@ -103,20 +106,33 @@ export const isLocale = code => LOCALE_CODES.indexOf(code) !== -1;
 
 export const loadLocale = async code => {
   const key = isLocale(code) ? code : 'en';
-  if (key === 'en') {
-    return en;
+  if (cache[key]) {
+    return cache[key];
   }
+
   const loader = loaders[key];
   if (!loader) {
-    return en;
+    cache[key] = Promise.resolve(en);
+    return cache[key];
   }
-  try {
-    const mod = await loader();
-    const data = mod && mod.default ? mod.default : mod;
-    return mergeLocale(en, data);
-  } catch (err) {
-    return en;
+
+  cache[key] = loader()
+    .then(mod => {
+      const data = mod && mod.default ? mod.default : mod;
+      return mergeLocale(en, data);
+    })
+    .catch(() => en);
+
+  return cache[key];
+};
+
+/** Warm a locale chunk so the first language switch does not hitch. */
+export const prefetchLocale = code => {
+  const key = isLocale(code) ? code : 'en';
+  if (key === 'en' || cache[key]) {
+    return cache[key] || cache.en;
   }
+  return loadLocale(key);
 };
 
 export { en };

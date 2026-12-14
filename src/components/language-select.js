@@ -164,22 +164,38 @@ const StyledDropdown = styled.div`
 `;
 
 const LanguageSelect = ({ id, variant, forceClose }) => {
-  const { lang, setLang, t } = useLanguage();
+  const { lang, setLang, prefetchLang, t } = useLanguage();
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(() => Math.max(0, LOCALE_CODES.indexOf(lang)));
   const [panelStyle, setPanelStyle] = useState({});
   const rootRef = useRef(null);
   const triggerRef = useRef(null);
+  const panelRef = useRef(null);
   const optionRefs = useRef([]);
+  const warmedRef = useRef(false);
 
   const listId = `${id || 'language'}-listbox`;
   const selectedIndex = Math.max(0, LOCALE_CODES.indexOf(lang));
 
+  const warmLocales = useCallback(() => {
+    if (warmedRef.current || typeof prefetchLang !== 'function') {
+      return;
+    }
+    warmedRef.current = true;
+    // Prefetch locale chunks once so the first pick does not wait on the network.
+    LOCALE_CODES.forEach(code => {
+      if (code !== 'en') {
+        prefetchLang(code);
+      }
+    });
+  }, [prefetchLang]);
+
   const close = useCallback(() => setOpen(false), []);
   const openMenu = useCallback(() => {
     setActiveIndex(Math.max(0, LOCALE_CODES.indexOf(lang)));
+    warmLocales();
     setOpen(true);
-  }, [lang]);
+  }, [lang, warmLocales]);
 
   useOnClickOutside(rootRef, close);
 
@@ -240,8 +256,18 @@ const LanguageSelect = ({ id, variant, forceClose }) => {
       return;
     }
     const node = optionRefs.current[activeIndex];
-    if (node && typeof node.scrollIntoView === 'function') {
-      node.scrollIntoView({ block: 'nearest' });
+    const panel = panelRef.current;
+    // Scroll only inside the listbox — never scrollIntoView on the document
+    // (that was jumping the page and briefly blanking scrolled content).
+    if (!node || !panel) {
+      return;
+    }
+    const panelRect = panel.getBoundingClientRect();
+    const nodeRect = node.getBoundingClientRect();
+    if (nodeRect.top < panelRect.top) {
+      panel.scrollTop -= panelRect.top - nodeRect.top;
+    } else if (nodeRect.bottom > panelRect.bottom) {
+      panel.scrollTop += nodeRect.bottom - panelRect.bottom;
     }
   }, [open, activeIndex]);
 
@@ -341,6 +367,8 @@ const LanguageSelect = ({ id, variant, forceClose }) => {
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listId}
+        onMouseEnter={warmLocales}
+        onFocus={warmLocales}
         onClick={() => (open ? close() : openMenu())}
         onKeyDown={onTriggerKeyDown}>
         <span className="code">{label}</span>
@@ -348,6 +376,7 @@ const LanguageSelect = ({ id, variant, forceClose }) => {
       </button>
 
       <ul
+        ref={panelRef}
         id={listId}
         className="panel"
         role="listbox"
