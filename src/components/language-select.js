@@ -223,74 +223,40 @@ const Key = styled.button`
   }
 `;
 
-const HexMark = ({ code }) => (
-  <svg viewBox="0 0 84 96" aria-hidden="true" focusable="false">
-    <g transform="translate(-8.000000, -2.000000)">
-      <g transform="translate(11.000000, 5.000000)">
-        <polygon
-          stroke="var(--green)"
-          strokeWidth="5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          points="39 0 0 22 0 67 39 90 78 68 78 23"
-          fill="var(--green)"
-        />
-      </g>
-    </g>
-    {code ? (
-      <text x="42" y="51" textAnchor="middle" dominantBaseline="central">
-        {code}
-      </text>
-    ) : null}
-  </svg>
-);
-
-HexMark.propTypes = {
-  code: PropTypes.string,
-};
-
-HexMark.defaultProps = {
-  code: '',
-};
-
 const Hub = styled.button`
   position: fixed;
-  top: calc((var(--nav-height) - 42px) / 2);
+  top: calc((var(--nav-height) - 50px) / 2);
   right: 28px;
   z-index: 2;
-  width: 42px;
-  height: 42px;
+  width: 50px;
+  height: 50px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 0;
-  border: 0;
-  background: transparent;
+  border-radius: 50%;
+  border: 1px solid var(--green);
+  background: var(--green);
   color: var(--navy);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
   cursor: pointer;
   pointer-events: auto;
-
-  svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-
-  text {
-    fill: var(--navy);
-    font-family: var(--font-mono);
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-  }
 
   ${props =>
     props.$motion &&
     css`
-      transition: filter 0.25s var(--easing);
+      transition: box-shadow 0.25s var(--easing);
     `};
 
   &:hover,
   &:focus-visible {
     outline: 0;
-    filter: drop-shadow(0 0 1px #ccfbf1) drop-shadow(0 0 8px rgba(94, 234, 212, 0.85));
+    box-shadow: 0 0 0 2px #ccfbf1, 0 0 14px 2px rgba(94, 234, 212, 0.85);
   }
 `;
 
@@ -601,7 +567,7 @@ const LanguageSelect = ({ id }) => {
   const motion = !prefersReducedMotion;
   const topZone = polar(geo.keyRadius, 180);
   const rightZone = polar(geo.keyRadius, 90);
-  const indexSpot = polar(geo.innerArc * 0.7, 152);
+  const indexSpot = polar(geo.innerArc * 0.84, 147);
   const prevSpot = polar(geo.innerArc * 0.73, 167);
   const nextSpot = polar(geo.innerArc * 0.824, 114);
   const center = geo.tickOuter;
@@ -735,9 +701,9 @@ const LanguageSelect = ({ id }) => {
             aria-hidden="true"
             style={{
               top: 0,
-              right: topZone.right - 84,
-              width: 168,
-              height: 60,
+              right: topZone.right - 71,
+              width: 142,
+              height: 50,
             }}
             onPointerEnter={event => startHoverSpin(event, 1)}
             onPointerLeave={stopHoverSpin}
@@ -748,9 +714,9 @@ const LanguageSelect = ({ id }) => {
             aria-hidden="true"
             style={{
               right: 0,
-              top: rightZone.top - 84,
-              width: 60,
-              height: 168,
+              top: rightZone.top - 71,
+              width: 50,
+              height: 142,
             }}
             onPointerEnter={event => startHoverSpin(event, -1)}
             onPointerLeave={stopHoverSpin}
@@ -798,7 +764,7 @@ const LanguageSelect = ({ id }) => {
           close(true);
         }}
         onKeyDown={onHubKeyDown}>
-        <HexMark code={lang.toUpperCase()} />
+        {lang.toUpperCase()}
       </Hub>
     </DialRoot>,
     document.body,

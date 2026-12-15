@@ -25,7 +25,7 @@ const StyledHamburgerButton = styled.button`
     ${({ theme }) => theme.mixins.flexCenter};
     position: relative;
     z-index: 10;
-    margin-right: 42px;
+    margin-right: 58px;
     padding: 15px;
     border: 0;
     background-color: transparent;

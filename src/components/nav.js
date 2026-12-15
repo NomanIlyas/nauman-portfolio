@@ -81,7 +81,7 @@ const StyledHeader = styled.header`
   position: fixed;
   top: 0;
   z-index: 11;
-  padding: 0px 78px 0 40px;
+  padding: 0px 86px 0 40px;
   width: 100%;
   height: var(--nav-height);
   /* Home: same colour as the page so the cursor glow reads as one surface */
@@ -94,7 +94,7 @@ const StyledHeader = styled.header`
   transition: var(--transition);
 
   @media (max-width: 1080px) {
-    padding: 0 72px 0 30px;
+    padding: 0 80px 0 30px;
   }
   @media (max-width: 768px) {
     padding: 0 25px;
