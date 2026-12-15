@@ -735,9 +735,9 @@ const LanguageSelect = ({ id }) => {
             aria-hidden="true"
             style={{
               top: 0,
-              right: topZone.right - 90,
-              width: 180,
-              height: 64,
+              right: topZone.right - 84,
+              width: 168,
+              height: 60,
             }}
             onPointerEnter={event => startHoverSpin(event, 1)}
             onPointerLeave={stopHoverSpin}
@@ -748,9 +748,9 @@ const LanguageSelect = ({ id }) => {
             aria-hidden="true"
             style={{
               right: 0,
-              top: rightZone.top - 90,
-              width: 64,
-              height: 180,
+              top: rightZone.top - 84,
+              width: 60,
+              height: 168,
             }}
             onPointerEnter={event => startHoverSpin(event, -1)}
             onPointerLeave={stopHoverSpin}
