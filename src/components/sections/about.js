@@ -205,6 +205,8 @@ const About = () => {
         'MySQL / PostgreSQL',
         'REST APIs',
         'Webhooks',
+        'Web development',
+        'HTML / CSS',
       ],
     },
     {

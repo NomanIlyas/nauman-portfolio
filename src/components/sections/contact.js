@@ -146,6 +146,13 @@ const StyledContactSection = styled.section`
     justify-content: center;
     gap: 12px;
     margin-top: 20px;
+
+    .action-button {
+      flex: 1 1 240px;
+      width: 240px;
+      max-width: 100%;
+      white-space: nowrap;
+    }
   }
 
   .action-link,
