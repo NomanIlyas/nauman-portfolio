@@ -1,0 +1,8 @@
+[build]
+  command = "npm run build"
+  publish = "public"
+
+[build.environment]
+  NODE_VERSION = "16"
+  # Site already uses gatsby-plugin-netlify in package.json.
+  # Do not enable Netlify UI plugin "@netlify/plugin-gatsby" — it breaks on this stack.
