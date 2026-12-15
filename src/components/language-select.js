@@ -95,8 +95,8 @@ const Stage = styled.div`
   max-height: 100vh;
   overflow: hidden;
   pointer-events: auto;
-  touch-action: none;
-  cursor: ${props => (props.$dragging ? 'grabbing' : 'grab')};
+  touch-action: manipulation;
+  cursor: default;
   color: var(--green);
 
   .guides {
@@ -330,19 +330,18 @@ const LanguageSelect = ({ id }) => {
   const [narrow, setNarrow] = useState(false);
   const [rotation, setRotation] = useState(0);
   const [browsedIndex, setBrowsedIndex] = useState(0);
-  const [dragging, setDragging] = useState(false);
   const [gliding, setGliding] = useState(false);
   const [mounted, setMounted] = useState(false);
   const rootRef = useRef(null);
   const hubRef = useRef(null);
   const stageRef = useRef(null);
   const keyRefs = useRef([]);
-  const dragRef = useRef(null);
   const pendingFocus = useRef(false);
   const warmedRef = useRef(false);
   const rotationRef = useRef(0);
   const selectedIndexRef = useRef(0);
   const autoRef = useRef(false);
+  const pointerKind = useRef('mouse');
   const hoverTimers = useRef({ delay: null, interval: null });
 
   const geo = narrow ? MOBILE : DESKTOP;
@@ -377,14 +376,20 @@ const LanguageSelect = ({ id }) => {
       clearInterval(hoverTimers.current.interval);
       hoverTimers.current.interval = null;
     }
+    if (hoverTimers.current.flight) {
+      clearTimeout(hoverTimers.current.flight);
+      hoverTimers.current.flight = null;
+    }
   }, []);
 
   const close = useCallback(
     focusHub => {
       stopHoverSpin();
       setOpen(false);
-      setDragging(false);
-      dragRef.current = null;
+      if (hoverTimers.current.close) {
+        clearTimeout(hoverTimers.current.close);
+        hoverTimers.current.close = null;
+      }
       if (focusHub && hubRef.current) {
         hubRef.current.focus();
       }
@@ -424,9 +429,50 @@ const LanguageSelect = ({ id }) => {
     setBrowsedIndex(browse);
   }, []);
 
+  const flyTo = useCallback(
+    index => {
+      const next = snap((selectedIndexRef.current - index) * STEP);
+      setBrowsedIndex(index);
+      if (snap(rotationRef.current) === next) {
+        return;
+      }
+      stopHoverSpin();
+      rotationRef.current = next;
+      autoRef.current = true;
+      if (!prefersReducedMotion) {
+        setGliding(true);
+      }
+      setRotation(next);
+      hoverTimers.current.flight = setTimeout(
+        () => {
+          autoRef.current = false;
+          setGliding(false);
+          hoverTimers.current.flight = null;
+        },
+        prefersReducedMotion ? 0 : 540,
+      );
+    },
+    [prefersReducedMotion, stopHoverSpin],
+  );
+
+  const cancelHoverClose = useCallback(() => {
+    if (hoverTimers.current.close) {
+      clearTimeout(hoverTimers.current.close);
+      hoverTimers.current.close = null;
+    }
+  }, []);
+
+  const scheduleHoverClose = useCallback(() => {
+    cancelHoverClose();
+    hoverTimers.current.close = setTimeout(() => {
+      hoverTimers.current.close = null;
+      close(false);
+    }, 220);
+  }, [cancelHoverClose, close]);
+
   const startHoverSpin = useCallback(
     (event, direction) => {
-      if (prefersReducedMotion || dragging) {
+      if (prefersReducedMotion) {
         return;
       }
       if (event.pointerType && event.pointerType !== 'mouse') {
@@ -442,7 +488,7 @@ const LanguageSelect = ({ id }) => {
         }, 600);
       }, 300);
     },
-    [dragging, prefersReducedMotion, step, stopHoverSpin],
+    [prefersReducedMotion, step, stopHoverSpin],
   );
 
   useOnClickOutside(rootRef, () => {
@@ -498,74 +544,6 @@ const LanguageSelect = ({ id }) => {
     document.addEventListener('keydown', onKey, true);
     return () => document.removeEventListener('keydown', onKey, true);
   }, [open, close]);
-
-  const angleFromEvent = event => {
-    const x = event.clientX - window.innerWidth;
-    const y = event.clientY;
-    return (Math.atan2(y, x) * 180) / Math.PI;
-  };
-
-  const onPointerDown = event => {
-    if (event.button !== undefined && event.button !== 0) {
-      return;
-    }
-    if (event.target.closest('[data-nudge]')) {
-      return;
-    }
-    stopHoverSpin();
-    const keyNode = event.target.closest('[data-locale]');
-    dragRef.current = {
-      id: event.pointerId,
-      angle: angleFromEvent(event),
-      rotation,
-      moved: false,
-      code: keyNode ? keyNode.getAttribute('data-locale') : '',
-    };
-    setDragging(true);
-    if (stageRef.current && stageRef.current.setPointerCapture) {
-      stageRef.current.setPointerCapture(event.pointerId);
-    }
-  };
-
-  const onPointerMove = event => {
-    const drag = dragRef.current;
-    if (!drag || event.pointerId !== drag.id) {
-      return;
-    }
-    const angle = angleFromEvent(event);
-    let delta = angle - drag.angle;
-    if (delta > 180) {
-      delta -= 360;
-    } else if (delta < -180) {
-      delta += 360;
-    }
-    if (!drag.moved && Math.abs(delta) < 4) {
-      return;
-    }
-    drag.moved = true;
-    const next = drag.rotation + delta;
-    rotationRef.current = next;
-    setRotation(next);
-  };
-
-  const onPointerUp = event => {
-    const drag = dragRef.current;
-    if (!drag || event.pointerId !== drag.id) {
-      return;
-    }
-    dragRef.current = null;
-    setDragging(false);
-    if (drag.moved) {
-      const snapped = snap(rotationRef.current);
-      rotationRef.current = snapped;
-      setRotation(snapped);
-      setBrowsedIndex(focalIndex(snapped, selectedIndexRef.current));
-      return;
-    }
-    if (drag.code) {
-      choose(drag.code);
-    }
-  };
 
   const onHubKeyDown = event => {
     const { key } = event;
@@ -649,7 +627,7 @@ const LanguageSelect = ({ id }) => {
     return null;
   }
 
-  const motion = !prefersReducedMotion && !dragging;
+  const motion = !prefersReducedMotion;
   const topZone = polar(geo.keyRadius, 180);
   const rightZone = polar(geo.keyRadius, 90);
   const indexSpot = polar(geo.innerArc * 0.64, 135);
@@ -663,11 +641,13 @@ const LanguageSelect = ({ id }) => {
         <Stage
           ref={stageRef}
           $geo={geo}
-          $dragging={dragging}
-          onPointerDown={onPointerDown}
-          onPointerMove={onPointerMove}
-          onPointerUp={onPointerUp}
-          onPointerCancel={onPointerUp}>
+          onPointerEnter={cancelHoverClose}
+          onPointerLeave={event => {
+            if (event.pointerType && event.pointerType !== 'mouse') {
+              return;
+            }
+            scheduleHoverClose();
+          }}>
           <svg className="guides" viewBox={`0 0 ${center * 2} ${center * 2}`} aria-hidden="true">
             <circle
               cx={center}
@@ -743,11 +723,12 @@ const LanguageSelect = ({ id }) => {
                       geo.keyRadius
                     }px) rotate(${-angle}deg)`,
                   }}
+                  onClick={() => choose(code)}
                   onPointerEnter={event => {
                     if (event.pointerType !== 'mouse' || autoRef.current) {
                       return;
                     }
-                    setBrowsedIndex(index);
+                    flyTo(index);
                   }}
                   onFocus={() => {
                     stopHoverSpin();
@@ -818,7 +799,34 @@ const LanguageSelect = ({ id }) => {
         aria-controls={open ? listId : undefined}
         onMouseEnter={warmLocales}
         onFocus={warmLocales}
-        onClick={() => (open ? close(true) : openDial())}
+        onPointerDown={event => {
+          pointerKind.current = event.pointerType || 'mouse';
+        }}
+        onPointerEnter={event => {
+          if (event.pointerType !== 'mouse') {
+            return;
+          }
+          cancelHoverClose();
+          if (!open) {
+            openDial();
+          }
+        }}
+        onPointerLeave={event => {
+          if (event.pointerType !== 'mouse') {
+            return;
+          }
+          scheduleHoverClose();
+        }}
+        onClick={() => {
+          if (!open) {
+            openDial();
+            return;
+          }
+          if (pointerKind.current === 'mouse') {
+            return;
+          }
+          close(true);
+        }}
         onKeyDown={onHubKeyDown}>
         <span className="hex-shadow">
           <HexMark filled />
