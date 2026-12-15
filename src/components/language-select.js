@@ -652,9 +652,9 @@ const LanguageSelect = ({ id }) => {
   const motion = !prefersReducedMotion && !dragging;
   const topZone = polar(geo.keyRadius, 180);
   const rightZone = polar(geo.keyRadius, 90);
-  const indexSpot = polar(geo.innerArc * 0.72, 135);
-  const prevSpot = polar(geo.innerArc, 158);
-  const nextSpot = polar(geo.innerArc, 112);
+  const indexSpot = polar(geo.innerArc * 0.64, 135);
+  const prevSpot = polar(geo.innerArc * 0.73, 167);
+  const nextSpot = polar(geo.innerArc * 0.824, 114);
   const center = geo.tickOuter;
 
   return createPortal(
