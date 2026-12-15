@@ -182,6 +182,13 @@ const StyledContactSection = styled.section`
     justify-content: center;
     gap: 15px;
     margin-top: 28px;
+
+    .action-link--pair {
+      flex: 0 0 190px;
+      width: 190px;
+      max-width: 100%;
+      justify-content: center;
+    }
   }
 
   .contact-meta {
@@ -377,7 +384,7 @@ const Contact = () => {
       </form>
 
       <div className="contact-actions focus-group">
-        <a className="action-link focus-item" href={phoneHref}>
+        <a className="action-link action-link--pair focus-item" href={phoneHref}>
           <Icon name="Phone" />
           {getCopy(t, 'contact.call', 'Call')}
         </a>
@@ -386,7 +393,7 @@ const Contact = () => {
           {getCopy(t, 'contact.meeting', 'Schedule a meeting')}
         </a>
         <a
-          className="action-link focus-item"
+          className="action-link action-link--pair focus-item"
           href="https://www.upwork.com/freelancers/~0159a56a118273d26c"
           target="_blank"
           rel="noreferrer">
