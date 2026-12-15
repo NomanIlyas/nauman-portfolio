@@ -89,6 +89,10 @@ const StyledHeroSection = styled.section`
       width: 100%;
       justify-content: center;
     }
+
+    .hero-copy > div:last-child {
+      align-self: center;
+    }
   }
 
   h1 {

@@ -38,15 +38,27 @@ const StyledAboutSection = styled.section`
   }
 
   .skills-categories {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 220px));
     justify-content: center;
-    gap: 28px 64px;
+    gap: 28px 48px;
+    margin: 0 auto;
   }
 
-  .skills-category {
-    flex: 0 1 210px;
-    max-width: 240px;
+  @media (max-width: 768px) {
+    .skills-categories {
+      gap: 16px 12px;
+    }
+
+    .skills-category__title {
+      font-size: 12px;
+    }
+
+    ul.skills-list li {
+      margin-bottom: 6px;
+      padding-left: 14px;
+      font-size: 11px;
+    }
   }
 
   .skills-category__title {
