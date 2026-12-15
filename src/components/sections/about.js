@@ -40,9 +40,9 @@ const StyledAboutSection = styled.section`
   .skills-categories {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 220px));
-    justify-content: center;
+    justify-content: start;
     gap: 28px 48px;
-    margin: 0 auto;
+    margin: 0;
   }
 
   @media (max-width: 768px) {
