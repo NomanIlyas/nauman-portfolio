@@ -192,8 +192,16 @@ const StyledContactSection = styled.section`
       ${({ theme }) => theme.mixins.inlineLink};
       display: inline-flex;
       align-items: center;
+      flex-wrap: nowrap;
       gap: 8px;
       color: var(--green);
+      white-space: nowrap;
+
+      &:after {
+        position: absolute;
+        left: 0;
+        bottom: -2px;
+      }
     }
 
     svg {
