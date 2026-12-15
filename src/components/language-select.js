@@ -141,6 +141,7 @@ const Stage = styled.div`
 
   .nudge {
     position: absolute;
+    z-index: 5;
     width: 28px;
     height: 28px;
     margin-top: -14px;
@@ -587,9 +588,9 @@ const LanguageSelect = ({ id }) => {
   const motion = !prefersReducedMotion && !dragging;
   const topZone = polar(geo.keyRadius, 180);
   const rightZone = polar(geo.keyRadius, 90);
-  const indexSpot = polar(geo.innerArc * 0.78, 140);
-  const prevSpot = polar(geo.innerArc * 0.84, 164);
-  const nextSpot = polar(Math.min(geo.keyRadius - geo.keySize / 2 - 24, geo.innerArc + 8), 126);
+  const indexSpot = polar(geo.innerArc * 0.72, 135);
+  const prevSpot = polar(geo.innerArc, 158);
+  const nextSpot = polar(geo.innerArc, 112);
   const center = geo.tickOuter;
 
   return createPortal(
@@ -719,9 +720,9 @@ const LanguageSelect = ({ id }) => {
             aria-hidden="true"
             style={{
               top: 0,
-              right: topZone.right - 40,
-              width: 80,
-              height: 22,
+              right: topZone.right - 90,
+              width: 180,
+              height: 64,
             }}
             onPointerEnter={event => startHoverSpin(event, 1)}
             onPointerLeave={stopHoverSpin}
@@ -732,9 +733,9 @@ const LanguageSelect = ({ id }) => {
             aria-hidden="true"
             style={{
               right: 0,
-              top: rightZone.top - 40,
-              width: 22,
-              height: 80,
+              top: rightZone.top - 90,
+              width: 64,
+              height: 180,
             }}
             onPointerEnter={event => startHoverSpin(event, -1)}
             onPointerLeave={stopHoverSpin}
