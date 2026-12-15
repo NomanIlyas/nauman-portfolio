@@ -223,6 +223,43 @@ const Key = styled.button`
   }
 `;
 
+const arcPoint = (degrees, radius) => {
+  const rad = (degrees * Math.PI) / 180;
+  return [48 + Math.cos(rad) * radius, 48 - Math.sin(rad) * radius];
+};
+
+const cornerArcPath = (() => {
+  const [x1, y1] = arcPoint(8, 33);
+  const [x2, y2] = arcPoint(82, 33);
+  return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A 33 33 0 0 0 ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+})();
+
+const cornerTicks = [24, 45, 66].map(degrees => {
+  const [x1, y1] = arcPoint(degrees, 37);
+  const [x2, y2] = arcPoint(degrees, 45);
+  return { degrees, x1, y1, x2, y2 };
+});
+
+const CornerArc = styled.svg`
+  position: fixed;
+  top: calc(var(--nav-height) / 2);
+  right: 53px;
+  z-index: 1;
+  width: 96px;
+  height: 96px;
+  overflow: visible;
+  pointer-events: none;
+  transform: translate(50%, -50%);
+
+  path,
+  line {
+    fill: none;
+    stroke: var(--green);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+  }
+`;
+
 const Hub = styled.button`
   position: fixed;
   top: calc((var(--nav-height) - 50px) / 2);
@@ -237,26 +274,58 @@ const Hub = styled.button`
   border-radius: 50%;
   border: 1px solid var(--green);
   background: var(--green);
+  box-shadow: 1px 4px 10px rgba(2, 12, 27, 0.38);
   color: var(--navy);
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   line-height: 1;
   text-transform: uppercase;
   cursor: pointer;
   pointer-events: auto;
 
+  .mark {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .glyph {
+    display: block;
+    width: 10px;
+    height: 6px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .glyph-close {
+    width: 8px;
+    height: 8px;
+  }
+
   ${props =>
     props.$motion &&
     css`
-      transition: box-shadow 0.25s var(--easing);
+      transition: box-shadow 0.25s var(--easing), filter 0.25s var(--easing);
     `};
 
-  &:hover,
-  &:focus-visible {
+  &:hover {
+    filter: brightness(1.06);
+    box-shadow: 1px 5px 12px rgba(2, 12, 27, 0.48);
+  }
+
+  &:focus {
     outline: 0;
-    box-shadow: 0 0 0 2px #ccfbf1, 0 0 14px 2px rgba(94, 234, 212, 0.85);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--lightest-slate);
+    outline-offset: 3px;
   }
 `;
 
@@ -279,6 +348,7 @@ const LanguageSelect = ({ id }) => {
   const selectedIndexRef = useRef(0);
   const autoRef = useRef(false);
   const pointerKind = useRef('mouse');
+  const openedAt = useRef(0);
   const hoverTimers = useRef({ delay: null, interval: null });
 
   const geo = narrow ? MOBILE : DESKTOP;
@@ -340,6 +410,7 @@ const LanguageSelect = ({ id }) => {
     setRotation(0);
     setBrowsedIndex(selectedIndexRef.current);
     warmLocales();
+    openedAt.current = Date.now();
     setOpen(true);
   }, [stopHoverSpin, warmLocales]);
 
@@ -724,6 +795,14 @@ const LanguageSelect = ({ id }) => {
         </Stage>
       ) : null}
 
+      {open ? null : (
+        <CornerArc viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+          <path d={cornerArcPath} />
+          {cornerTicks.map(tick => (
+            <line key={tick.degrees} x1={tick.x1} y1={tick.y1} x2={tick.x2} y2={tick.y2} />
+          ))}
+        </CornerArc>
+      )}
       <Hub
         ref={hubRef}
         id={id}
@@ -758,13 +837,28 @@ const LanguageSelect = ({ id }) => {
             openDial();
             return;
           }
-          if (pointerKind.current === 'mouse') {
+          if (pointerKind.current === 'mouse' && Date.now() - openedAt.current < 350) {
             return;
           }
           close(true);
         }}
         onKeyDown={onHubKeyDown}>
-        {lang.toUpperCase()}
+        <span className="mark">
+          <span>{lang.toUpperCase()}</span>
+          {open ? (
+            <svg
+              className="glyph glyph-close"
+              viewBox="0 0 12 12"
+              aria-hidden="true"
+              focusable="false">
+              <path d="M3 3 L9 9 M9 3 L3 9" />
+            </svg>
+          ) : (
+            <svg className="glyph" viewBox="0 0 12 8" aria-hidden="true" focusable="false">
+              <path d="M1.2 1.2 L6 6 L10.8 1.2" />
+            </svg>
+          )}
+        </span>
       </Hub>
     </DialRoot>,
     document.body,
