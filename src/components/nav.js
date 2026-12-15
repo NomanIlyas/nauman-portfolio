@@ -81,7 +81,7 @@ const StyledHeader = styled.header`
   position: fixed;
   top: 0;
   z-index: 11;
-  padding: 0px 40px;
+  padding: 0px 78px 0 40px;
   width: 100%;
   height: var(--nav-height);
   /* Home: same colour as the page so the cursor glow reads as one surface */
@@ -94,7 +94,7 @@ const StyledHeader = styled.header`
   transition: var(--transition);
 
   @media (max-width: 1080px) {
-    padding: 0 30px;
+    padding: 0 72px 0 30px;
   }
   @media (max-width: 768px) {
     padding: 0 25px;
@@ -122,7 +122,7 @@ const StyledHeader = styled.header`
       align-items: stretch;
       width: 148px;
       height: 100vh;
-      padding: 28px 14px 20px;
+      padding: 76px 14px 20px;
       background-color: var(--light-navy);
       border-left: 1px solid rgba(100, 255, 218, 0.28);
       box-shadow: -16px 0 40px -24px var(--navy-shadow);
@@ -316,14 +316,6 @@ const StyledLinks = styled.div`
     align-items: center;
   }
 
-  .lang-switch {
-    display: inline-flex;
-    align-items: center;
-    margin-left: 15px;
-    position: relative;
-    z-index: 13;
-  }
-
   ${props =>
     props.$rail &&
     css`
@@ -381,8 +373,7 @@ const StyledLinks = styled.div`
         animation: ${linkTurn} 0.55s var(--easing) 0.42s both;
       }
 
-      .resume-button,
-      .lang-switch {
+      .resume-button {
         margin-left: 0;
       }
 
@@ -460,12 +451,6 @@ const Nav = ({ isHome }) => {
     </a>
   );
 
-  const LangSwitch = (
-    <div className="lang-switch">
-      <LanguageSelect id="nav-language" variant="nav" />
-    </div>
-  );
-
   const renderNavLink = ({ url, name }, i) => {
     const sectionId = sectionIdFromHref(url);
     const isActive = Boolean(sectionId && activeId === sectionId);
@@ -484,6 +469,7 @@ const Nav = ({ isHome }) => {
 
   return (
     <StyledHeader scrolledToTop={scrolledToTop} $rail={!isHome}>
+      <LanguageSelect id="nav-language" />
       <StyledNav $rail={!isHome}>
         {prefersReducedMotion ? (
           <>
@@ -491,10 +477,7 @@ const Nav = ({ isHome }) => {
 
             <StyledLinks $rail={!isHome}>
               <ol>{navLinks && navLinks.map(renderNavLink)}</ol>
-              <div className="header-actions">
-                {ResumeLink}
-                {LangSwitch}
-              </div>
+              <div className="header-actions">{ResumeLink}</div>
             </StyledLinks>
 
             <Menu activeId={activeId} onNavClick={setActiveFromHref} />
@@ -555,7 +538,6 @@ const Nav = ({ isHome }) => {
                         transitionDelay: `${isHome && playIntro ? navLinks.length * 100 : 0}ms`,
                       }}>
                       {ResumeLink}
-                      {LangSwitch}
                     </div>
                   </CSSTransition>
                 )}

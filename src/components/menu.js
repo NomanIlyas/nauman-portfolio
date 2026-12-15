@@ -9,7 +9,6 @@ import { useOnClickOutside } from '@hooks';
 import { useLanguage } from '../context/LanguageContext';
 import { getCopy } from '../i18n/getCopy';
 import { sectionIdFromHref } from '../hooks/useActiveSection';
-import LanguageSelect from './language-select';
 
 const StyledMenu = styled.div`
   display: none;
@@ -26,7 +25,7 @@ const StyledHamburgerButton = styled.button`
     ${({ theme }) => theme.mixins.flexCenter};
     position: relative;
     z-index: 10;
-    margin-right: -15px;
+    margin-right: 42px;
     padding: 15px;
     border: 0;
     background-color: transparent;
@@ -207,14 +206,6 @@ const StyledSidebar = styled.aside`
     white-space: normal;
     text-align: center;
   }
-
-  .lang-switch {
-    position: relative;
-    margin-top: 24px;
-    width: 100%;
-    max-width: min(220px, 100%);
-    z-index: 2;
-  }
 `;
 
 const Menu = ({ activeId = null, onNavClick }) => {
@@ -348,10 +339,6 @@ const Menu = ({ activeId = null, onNavClick }) => {
             <a href="/resume.pdf" className="resume-link">
               {getCopy(t, 'resume', 'Resume')}
             </a>
-
-            <div className="lang-switch">
-              <LanguageSelect id="menu-language" variant="menu" />
-            </div>
           </nav>
         </StyledSidebar>
       </div>

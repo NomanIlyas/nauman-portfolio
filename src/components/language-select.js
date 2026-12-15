@@ -1,435 +1,656 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import PropTypes from 'prop-types';
 import styled, { css } from 'styled-components';
 import { KEY_CODES } from '@utils';
-import { useOnClickOutside } from '@hooks';
+import { useOnClickOutside, usePrefersReducedMotion } from '@hooks';
 import { useLanguage } from '../context/LanguageContext';
 import { LOCALE_CODES, LOCALE_NATIVE_NAMES } from '../i18n/loadLocale';
 import { getCopy } from '../i18n/getCopy';
 
-const Chevron = () => (
-  <svg
-    className="chevron"
-    viewBox="0 0 24 24"
-    aria-hidden="true"
-    focusable="false"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round">
-    <polyline points="6 9 12 15 18 9" />
+const FOCAL = 135;
+const STEP = 360 / LOCALE_CODES.length;
+
+const DESKTOP = {
+  footprint: 236,
+  keyRadius: 178,
+  keySize: 36,
+  outerArc: 200,
+  innerArc: 148,
+  tickInner: 206,
+  tickOuter: 218,
+  viewMin: 103,
+  viewMax: 167,
+  hub: 52,
+};
+
+const MOBILE = {
+  footprint: 236,
+  keyRadius: 188,
+  keySize: 44,
+  outerArc: 210,
+  innerArc: 156,
+  tickInner: 214,
+  tickOuter: 226,
+  viewMin: 119,
+  viewMax: 151,
+  hub: 48,
+};
+
+const mod = (value, length) => ((value % length) + length) % length;
+
+const norm = value => {
+  const angle = value % 360;
+  return angle < 0 ? angle + 360 : angle;
+};
+
+const snap = value => Math.round(value / STEP) * STEP;
+
+const focalIndex = (rotation, selectedIndex) =>
+  mod(selectedIndex - Math.round(rotation / STEP), LOCALE_CODES.length);
+
+const screenAngle = (index, selectedIndex, rotation) =>
+  norm(FOCAL + (index - selectedIndex) * STEP + rotation);
+
+const polar = (radius, degrees) => {
+  const rad = (degrees * Math.PI) / 180;
+  return {
+    right: -Math.cos(rad) * radius,
+    top: Math.sin(rad) * radius,
+  };
+};
+
+const Chevron = ({ direction }) => (
+  <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+    {direction === 'prev' ? (
+      <path d="M10 3.5 L5.5 8 L10 12.5" />
+    ) : (
+      <path d="M6 3.5 L10.5 8 L6 12.5" />
+    )}
   </svg>
 );
 
-const StyledDropdown = styled.div`
-  position: relative;
-  display: inline-flex;
-  vertical-align: middle;
+Chevron.propTypes = {
+  direction: PropTypes.oneOf(['prev', 'next']).isRequired,
+};
 
-  .trigger {
-    ${({ theme, $variant }) =>
-    $variant === 'menu' ? theme.mixins.bigButton : theme.mixins.smallButton};
+const DialRoot = styled.div`
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  z-index: 40;
+  pointer-events: none;
+  color: var(--green);
+`;
+
+const Stage = styled.div`
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: ${props => props.$geo.footprint}px;
+  height: ${props => props.$geo.footprint}px;
+  max-width: 100vw;
+  max-height: 100vh;
+  overflow: hidden;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: ${props => (props.$dragging ? 'grabbing' : 'grab')};
+  color: var(--green);
+
+  .guides {
+    position: absolute;
+    top: ${props => -props.$geo.tickOuter}px;
+    right: ${props => -props.$geo.tickOuter}px;
+    width: ${props => props.$geo.tickOuter * 2}px;
+    height: ${props => props.$geo.tickOuter * 2}px;
+    max-width: none;
+    max-height: none;
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  .origin {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .index {
+    position: absolute;
+    margin: 0;
+    color: var(--green);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    pointer-events: none;
+    transform: translate(50%, -50%);
+    white-space: nowrap;
+  }
+
+  .nudge {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    margin-top: -14px;
+    margin-right: -14px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    cursor: pointer;
-    background-color: transparent;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid var(--green);
+    background: var(--navy);
     color: var(--green);
-    line-height: 1;
-    white-space: nowrap;
-
-    ${props =>
-    props.$variant === 'menu' &&
-      css`
-        box-sizing: border-box;
-        width: 100%;
-        max-width: 100%;
-        padding: 16px 18px;
-        font-size: var(--fz-sm);
-      `};
-
-    ${props =>
-    props.$variant === 'nav' &&
-      css`
-        margin: 0;
-        font-size: var(--fz-xs);
-      `};
-
-    .code {
-      font-family: var(--font-mono);
-      text-transform: ${props => (props.$variant === 'menu' ? 'none' : 'uppercase')};
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .chevron {
-      width: 12px;
-      height: 12px;
-      flex-shrink: 0;
-      transition: var(--transition);
-      transform: rotate(${props => (props.$open ? '180deg' : '0deg')});
-    }
-  }
-
-  .panel {
-    position: ${props => (props.$variant === 'menu' ? 'absolute' : 'fixed')};
-    z-index: 30;
-    margin: 0;
-    padding: 6px 0;
-    list-style: none;
-    background-color: var(--light-navy);
-    border: 1px solid var(--lightest-navy);
-    border-radius: var(--border-radius);
-    box-shadow: 0 10px 30px -15px var(--navy-shadow);
-    overflow-x: hidden;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    opacity: 0;
-    transform: translateY(-8px);
-    pointer-events: none;
-    visibility: hidden;
-    transition: var(--transition);
-
-    ${props =>
-    props.$variant === 'nav' &&
-      css`
-        min-width: 12.5rem;
-        max-width: min(16rem, calc(100vw - 24px));
-        max-height: min(360px, calc(100vh - 120px));
-      `};
-
-    ${props =>
-    props.$variant === 'menu' &&
-      css`
-        left: 50%;
-        right: auto;
-        top: calc(100% + 10px);
-        width: min(220px, calc(100vw - 48px));
-        min-width: 11.5rem;
-        max-height: min(40vh, 280px);
-        transform: translateX(-50%) translateY(-8px);
-      `};
-
-    ${props =>
-    props.$open &&
-      css`
-        opacity: 1;
-        transform: ${props.$variant === 'menu'
-    ? 'translateX(-50%) translateY(0)'
-    : 'translateY(0)'};
-        pointer-events: auto;
-        visibility: visible;
-      `};
-  }
-
-  .option {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    padding: 10px 16px;
-    border: 0;
-    background: transparent;
-    color: var(--light-slate);
-    font-family: var(--font-mono);
-    font-size: var(--fz-xs);
-    text-align: left;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
     cursor: pointer;
-    transition: var(--transition);
+
+    svg {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
 
     &:hover,
-    &:focus-visible,
-    &[data-active='true'],
-    &[aria-selected='true'] {
-      color: var(--green);
-      background-color: var(--green-tint);
-      outline: none;
-    }
-
-    &[aria-selected='true']::after {
-      content: '';
-      width: 6px;
-      height: 6px;
-      margin-left: 10px;
-      border-radius: 50%;
-      background-color: var(--green);
-      flex-shrink: 0;
+    &:focus-visible {
+      background: var(--green);
+      color: var(--navy);
     }
   }
 `;
 
-const LanguageSelect = ({ id, variant, forceClose }) => {
+const Key = styled.button`
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: ${props => props.$size}px;
+  height: ${props => props.$size}px;
+  margin-top: ${props => -props.$size / 2}px;
+  margin-right: ${props => -props.$size / 2}px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--green);
+  background: var(--navy);
+  color: var(--green);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+  cursor: pointer;
+  ${props =>
+    props.$motion &&
+    css`
+      transition: transform 280ms var(--easing);
+    `};
+
+  &[data-selected='true'] {
+    background: var(--green);
+    color: var(--navy);
+    box-shadow: 0 0 0 4px rgba(94, 234, 212, 0.22);
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: ${props => (props.$selected ? 'var(--green)' : 'var(--light-navy)')};
+  }
+
+  &[data-hidden='true'] {
+    opacity: 0;
+    pointer-events: none;
+  }
+`;
+
+const Hub = styled.button`
+  position: fixed;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  width: ${props => props.$size}px;
+  height: ${props => props.$size}px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--navy);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 0 0 6px rgba(15, 23, 42, 0.45);
+
+  &:hover,
+  &:focus-visible {
+    box-shadow: 0 0 0 6px rgba(15, 23, 42, 0.45), 0 0 0 2px var(--navy) inset;
+  }
+`;
+
+const LanguageSelect = ({ id }) => {
   const { lang, setLang, prefetchLang, t } = useLanguage();
+  const prefersReducedMotion = usePrefersReducedMotion();
   const [open, setOpen] = useState(false);
-  const [activeIndex, setActiveIndex] = useState(() => Math.max(0, LOCALE_CODES.indexOf(lang)));
-  const [panelStyle, setPanelStyle] = useState({});
+  const [narrow, setNarrow] = useState(false);
+  const [rotation, setRotation] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const rootRef = useRef(null);
-  const triggerRef = useRef(null);
-  const panelRef = useRef(null);
-  const optionRefs = useRef([]);
+  const hubRef = useRef(null);
+  const stageRef = useRef(null);
+  const keyRefs = useRef([]);
+  const dragRef = useRef(null);
+  const pendingFocus = useRef(false);
   const warmedRef = useRef(false);
 
-  const listId = `${id || 'language'}-listbox`;
+  const geo = narrow ? MOBILE : DESKTOP;
   const selectedIndex = Math.max(0, LOCALE_CODES.indexOf(lang));
+  const total = LOCALE_CODES.length;
+  const width = String(total).length;
+  const indexLabel = `${String(selectedIndex + 1).padStart(width, '0')}/${String(total).padStart(
+    width,
+    '0',
+  )}`;
+  const listId = `${id || 'language'}-dial`;
+  const languageLabel = getCopy(t, 'language', 'Language');
+  const activeName = LOCALE_NATIVE_NAMES[lang] || lang;
 
   const warmLocales = useCallback(() => {
-    if (typeof prefetchLang !== 'function') {
-      return;
-    }
-    // Prefetch only a couple of likely picks — warming every locale at once
-    // jammed the main thread and looked like a page blink.
-    if (warmedRef.current) {
+    if (typeof prefetchLang !== 'function' || warmedRef.current) {
       return;
     }
     warmedRef.current = true;
     ['es', 'en', 'de', 'fr'].forEach(code => prefetchLang(code));
   }, [prefetchLang]);
 
-  const warmOne = useCallback(
-    code => {
-      if (typeof prefetchLang === 'function' && code && code !== 'en') {
-        prefetchLang(code);
-      }
-    },
-    [prefetchLang],
-  );
+  const close = useCallback(focusHub => {
+    setOpen(false);
+    setDragging(false);
+    dragRef.current = null;
+    if (focusHub && hubRef.current) {
+      hubRef.current.focus();
+    }
+  }, []);
 
-  const close = useCallback(() => setOpen(false), []);
-  const openMenu = useCallback(() => {
-    setActiveIndex(Math.max(0, LOCALE_CODES.indexOf(lang)));
+  const openDial = useCallback(() => {
+    setRotation(0);
     warmLocales();
     setOpen(true);
-  }, [lang, warmLocales]);
+  }, [warmLocales]);
 
-  useOnClickOutside(rootRef, close);
+  const choose = useCallback(
+    code => {
+      if (code) {
+        setLang(code);
+      }
+      setRotation(0);
+      close(true);
+    },
+    [close, setLang],
+  );
 
-  useEffect(() => {
-    if (forceClose) {
-      setOpen(false);
+  const step = useCallback(direction => {
+    pendingFocus.current = true;
+    setRotation(current => snap(current) - direction * STEP);
+  }, []);
+
+  useOnClickOutside(rootRef, () => {
+    if (open) {
+      close(false);
     }
-  }, [forceClose]);
+  });
 
   useEffect(() => {
-    if (!open || !triggerRef.current) {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) {
       return undefined;
     }
+    const query = window.matchMedia('(max-width: 768px)');
+    const sync = () => setNarrow(query.matches);
+    sync();
+    if (query.addEventListener) {
+      query.addEventListener('change', sync);
+      return () => query.removeEventListener('change', sync);
+    }
+    query.addListener(sync);
+    return () => query.removeListener(sync);
+  }, []);
 
-    const place = () => {
-      if (typeof window === 'undefined' || !triggerRef.current) {
-        return;
-      }
-      const rect = triggerRef.current.getBoundingClientRect();
-      const gap = 10;
-      const spaceBelow = window.innerHeight - rect.bottom - gap - 12;
-      const spaceAbove = rect.top - gap - 12;
-      const openUp = variant === 'menu' && spaceBelow < 220 && spaceAbove > spaceBelow;
-      const maxHeight = Math.max(
-        140,
-        Math.min(variant === 'menu' ? 280 : 360, openUp ? spaceAbove : spaceBelow),
-      );
-
-      if (variant === 'nav') {
-        const right = Math.max(12, window.innerWidth - rect.right);
-        setPanelStyle({
-          top: `${rect.bottom + gap}px`,
-          right: `${right}px`,
-          bottom: 'auto',
-          maxHeight: `${maxHeight}px`,
-        });
-        return;
-      }
-
-      setPanelStyle({
-        maxHeight: `${maxHeight}px`,
-        top: openUp ? 'auto' : `calc(100% + ${gap}px)`,
-        bottom: openUp ? `calc(100% + ${gap}px)` : 'auto',
-      });
-    };
-
-    place();
-    window.addEventListener('resize', place);
-    window.addEventListener('scroll', place, true);
-    return () => {
-      window.removeEventListener('resize', place);
-      window.removeEventListener('scroll', place, true);
-    };
-  }, [open, variant]);
+  useEffect(() => {
+    if (!open || !pendingFocus.current) {
+      return;
+    }
+    pendingFocus.current = false;
+    const index = focalIndex(rotation, selectedIndex);
+    const node = keyRefs.current[index];
+    if (node) {
+      node.focus();
+    }
+  }, [open, rotation, selectedIndex]);
 
   useEffect(() => {
     if (!open) {
-      return;
+      return undefined;
     }
-    const node = optionRefs.current[activeIndex];
-    const panel = panelRef.current;
-    // Scroll only inside the listbox — never scrollIntoView on the document
-    // (that was jumping the page and briefly blanking scrolled content).
-    if (!node || !panel) {
-      return;
-    }
-    const panelRect = panel.getBoundingClientRect();
-    const nodeRect = node.getBoundingClientRect();
-    if (nodeRect.top < panelRect.top) {
-      panel.scrollTop -= panelRect.top - nodeRect.top;
-    } else if (nodeRect.bottom > panelRect.bottom) {
-      panel.scrollTop += nodeRect.bottom - panelRect.bottom;
-    }
-  }, [open, activeIndex]);
-
-  const choose = index => {
-    const code = LOCALE_CODES[index];
-    if (code) {
-      setLang(code);
-    }
-    setOpen(false);
-    if (triggerRef.current) {
-      triggerRef.current.focus();
-    }
-  };
-
-  const onTriggerKeyDown = event => {
-    const { key } = event;
-    if (key === KEY_CODES.ESCAPE || key === KEY_CODES.ESCAPE_IE11) {
-      if (!open) {
+    const onKey = event => {
+      if (event.key !== KEY_CODES.ESCAPE && event.key !== KEY_CODES.ESCAPE_IE11) {
         return;
       }
       event.preventDefault();
       event.stopPropagation();
-      close();
+      close(true);
+    };
+    document.addEventListener('keydown', onKey, true);
+    return () => document.removeEventListener('keydown', onKey, true);
+  }, [open, close]);
+
+  const angleFromEvent = event => {
+    const x = event.clientX - window.innerWidth;
+    const y = event.clientY;
+    return (Math.atan2(y, x) * 180) / Math.PI;
+  };
+
+  const onPointerDown = event => {
+    if (event.button !== undefined && event.button !== 0) {
       return;
     }
+    if (event.target.closest('[data-nudge]')) {
+      return;
+    }
+    const keyNode = event.target.closest('[data-locale]');
+    dragRef.current = {
+      id: event.pointerId,
+      angle: angleFromEvent(event),
+      rotation,
+      moved: false,
+      code: keyNode ? keyNode.getAttribute('data-locale') : '',
+    };
+    setDragging(true);
+    if (stageRef.current && stageRef.current.setPointerCapture) {
+      stageRef.current.setPointerCapture(event.pointerId);
+    }
+  };
+
+  const onPointerMove = event => {
+    const drag = dragRef.current;
+    if (!drag || event.pointerId !== drag.id) {
+      return;
+    }
+    const angle = angleFromEvent(event);
+    let delta = angle - drag.angle;
+    if (delta > 180) {
+      delta -= 360;
+    } else if (delta < -180) {
+      delta += 360;
+    }
+    if (!drag.moved && Math.abs(delta) < 4) {
+      return;
+    }
+    drag.moved = true;
+    setRotation(drag.rotation + delta);
+  };
+
+  const onPointerUp = event => {
+    const drag = dragRef.current;
+    if (!drag || event.pointerId !== drag.id) {
+      return;
+    }
+    dragRef.current = null;
+    setDragging(false);
+    if (drag.moved) {
+      setRotation(current => snap(current));
+      return;
+    }
+    if (drag.code) {
+      choose(drag.code);
+    }
+  };
+
+  const onHubKeyDown = event => {
+    const { key } = event;
     if (key === KEY_CODES.ENTER || key === KEY_CODES.SPACE || key === KEY_CODES.SPACE_IE11) {
       event.preventDefault();
       if (open) {
-        choose(activeIndex);
+        close(true);
       } else {
-        openMenu();
+        openDial();
       }
       return;
     }
-    if (key === KEY_CODES.ARROW_DOWN || key === KEY_CODES.ARROW_DOWN_IE11) {
+    if (
+      !open &&
+      (key === KEY_CODES.ARROW_DOWN ||
+        key === KEY_CODES.ARROW_DOWN_IE11 ||
+        key === KEY_CODES.ARROW_LEFT ||
+        key === KEY_CODES.ARROW_LEFT_IE11 ||
+        key === KEY_CODES.ARROW_RIGHT ||
+        key === KEY_CODES.ARROW_RIGHT_IE11 ||
+        key === KEY_CODES.ARROW_UP ||
+        key === KEY_CODES.ARROW_UP_IE11)
+    ) {
       event.preventDefault();
-      if (!open) {
-        openMenu();
-        setActiveIndex(selectedIndex);
-        return;
-      }
-      setActiveIndex(i => (i + 1) % LOCALE_CODES.length);
+      pendingFocus.current = true;
+      openDial();
       return;
     }
-    if (key === KEY_CODES.ARROW_UP || key === KEY_CODES.ARROW_UP_IE11) {
+    if (!open) {
+      return;
+    }
+    if (
+      key === KEY_CODES.ARROW_RIGHT ||
+      key === KEY_CODES.ARROW_RIGHT_IE11 ||
+      key === KEY_CODES.ARROW_DOWN ||
+      key === KEY_CODES.ARROW_DOWN_IE11
+    ) {
       event.preventDefault();
-      if (!open) {
-        openMenu();
-        setActiveIndex(selectedIndex);
-        return;
-      }
-      setActiveIndex(i => (i - 1 + LOCALE_CODES.length) % LOCALE_CODES.length);
+      step(1);
+    } else if (
+      key === KEY_CODES.ARROW_LEFT ||
+      key === KEY_CODES.ARROW_LEFT_IE11 ||
+      key === KEY_CODES.ARROW_UP ||
+      key === KEY_CODES.ARROW_UP_IE11
+    ) {
+      event.preventDefault();
+      step(-1);
     }
   };
 
-  const onListKeyDown = event => {
+  const onKeyKeyDown = event => {
     const { key } = event;
-    if (key === KEY_CODES.ESCAPE || key === KEY_CODES.ESCAPE_IE11) {
+    if (
+      key === KEY_CODES.ARROW_RIGHT ||
+      key === KEY_CODES.ARROW_RIGHT_IE11 ||
+      key === KEY_CODES.ARROW_DOWN ||
+      key === KEY_CODES.ARROW_DOWN_IE11
+    ) {
       event.preventDefault();
-      event.stopPropagation();
-      close();
-      if (triggerRef.current) {
-        triggerRef.current.focus();
-      }
+      step(1);
       return;
     }
-    if (key === KEY_CODES.ARROW_DOWN || key === KEY_CODES.ARROW_DOWN_IE11) {
+    if (
+      key === KEY_CODES.ARROW_LEFT ||
+      key === KEY_CODES.ARROW_LEFT_IE11 ||
+      key === KEY_CODES.ARROW_UP ||
+      key === KEY_CODES.ARROW_UP_IE11
+    ) {
       event.preventDefault();
-      setActiveIndex(i => (i + 1) % LOCALE_CODES.length);
-      return;
-    }
-    if (key === KEY_CODES.ARROW_UP || key === KEY_CODES.ARROW_UP_IE11) {
-      event.preventDefault();
-      setActiveIndex(i => (i - 1 + LOCALE_CODES.length) % LOCALE_CODES.length);
+      step(-1);
       return;
     }
     if (key === KEY_CODES.ENTER || key === KEY_CODES.SPACE || key === KEY_CODES.SPACE_IE11) {
       event.preventDefault();
-      choose(activeIndex);
-      return;
-    }
-    if (key === KEY_CODES.TAB) {
-      close();
+      const code = event.currentTarget.getAttribute('data-locale');
+      choose(code);
     }
   };
 
-  const label = variant === 'menu' ? LOCALE_NATIVE_NAMES[lang] || lang : lang.toUpperCase();
+  if (!mounted) {
+    return null;
+  }
 
-  return (
-    <StyledDropdown ref={rootRef} $variant={variant} $open={open}>
-      <button
-        ref={triggerRef}
-        type="button"
+  const motion = !prefersReducedMotion && !dragging;
+  const indexSpot = polar(geo.innerArc * 0.78, 140);
+  const prevSpot = polar(geo.innerArc * 0.84, 164);
+  const nextSpot = polar(Math.min(geo.keyRadius - geo.keySize / 2 - 24, geo.innerArc + 8), 126);
+  const center = geo.tickOuter;
+
+  return createPortal(
+    <DialRoot ref={rootRef}>
+      {open ? (
+        <Stage
+          ref={stageRef}
+          $geo={geo}
+          $dragging={dragging}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onPointerCancel={onPointerUp}>
+          <svg className="guides" viewBox={`0 0 ${center * 2} ${center * 2}`} aria-hidden="true">
+            <circle
+              cx={center}
+              cy={center}
+              r={geo.innerArc}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.25"
+            />
+            <circle
+              cx={center}
+              cy={center}
+              r={geo.outerArc}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.25"
+            />
+            {LOCALE_CODES.map((code, index) => {
+              const angle = (screenAngle(index, selectedIndex, rotation) * Math.PI) / 180;
+              return (
+                <line
+                  key={code}
+                  x1={center + Math.cos(angle) * geo.tickInner}
+                  y1={center + Math.sin(angle) * geo.tickInner}
+                  x2={center + Math.cos(angle) * geo.tickOuter}
+                  y2={center + Math.sin(angle) * geo.tickOuter}
+                  stroke="currentColor"
+                  strokeWidth="1"
+                />
+              );
+            })}
+          </svg>
+
+          <p
+            className="index"
+            style={{ top: indexSpot.top, right: indexSpot.right }}
+            aria-hidden="true">
+            {indexLabel}
+          </p>
+
+          <div className="origin" role="listbox" id={listId} aria-label={languageLabel}>
+            {LOCALE_CODES.map((code, index) => {
+              const angle = screenAngle(index, selectedIndex, rotation);
+              const inView = angle >= geo.viewMin && angle <= geo.viewMax;
+              const onFace = angle >= 88 && angle <= 182;
+              const hidden = narrow ? !inView : !onFace;
+              return (
+                <Key
+                  key={code}
+                  ref={node => {
+                    keyRefs.current[index] = node;
+                  }}
+                  type="button"
+                  role="option"
+                  id={`${listId}-${code}`}
+                  className="key"
+                  lang={code}
+                  title={LOCALE_NATIVE_NAMES[code]}
+                  aria-label={LOCALE_NATIVE_NAMES[code]}
+                  aria-selected={code === lang}
+                  data-locale={code}
+                  data-selected={code === lang ? 'true' : 'false'}
+                  data-hidden={hidden ? 'true' : 'false'}
+                  aria-hidden={hidden}
+                  tabIndex={open && inView && !hidden ? 0 : -1}
+                  $size={geo.keySize}
+                  $motion={motion}
+                  $selected={code === lang}
+                  style={{
+                    transform: `rotate(${angle}deg) translate(${
+                      geo.keyRadius
+                    }px) rotate(${-angle}deg)`,
+                  }}
+                  onKeyDown={onKeyKeyDown}>
+                  {code}
+                </Key>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            className="nudge"
+            data-nudge="prev"
+            style={{ top: prevSpot.top, right: prevSpot.right }}
+            aria-label={getCopy(t, 'languagePrevious', 'Previous languages')}
+            onClick={() => step(-1)}>
+            <Chevron direction="prev" />
+          </button>
+          <button
+            type="button"
+            className="nudge"
+            data-nudge="next"
+            style={{ top: nextSpot.top, right: nextSpot.right }}
+            aria-label={getCopy(t, 'languageNext', 'Next languages')}
+            onClick={() => step(1)}>
+            <Chevron direction="next" />
+          </button>
+        </Stage>
+      ) : null}
+
+      <Hub
+        ref={hubRef}
         id={id}
-        className="trigger"
-        aria-label={getCopy(t, 'language', 'Language')}
+        type="button"
+        $size={geo.hub}
+        aria-label={`${languageLabel}, ${activeName}`}
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-controls={listId}
+        aria-controls={open ? listId : undefined}
         onMouseEnter={warmLocales}
         onFocus={warmLocales}
-        onClick={() => (open ? close() : openMenu())}
-        onKeyDown={onTriggerKeyDown}>
-        <span className="code">{label}</span>
-        <Chevron />
-      </button>
-
-      <ul
-        ref={panelRef}
-        id={listId}
-        className="panel"
-        role="listbox"
-        aria-label={getCopy(t, 'language', 'Language')}
-        aria-hidden={!open}
-        style={panelStyle}
-        onKeyDown={onListKeyDown}>
-        {LOCALE_CODES.map((code, index) => (
-          <li key={code} role="presentation">
-            <button
-              ref={el => {
-                optionRefs.current[index] = el;
-              }}
-              type="button"
-              className="option"
-              role="option"
-              id={`${listId}-${code}`}
-              aria-selected={code === lang}
-              data-active={open && index === activeIndex ? 'true' : 'false'}
-              tabIndex={-1}
-              onClick={() => choose(index)}
-              onMouseEnter={() => {
-                setActiveIndex(index);
-                warmOne(code);
-              }}>
-              {LOCALE_NATIVE_NAMES[code]}
-            </button>
-          </li>
-        ))}
-      </ul>
-    </StyledDropdown>
+        onClick={() => (open ? close(true) : openDial())}
+        onKeyDown={onHubKeyDown}>
+        {lang.toUpperCase()}
+      </Hub>
+    </DialRoot>,
+    document.body,
   );
 };
 
 LanguageSelect.propTypes = {
   id: PropTypes.string,
-  variant: PropTypes.oneOf(['nav', 'menu']),
-  forceClose: PropTypes.bool,
 };
 
 LanguageSelect.defaultProps = {
   id: 'language',
-  variant: 'nav',
-  forceClose: false,
 };
 
 export default LanguageSelect;
