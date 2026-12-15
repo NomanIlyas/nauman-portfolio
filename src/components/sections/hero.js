@@ -7,7 +7,6 @@ import { useLanguage } from '../../context/LanguageContext';
 import { getCopy } from '../../i18n/getCopy';
 import highlights from '../../data/highlights';
 import TravelMap from '../travel-map';
-import TravelStats from '../travel-stats';
 
 function completedYears(startIso) {
   const start = new Date(`${startIso}T00:00:00`);
@@ -57,34 +56,6 @@ const StyledHeroSection = styled.section`
     justify-content: center;
     width: 100%;
     min-height: 100%;
-  }
-
-  .hero-travel {
-    position: absolute;
-    z-index: 2;
-    /* Just right of Pakistan, above Indonesia, as in the reference crop */
-    top: 26%;
-    left: calc(78.5vw - (100vw - 100%) / 2);
-    right: auto;
-    display: flex;
-    align-items: stretch;
-    gap: 16px;
-    pointer-events: none;
-
-    &::before {
-      content: '';
-      width: 1px;
-      flex-shrink: 0;
-      background-color: var(--light-slate);
-      opacity: 0.85;
-    }
-
-    @media (max-width: 768px) {
-      position: static;
-      right: auto;
-      align-self: flex-end;
-      margin-top: 36px;
-    }
   }
 
   @media (max-height: 700px) and (min-width: 700px), (max-width: 360px) {
@@ -260,9 +231,6 @@ const Hero = () => {
               ))}
           </TransitionGroup>
         )}
-        <div className="hero-travel">
-          <TravelStats />
-        </div>
       </div>
     </StyledHeroSection>
   );
