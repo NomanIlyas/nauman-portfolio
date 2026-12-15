@@ -228,34 +228,98 @@ const Key = styled.button`
   }
 `;
 
+const HexMark = ({ code, filled }) => (
+  <svg viewBox="0 0 84 96" aria-hidden="true" focusable="false">
+    <g transform="translate(-8.000000, -2.000000)">
+      <g transform="translate(11.000000, 5.000000)">
+        <polygon
+          stroke="currentColor"
+          strokeWidth="5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          points="39 0 0 22 0 67 39 90 78 68 78 23"
+          fill={filled ? 'currentColor' : 'var(--navy)'}
+        />
+      </g>
+    </g>
+    {code ? (
+      <text x="42" y="51" textAnchor="middle" dominantBaseline="central">
+        {code}
+      </text>
+    ) : null}
+  </svg>
+);
+
+HexMark.propTypes = {
+  code: PropTypes.string,
+  filled: PropTypes.bool,
+};
+
+HexMark.defaultProps = {
+  code: '',
+  filled: false,
+};
+
 const Hub = styled.button`
   position: fixed;
-  top: 8px;
-  right: 8px;
+  top: calc((var(--nav-height) - 42px) / 2);
+  right: 28px;
   z-index: 2;
-  width: ${props => props.$size}px;
-  height: ${props => props.$size}px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  width: 42px;
+  height: 42px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
-  background: var(--green);
-  color: var(--navy);
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  line-height: 1;
-  text-transform: uppercase;
+  background: transparent;
+  color: var(--green);
   cursor: pointer;
   pointer-events: auto;
-  box-shadow: 0 0 0 6px rgba(15, 23, 42, 0.45);
+
+  .hex-shadow,
+  .hex-face {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .hex-shadow {
+    z-index: -1;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  text {
+    fill: currentColor;
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  ${props =>
+    props.$motion &&
+    css`
+      transition: transform 0.25s var(--easing);
+
+      .hex-shadow {
+        transition: transform 0.25s var(--easing);
+      }
+    `};
 
   &:hover,
   &:focus-visible {
-    box-shadow: 0 0 0 6px rgba(15, 23, 42, 0.45), 0 0 0 2px var(--navy) inset;
+    outline: 0;
+    transform: translate(-4px, -4px);
+
+    .hex-shadow {
+      transform: translate(4px, 3px);
+    }
   }
 `;
 
@@ -747,7 +811,7 @@ const LanguageSelect = ({ id }) => {
         ref={hubRef}
         id={id}
         type="button"
-        $size={geo.hub}
+        $motion={!prefersReducedMotion}
         aria-label={`${languageLabel}, ${activeName}`}
         aria-haspopup="listbox"
         aria-expanded={open}
@@ -756,7 +820,12 @@ const LanguageSelect = ({ id }) => {
         onFocus={warmLocales}
         onClick={() => (open ? close(true) : openDial())}
         onKeyDown={onHubKeyDown}>
-        {lang.toUpperCase()}
+        <span className="hex-shadow">
+          <HexMark filled />
+        </span>
+        <span className="hex-face">
+          <HexMark code={lang.toUpperCase()} />
+        </span>
       </Hub>
     </DialRoot>,
     document.body,
