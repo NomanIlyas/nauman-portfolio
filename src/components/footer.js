@@ -42,14 +42,46 @@ const StyledSocialLinks = styled.div`
 `;
 
 const StyledCredit = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
   color: var(--light-slate);
   font-family: var(--font-mono);
   font-size: var(--fz-xxs);
   line-height: 1;
+  white-space: nowrap;
+
+  .credits {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
 
   a,
   .credit-line {
-    padding: 10px;
+    padding: 10px 4px;
+  }
+
+  .rail {
+    display: block;
+    width: 1px;
+    height: 90px;
+    flex: 0 0 auto;
+    background-color: var(--light-slate);
+  }
+
+  @media (max-width: 480px) {
+    gap: 14px;
+    font-size: 10px;
+
+    .credits {
+      gap: 12px;
+    }
+
+    .rail {
+      height: 64px;
+    }
   }
 `;
 
@@ -72,10 +104,12 @@ const Footer = () => {
       </StyledSocialLinks>
 
       <StyledCredit tabIndex="-1">
-        <a href="https://github.com/hassaantahir0">
-          <div>{getCopy(t, 'footer.builtBy')}</div>
-        </a>
-        <div className="credit-line">{getCopy(t, 'footer.designBy')}</div>
+        <span className="rail" aria-hidden="true" />
+        <span className="credits">
+          <a href="https://github.com/hassaantahir0">{getCopy(t, 'footer.builtBy')}</a>
+          <span className="credit-line">{getCopy(t, 'footer.designBy')}</span>
+        </span>
+        <span className="rail" aria-hidden="true" />
       </StyledCredit>
     </StyledFooter>
   );
