@@ -601,7 +601,7 @@ const LanguageSelect = ({ id }) => {
   const motion = !prefersReducedMotion;
   const topZone = polar(geo.keyRadius, 180);
   const rightZone = polar(geo.keyRadius, 90);
-  const indexSpot = polar(geo.innerArc * 0.88, 146);
+  const indexSpot = polar(geo.innerArc * 0.7, 152);
   const prevSpot = polar(geo.innerArc * 0.73, 167);
   const nextSpot = polar(geo.innerArc * 0.824, 114);
   const center = geo.tickOuter;
