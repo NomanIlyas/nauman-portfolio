@@ -45,6 +45,10 @@ const StyledHeroSection = styled.section`
       #000 46%
     );
     mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.82) 20%, #000 46%);
+
+    @media (max-width: 768px) {
+      display: none;
+    }
   }
 
   .hero-copy {
