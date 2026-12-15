@@ -62,9 +62,33 @@ const StyledHeroSection = styled.section`
     min-height: 100%;
   }
 
-  @media (max-height: 700px) and (min-width: 700px), (max-width: 360px) {
+  @media (max-height: 700px) and (min-width: 700px) {
     height: auto;
     padding-top: var(--nav-height);
+  }
+
+  @media (max-width: 768px) {
+    height: auto;
+    min-height: 0;
+    margin-top: var(--nav-height);
+    padding-top: 12px;
+    padding-bottom: 36px;
+    justify-content: flex-start;
+
+    .hero-copy {
+      justify-content: flex-start;
+      min-height: 0;
+    }
+
+    h2.big-heading,
+    h3.big-heading {
+      line-height: 1.15;
+    }
+
+    .hero-stats {
+      width: 100%;
+      justify-content: center;
+    }
   }
 
   h1 {
