@@ -12,7 +12,9 @@
     "headline": "Ik bouw dingen die blijven draaien.",
     "introBefore": "Ik ben software engineer en focus op betrouwbare API’s, veilige systemen en producten waar mensen op kunnen rekenen. Momenteel werk ik aan experimenten en A/B-testen bij",
     "introAfter": ".",
-    "resumeCta": "Bekijk mijn CV!"
+    "resumeCta": "Bekijk mijn CV!",
+    "yearsExp": "Jaar ervaring",
+    "projectsLabel": "Projecten"
   },
   "about": {
     "title": "Over mij",
@@ -33,7 +35,12 @@
     "mapAlt": "Interactieve wereldkaart die Spanje, Pakistan, Saoedi-Arabië, Qatar, Maleisië, Singapore en Indonesië markeert, plus de cijfers: 10+ bezochte landen en 2 verkende continenten.",
     "mapCaption": "Ik hou ervan verschillende landen en culturen te verkennen — hier een grove kaart van waar dat me bracht.",
     "mapCountriesLabel": "Bezochte landen",
-    "mapContinentsLabel": "Verkende continenten"
+    "mapContinentsLabel": "Verkende continenten",
+    "skillsAi": "AI",
+    "skillsLanguages": "Talen",
+    "skillsBackend": "Backend en frontend",
+    "skillsSecurity": "Beveiliging en privacy",
+    "skillsInfra": "Infrastructuur en hardware"
   },
   "jobs": {
     "title": "Waar ik heb gewerkt",
@@ -114,7 +121,8 @@
       "gotdial": "Bedrijvengids-/listingsite gebouwd voor een klant, met front-endlayouts en PHP-functies.",
       "qaraad": "Ecommerce-storefrontconcept en UI uit de eerdere persoonlijke portfolioshowcase.",
       "beluxury-collection": "Luxury homes, villa rentals, and concierge across The Bahamas, Turks and Caicos, and the wider Caribbean."
-    }
+    },
+    "slides": "Uitgelichte slides"
   },
   "projects": {
     "title": "Andere noemenswaardige projecten",
@@ -129,7 +137,20 @@
     "sayHello": "Zeg hallo",
     "whatsapp": "WhatsApp",
     "meeting": "Plan een meeting",
-    "upwork": "Upwork"
+    "upwork": "Upwork",
+    "formHint": "WhatsApp is het snelst voor een kort antwoord. Gebruik e-mail voor een formelere notitie.",
+    "formName": "Naam",
+    "formNamePlaceholder": "Je naam",
+    "formReplyTo": "E-mail of telefoon",
+    "formReplyToPlaceholder": "Zodat ik je kan terugschrijven",
+    "formMessage": "Bericht",
+    "formMessagePlaceholder": "Vertel kort wat je nodig hebt…",
+    "formErrorMessage": "Schrijf een kort bericht.",
+    "sendWhatsApp": "Verstuur via WhatsApp",
+    "sendEmail": "Verstuur per e-mail",
+    "emailSubject": "Hallo vanaf het portfolio",
+    "emailSubjectNamed": "Hallo van {name}",
+    "call": "Bellen"
   },
   "footer": {
     "builtBy": "Gebouwd door Nauman Ilyas",

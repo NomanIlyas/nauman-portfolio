@@ -12,7 +12,9 @@
     "headline": "Je construis des choses qui tiennent la route.",
     "introBefore": "Je suis ingénieur logiciel, concentré sur des APIs fiables, des systèmes sûrs et des produits sur lesquels on peut compter. En ce moment, je travaille sur l’expérimentation et les tests A/B chez",
     "introAfter": ".",
-    "resumeCta": "Consultez mon CV !"
+    "resumeCta": "Consultez mon CV !",
+    "yearsExp": "Ans d’exp.",
+    "projectsLabel": "Projets"
   },
   "about": {
     "title": "À propos de moi",
@@ -33,7 +35,12 @@
     "mapAlt": "Carte du monde interactive mettant en évidence l’Espagne, le Pakistan, l’Arabie saoudite, le Qatar, la Malaisie, Singapour et l’Indonésie, et les chiffres : 10+ pays visités et 2 continents explorés.",
     "mapCaption": "J’adore découvrir d’autres pays et cultures — voici une carte approximative de mes voyages.",
     "mapCountriesLabel": "Pays visités",
-    "mapContinentsLabel": "Continents explorés"
+    "mapContinentsLabel": "Continents explorés",
+    "skillsAi": "IA",
+    "skillsLanguages": "Langages",
+    "skillsBackend": "Backend et frontend",
+    "skillsSecurity": "Sécurité et confidentialité",
+    "skillsInfra": "Infrastructure et matériel"
   },
   "jobs": {
     "title": "Où j’ai travaillé",
@@ -114,7 +121,8 @@
       "gotdial": "Site de type annuaire / listings d’entreprises, construit pour un client, couvrant layouts front-end et fonctions PHP.",
       "qaraad": "Concept de boutique ecommerce et UI issus du showcase du portfolio personnel antérieur.",
       "beluxury-collection": "Luxury homes, villa rentals, and concierge across The Bahamas, Turks and Caicos, and the wider Caribbean."
-    }
+    },
+    "slides": "Projets à la une"
   },
   "projects": {
     "title": "Autres projets notables",
@@ -129,7 +137,20 @@
     "sayHello": "Dire bonjour",
     "whatsapp": "WhatsApp",
     "meeting": "Planifier une réunion",
-    "upwork": "Upwork"
+    "upwork": "Upwork",
+    "formHint": "WhatsApp est le plus rapide pour une réponse courte. L’e-mail convient à un message plus formel.",
+    "formName": "Nom",
+    "formNamePlaceholder": "Votre nom",
+    "formReplyTo": "E-mail ou téléphone",
+    "formReplyToPlaceholder": "Pour que je puisse vous répondre",
+    "formMessage": "Message",
+    "formMessagePlaceholder": "Dites-moi brièvement ce dont vous avez besoin…",
+    "formErrorMessage": "Écrivez un court message.",
+    "sendWhatsApp": "Envoyer sur WhatsApp",
+    "sendEmail": "Envoyer par e-mail",
+    "emailSubject": "Bonjour depuis le portfolio",
+    "emailSubjectNamed": "Bonjour de {name}",
+    "call": "Appeler"
   },
   "footer": {
     "builtBy": "Réalisé par Nauman Ilyas",

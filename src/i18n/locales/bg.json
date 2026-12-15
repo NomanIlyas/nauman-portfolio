@@ -12,7 +12,9 @@
     "headline": "Правя неща, които се държат.",
     "introBefore": "Аз съм софтуерен инженер, фокусиран върху надеждни API-та, сигурни системи и продукти, на които хората могат да разчитат. В момента работя по експерименти и A/B тестове в",
     "introAfter": ".",
-    "resumeCta": "Виж CV-то ми!"
+    "resumeCta": "Виж CV-то ми!",
+    "yearsExp": "Години опит",
+    "projectsLabel": "Проекти"
   },
   "about": {
     "title": "За мен",
@@ -33,7 +35,12 @@
     "mapAlt": "Интерактивна карта на света с осветени Испания, Пакистан, Саудитска Арабия, Катар, Малайзия, Сингапур и Индонезия и данните: 10+ посетени държави и 2 изследвани континента.",
     "mapCaption": "Обичам да опознавам различни държави и култури — ето една приблизителна карта на пътя ми.",
     "mapCountriesLabel": "Посетени държави",
-    "mapContinentsLabel": "Изследвани континенти"
+    "mapContinentsLabel": "Изследвани континенти",
+    "skillsAi": "ИИ",
+    "skillsLanguages": "Езици",
+    "skillsBackend": "Бекенд и фронтенд",
+    "skillsSecurity": "Сигурност и поверителност",
+    "skillsInfra": "Инфраструктура и хардуер"
   },
   "jobs": {
     "title": "Къде съм работил",
@@ -114,7 +121,8 @@
       "gotdial": "Сайт във стил бизнес директория / обяви, изграден за клиент, обхващащ front-end оформления и функции на PHP.",
       "qaraad": "Концепция за ecommerce витрина и UI от по-ранния личен portfolio showcase.",
       "beluxury-collection": "Luxury homes, villa rentals, and concierge across The Bahamas, Turks and Caicos, and the wider Caribbean."
-    }
+    },
+    "slides": "Препоръчани слайдове"
   },
   "projects": {
     "title": "Други забележителни проекти",
@@ -129,7 +137,20 @@
     "sayHello": "Кажи здравей",
     "whatsapp": "WhatsApp",
     "meeting": "Насрочи среща",
-    "upwork": "Upwork"
+    "upwork": "Upwork",
+    "formHint": "WhatsApp е най-бързият начин за отговор. Ползвайте имейл за по-официално съобщение.",
+    "formName": "Име",
+    "formNamePlaceholder": "Вашето име",
+    "formReplyTo": "Имейл или телефон",
+    "formReplyToPlaceholder": "За да мога да ви отговоря",
+    "formMessage": "Съобщение",
+    "formMessagePlaceholder": "Накратко, от какво имате нужда…",
+    "formErrorMessage": "Моля, напишете кратко съобщение.",
+    "sendWhatsApp": "Изпрати в WhatsApp",
+    "sendEmail": "Изпрати по имейл",
+    "emailSubject": "Здравейте от портфолиото",
+    "emailSubjectNamed": "Здравейте от {name}",
+    "call": "Обаждане"
   },
   "footer": {
     "builtBy": "Направено от Nauman Ilyas",

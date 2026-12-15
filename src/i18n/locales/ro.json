@@ -12,7 +12,9 @@
     "headline": "Construiesc lucruri care rămân în picioare.",
     "introBefore": "Sunt inginer software, axat pe API-uri fiabile, sisteme sigure și produse pe care oamenii se pot baza. Acum lucrez la experimentare și teste A/B la",
     "introAfter": ".",
-    "resumeCta": "Vezi CV-ul meu!"
+    "resumeCta": "Vezi CV-ul meu!",
+    "yearsExp": "Ani de exp.",
+    "projectsLabel": "Proiecte"
   },
   "about": {
     "title": "Despre mine",
@@ -33,7 +35,12 @@
     "mapAlt": "Hartă interactivă a lumii care evidențiază Spania, Pakistan, Arabia Saudită, Qatar, Malaysia, Singapore și Indonezia, plus statisticile: 10+ țări vizitate și 2 continente explorate.",
     "mapCaption": "Îmi place să explorez țări și culturi diferite — iată o hartă aproximativă a drumurilor mele.",
     "mapCountriesLabel": "Țări vizitate",
-    "mapContinentsLabel": "Continente explorate"
+    "mapContinentsLabel": "Continente explorate",
+    "skillsAi": "IA",
+    "skillsLanguages": "Limbaje",
+    "skillsBackend": "Backend și frontend",
+    "skillsSecurity": "Securitate și confidențialitate",
+    "skillsInfra": "Infrastructură și hardware"
   },
   "jobs": {
     "title": "Unde am lucrat",
@@ -114,7 +121,8 @@
       "gotdial": "Site în stil director de afaceri / listări, construit pentru un client, acoperind layout-uri front-end și funcții pe PHP.",
       "qaraad": "Concept de vitrină ecommerce și UI din showcase-ul portfolio-ului personal anterior.",
       "beluxury-collection": "Luxury homes, villa rentals, and concierge across The Bahamas, Turks and Caicos, and the wider Caribbean."
-    }
+    },
+    "slides": "Slide-uri recomandate"
   },
   "projects": {
     "title": "Alte proiecte notabile",
@@ -129,7 +137,20 @@
     "sayHello": "Spune salut",
     "whatsapp": "WhatsApp",
     "meeting": "Programează o întâlnire",
-    "upwork": "Upwork"
+    "upwork": "Upwork",
+    "formHint": "WhatsApp e cel mai rapid pentru un răspuns scurt. Folosește emailul pentru un mesaj mai formal.",
+    "formName": "Nume",
+    "formNamePlaceholder": "Numele tău",
+    "formReplyTo": "Email sau telefon",
+    "formReplyToPlaceholder": "Ca să îți pot răspunde",
+    "formMessage": "Mesaj",
+    "formMessagePlaceholder": "Spune-mi pe scurt de ce ai nevoie…",
+    "formErrorMessage": "Scrie un mesaj scurt.",
+    "sendWhatsApp": "Trimite pe WhatsApp",
+    "sendEmail": "Trimite pe email",
+    "emailSubject": "Salut din portofoliu",
+    "emailSubjectNamed": "Salut de la {name}",
+    "call": "Sună"
   },
   "footer": {
     "builtBy": "Realizat de Nauman Ilyas",

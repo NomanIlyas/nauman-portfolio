@@ -12,7 +12,9 @@
     "headline": "Buduję rzeczy, które trzymają się kupy.",
     "introBefore": "Jestem inżynierem oprogramowania skupionym na niezawodnych API, bezpiecznych systemach i produktach, na których można polegać. Teraz pracuję nad eksperymentami i testami A/B w",
     "introAfter": ".",
-    "resumeCta": "Zobacz moje CV!"
+    "resumeCta": "Zobacz moje CV!",
+    "yearsExp": "Lata doświadczenia",
+    "projectsLabel": "Projekty"
   },
   "about": {
     "title": "O mnie",
@@ -33,7 +35,12 @@
     "mapAlt": "Interaktywna mapa świata z podświetleniem Hiszpanii, Pakistanu, Arabii Saudyjskiej, Kataru, Malezji, Singapuru i Indonezji oraz napisami: 10+ odwiedzonych krajów i 2 zbadane kontynenty.",
     "mapCaption": "Uwielbiam poznawać różne kraje i kultury — oto przybliżona mapa miejsc, w których byłem.",
     "mapCountriesLabel": "Odwiedzone kraje",
-    "mapContinentsLabel": "Zbadane kontynenty"
+    "mapContinentsLabel": "Zbadane kontynenty",
+    "skillsAi": "AI",
+    "skillsLanguages": "Języki",
+    "skillsBackend": "Backend i frontend",
+    "skillsSecurity": "Bezpieczeństwo i prywatność",
+    "skillsInfra": "Infrastruktura i sprzęt"
   },
   "jobs": {
     "title": "Gdzie pracowałem",
@@ -114,7 +121,8 @@
       "gotdial": "Strona w stylu katalogu / listingów firm, zbudowana dla klienta, obejmująca layouty front-endu i funkcje PHP.",
       "qaraad": "Koncepcja sklepu ecommerce i UI z wcześniejszego osobistego portfolio.",
       "beluxury-collection": "Luxury homes, villa rentals, and concierge across The Bahamas, Turks and Caicos, and the wider Caribbean."
-    }
+    },
+    "slides": "Wyróżnione slajdy"
   },
   "projects": {
     "title": "Inne warte uwagi projekty",
@@ -129,7 +137,20 @@
     "sayHello": "Powitaj",
     "whatsapp": "WhatsApp",
     "meeting": "Umów spotkanie",
-    "upwork": "Upwork"
+    "upwork": "Upwork",
+    "formHint": "WhatsApp jest najszybszy przy krótkiej odpowiedzi. E-mail lepiej pasuje do formalnej wiadomości.",
+    "formName": "Imię",
+    "formNamePlaceholder": "Twoje imię",
+    "formReplyTo": "E-mail lub telefon",
+    "formReplyToPlaceholder": "Żebym mógł odpisać",
+    "formMessage": "Wiadomość",
+    "formMessagePlaceholder": "Napisz krótko, czego potrzebujesz…",
+    "formErrorMessage": "Napisz krótką wiadomość.",
+    "sendWhatsApp": "Wyślij na WhatsApp",
+    "sendEmail": "Wyślij e-mailem",
+    "emailSubject": "Cześć z portfolio",
+    "emailSubjectNamed": "Cześć od {name}",
+    "call": "Zadzwoń"
   },
   "footer": {
     "builtBy": "Zrobione przez Nauman Ilyas",

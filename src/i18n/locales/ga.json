@@ -12,7 +12,9 @@
     "headline": "Tógaim rudaí a fhanann ina seasamh.",
     "introBefore": "Is innealtóir bogearraí mé, dírithe ar APIs iontaofa, córais shlán, agus táirgí ar féidir brath orthu. Faoi láthair táim ag obair ar thrialacha agus tástáil A/B ag",
     "introAfter": ".",
-    "resumeCta": "Féach ar mo CV!"
+    "resumeCta": "Féach ar mo CV!",
+    "yearsExp": "Blianta taithí",
+    "projectsLabel": "Tionscadail"
   },
   "about": {
     "title": "Fúmsa",
@@ -33,7 +35,12 @@
     "mapAlt": "Léarscáil idirghníomhach an domhain a aibhsíonn an Spáinn, an Phacastáin, an Araib Shádach, Catar, an Mhalaeisia, Singeapór agus an Indinéis, chomh maith leis na staitisticí: 10+ tír a ndearnadh cuairt orthu agus 2 mhór-roinn iniúchta.",
     "mapCaption": "Is breá liom tíortha agus cultúir éagsúla a iniúchadh — seo mapa garbh den áit ar thug sé mé.",
     "mapCountriesLabel": "Tíortha ar tugadh cuairt orthu",
-    "mapContinentsLabel": "Mór-ranna iniúchta"
+    "mapContinentsLabel": "Mór-ranna iniúchta",
+    "skillsAi": "AI",
+    "skillsLanguages": "Teangacha",
+    "skillsBackend": "Cúil agus tosach",
+    "skillsSecurity": "Slándáil agus príobháideachas",
+    "skillsInfra": "Bonneagar agus crua-earraí"
   },
   "jobs": {
     "title": "Cá raibh mé ag obair",
@@ -114,7 +121,8 @@
       "gotdial": "Suíomh i stíl eolaire gnó / liostála tógtha do sheachadadh cliant, ag clúdach leagan amach front-end agus gnéithe PHP.",
       "qaraad": "Coincheap storefront ecommerce agus UI ón showcase punainne pearsanta níos luaithe.",
       "beluxury-collection": "Luxury homes, villa rentals, and concierge across The Bahamas, Turks and Caicos, and the wider Caribbean."
-    }
+    },
+    "slides": "Sleamhnáin roghnaithe"
   },
   "projects": {
     "title": "Tionscadail shuntasacha eile",
@@ -129,7 +137,20 @@
     "sayHello": "Abair hello",
     "whatsapp": "WhatsApp",
     "meeting": "Sceideal cruinniú",
-    "upwork": "Upwork"
+    "upwork": "Upwork",
+    "formHint": "Is é WhatsApp an bealach is tapa le haghaidh freagra gairid. Úsáid ríomhphost le haghaidh nóta níos foirmiúla.",
+    "formName": "Ainm",
+    "formNamePlaceholder": "D’ainm",
+    "formReplyTo": "Ríomhphost nó fón",
+    "formReplyToPlaceholder": "Le go bhféadfainn freagra a thabhairt",
+    "formMessage": "Teachtaireacht",
+    "formMessagePlaceholder": "Inis dom go hachomair cad atá uait…",
+    "formErrorMessage": "Scríobh teachtaireacht ghearr.",
+    "sendWhatsApp": "Seol ar WhatsApp",
+    "sendEmail": "Seol le ríomhphost",
+    "emailSubject": "Dia duit ón bpunann",
+    "emailSubjectNamed": "Dia duit ó {name}",
+    "call": "Glaoigh"
   },
   "footer": {
     "builtBy": "Tógtha ag Nauman Ilyas",

@@ -12,7 +12,9 @@
     "headline": "Jeg bygger ting, der bliver stående.",
     "introBefore": "Jeg er softwareingeniør med fokus på pålidelige API’er, sikre systemer og produkter, man kan stole på. Lige nu arbejder jeg med eksperimenter og A/B-tests hos",
     "introAfter": ".",
-    "resumeCta": "Se mit CV!"
+    "resumeCta": "Se mit CV!",
+    "yearsExp": "Års erfaring",
+    "projectsLabel": "Projekter"
   },
   "about": {
     "title": "Om mig",
@@ -33,7 +35,12 @@
     "mapAlt": "Interaktivt verdenskort der fremhæver Spanien, Pakistan, Saudi-Arabien, Qatar, Malaysia, Singapore og Indonesien samt tallene: 10+ besøgte lande og 2 udforskede kontinenter.",
     "mapCaption": "Jeg elsker at udforske forskellige lande og kulturer — her er et omtrentligt kort over, hvor det har bragt mig.",
     "mapCountriesLabel": "Besøgte lande",
-    "mapContinentsLabel": "Udforskede kontinenter"
+    "mapContinentsLabel": "Udforskede kontinenter",
+    "skillsAi": "AI",
+    "skillsLanguages": "Sprog",
+    "skillsBackend": "Backend og frontend",
+    "skillsSecurity": "Sikkerhed og privatliv",
+    "skillsInfra": "Infrastruktur og hardware"
   },
   "jobs": {
     "title": "Hvor jeg har arbejdet",
@@ -114,7 +121,8 @@
       "gotdial": "Erhvervskatalog-/listingsite bygget til en kunde, med front-end-layouts og PHP-funktioner.",
       "qaraad": "Ecommerce-butikskoncept og UI fra den tidligere personlige portefølje-showcase.",
       "beluxury-collection": "Luxury homes, villa rentals, and concierge across The Bahamas, Turks and Caicos, and the wider Caribbean."
-    }
+    },
+    "slides": "Udvalgte slides"
   },
   "projects": {
     "title": "Andre bemærkelsesværdige projekter",
@@ -129,7 +137,20 @@
     "sayHello": "Sig hej",
     "whatsapp": "WhatsApp",
     "meeting": "Book et møde",
-    "upwork": "Upwork"
+    "upwork": "Upwork",
+    "formHint": "WhatsApp er hurtigst til et kort svar. Brug e-mail til en mere formel besked.",
+    "formName": "Navn",
+    "formNamePlaceholder": "Dit navn",
+    "formReplyTo": "E-mail eller telefon",
+    "formReplyToPlaceholder": "Så jeg kan svare dig",
+    "formMessage": "Besked",
+    "formMessagePlaceholder": "Fortæl kort, hvad du har brug for…",
+    "formErrorMessage": "Skriv venligst en kort besked.",
+    "sendWhatsApp": "Send på WhatsApp",
+    "sendEmail": "Send via e-mail",
+    "emailSubject": "Hej fra porteføljen",
+    "emailSubjectNamed": "Hej fra {name}",
+    "call": "Ring"
   },
   "footer": {
     "builtBy": "Bygget af Nauman Ilyas",

@@ -12,7 +12,9 @@
     "headline": "Φτιάχνω πράγματα που μένουν όρθια.",
     "introBefore": "Είμαι μηχανικός λογισμικού με έμφαση σε αξιόπιστα API, ασφαλή συστήματα και προϊόντα στα οποία μπορεί κανείς να βασιστεί. Αυτή την περίοδο δουλεύω σε πειραματισμό και A/B testing στην",
     "introAfter": ".",
-    "resumeCta": "Δες το βιογραφικό μου!"
+    "resumeCta": "Δες το βιογραφικό μου!",
+    "yearsExp": "Έτη εμπειρίας",
+    "projectsLabel": "Έργα"
   },
   "about": {
     "title": "Σχετικά με εμένα",
@@ -33,7 +35,12 @@
     "mapAlt": "Διαδραστικός παγκόσμιος χάρτης που επισημαίνει Ισπανία, Πακιστάν, Σαουδική Αραβία, Κατάρ, Μαλαισία, Σιγκαπούρη και Ινδονησία, και τα στοιχεία: 10+ χώρες που επισκέφθηκα και 2 ήπειροι που εξερεύνησα.",
     "mapCaption": "Μου αρέσει να εξερευνώ διαφορετικές χώρες και πολιτισμούς — ιδού ένας πρόχειρος χάρτης των διαδρομών μου.",
     "mapCountriesLabel": "Χώρες που επισκέφθηκα",
-    "mapContinentsLabel": "Ήπειροι που εξερεύνησα"
+    "mapContinentsLabel": "Ήπειροι που εξερεύνησα",
+    "skillsAi": "ΤΝ",
+    "skillsLanguages": "Γλώσσες",
+    "skillsBackend": "Backend και frontend",
+    "skillsSecurity": "Ασφάλεια και απόρρητο",
+    "skillsInfra": "Υποδομή και υλικό"
   },
   "jobs": {
     "title": "Πού έχω δουλέψει",
@@ -114,7 +121,8 @@
       "gotdial": "Ιστότοπος τύπου καταλόγου / καταχώρισης επιχειρήσεων για πελάτη, που καλύπτει layouts front-end και δυνατότητες με PHP.",
       "qaraad": "Έννοια ecommerce καταστήματος και UI από την προηγούμενη προσωπική παρουσίαση portfolio.",
       "beluxury-collection": "Luxury homes, villa rentals, and concierge across The Bahamas, Turks and Caicos, and the wider Caribbean."
-    }
+    },
+    "slides": "Προτεινόμενες διαφάνειες"
   },
   "projects": {
     "title": "Άλλα αξιόλογα έργα",
@@ -129,7 +137,20 @@
     "sayHello": "Πες γεια",
     "whatsapp": "WhatsApp",
     "meeting": "Κλείσε συνάντηση",
-    "upwork": "Upwork"
+    "upwork": "Upwork",
+    "formHint": "Το WhatsApp είναι το ταχύτερο για μια σύντομη απάντηση. Το email ταιριάζει σε πιο επίσημο μήνυμα.",
+    "formName": "Όνομα",
+    "formNamePlaceholder": "Το όνομά σας",
+    "formReplyTo": "Email ή τηλέφωνο",
+    "formReplyToPlaceholder": "Για να μπορέσω να απαντήσω",
+    "formMessage": "Μήνυμα",
+    "formMessagePlaceholder": "Πείτε μου σύντομα τι χρειάζεστε…",
+    "formErrorMessage": "Γράψτε ένα σύντομο μήνυμα.",
+    "sendWhatsApp": "Αποστολή στο WhatsApp",
+    "sendEmail": "Αποστολή με email",
+    "emailSubject": "Γεια από το portfolio",
+    "emailSubjectNamed": "Γεια από {name}",
+    "call": "Κλήση"
   },
   "footer": {
     "builtBy": "Φτιαγμένο από τον Nauman Ilyas",

@@ -12,7 +12,9 @@
     "headline": "Construo coisas que se mantêm de pé.",
     "introBefore": "Sou engenheiro de software focado em APIs fiáveis, sistemas seguros e produtos em que as pessoas podem confiar. Neste momento trabalho em experimentação e testes A/B na",
     "introAfter": ".",
-    "resumeCta": "Vê o meu currículo!"
+    "resumeCta": "Vê o meu currículo!",
+    "yearsExp": "Anos de exp.",
+    "projectsLabel": "Projetos"
   },
   "about": {
     "title": "Sobre mim",
@@ -33,7 +35,12 @@
     "mapAlt": "Mapa-múndi interativo que destaca Espanha, Paquistão, Arábia Saudita, Catar, Malásia, Singapura e Indonésia, e as estatísticas: 10+ países visitados e 2 continentes explorados.",
     "mapCaption": "Adoro explorar países e culturas diferentes — aqui fica um mapa aproximado de onde isso me levou.",
     "mapCountriesLabel": "Países visitados",
-    "mapContinentsLabel": "Continentes explorados"
+    "mapContinentsLabel": "Continentes explorados",
+    "skillsAi": "IA",
+    "skillsLanguages": "Linguagens",
+    "skillsBackend": "Backend e frontend",
+    "skillsSecurity": "Segurança e privacidade",
+    "skillsInfra": "Infraestrutura e hardware"
   },
   "jobs": {
     "title": "Onde trabalhei",
@@ -114,7 +121,8 @@
       "gotdial": "Site tipo diretório / listagens de negócios, construído para um cliente, abrangendo layouts de front-end e funções PHP.",
       "qaraad": "Conceito de loja ecommerce e UI do showcase do portefólio pessoal anterior.",
       "beluxury-collection": "Luxury homes, villa rentals, and concierge across The Bahamas, Turks and Caicos, and the wider Caribbean."
-    }
+    },
+    "slides": "Slides em destaque"
   },
   "projects": {
     "title": "Outros projetos notáveis",
@@ -129,7 +137,20 @@
     "sayHello": "Diz olá",
     "whatsapp": "WhatsApp",
     "meeting": "Marcar uma reunião",
-    "upwork": "Upwork"
+    "upwork": "Upwork",
+    "formHint": "O WhatsApp é o mais rápido para uma resposta curta. Use o e-mail para uma nota mais formal.",
+    "formName": "Nome",
+    "formNamePlaceholder": "O seu nome",
+    "formReplyTo": "E-mail ou telefone",
+    "formReplyToPlaceholder": "Para eu poder responder",
+    "formMessage": "Mensagem",
+    "formMessagePlaceholder": "Diga brevemente do que precisa…",
+    "formErrorMessage": "Escreva uma mensagem curta.",
+    "sendWhatsApp": "Enviar no WhatsApp",
+    "sendEmail": "Enviar por e-mail",
+    "emailSubject": "Olá a partir do portfólio",
+    "emailSubjectNamed": "Olá de {name}",
+    "call": "Ligar"
   },
   "footer": {
     "builtBy": "Feito por Nauman Ilyas",

@@ -46,16 +46,20 @@ const StyledCredit = styled.div`
   align-items: center;
   justify-content: center;
   gap: 22px;
+  width: 100%;
+  max-width: 100%;
   color: var(--light-slate);
   font-family: var(--font-mono);
   font-size: var(--fz-xxs);
-  line-height: 1;
-  white-space: nowrap;
+  line-height: 1.4;
 
   .credits {
     display: flex;
     align-items: center;
-    gap: 28px;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px 28px;
+    min-width: 0;
   }
 
   a,
@@ -65,22 +69,19 @@ const StyledCredit = styled.div`
 
   .rail {
     display: block;
-    width: 90px;
+    flex: 1 1 24px;
+    width: auto;
+    min-width: 16px;
+    max-width: 90px;
     height: 1px;
-    flex: 0 0 auto;
     background-color: var(--light-slate);
   }
 
   @media (max-width: 480px) {
-    gap: 14px;
-    font-size: 10px;
+    gap: 12px;
 
     .credits {
-      gap: 12px;
-    }
-
-    .rail {
-      width: 36px;
+      gap: 2px 14px;
     }
   }
 `;

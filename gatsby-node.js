@@ -144,3 +144,10 @@ exports.onCreateWebpackConfig = ({ stage, loaders, actions }) => {
     },
   });
 };
+
+// url.resolve(siteUrl, 'sitemap.xml') turns https://github.com/hassaantahir0
+// into Host: https://github.com. Overwrite that file so crawlers are not sent there.
+exports.onPostBuild = () => {
+  const fs = require('fs');
+  fs.writeFileSync(path.join(__dirname, 'public', 'robots.txt'), 'User-agent: *\nAllow: /\n');
+};

@@ -12,7 +12,9 @@
     "headline": "Staviam veci, ktoré stoja.",
     "introBefore": "Som softvérový inžinier zameraný na spoľahlivé API, bezpečné systémy a produkty, na ktoré sa dá spoľahnúť. Teraz pracujem na experimentoch a A/B testoch v",
     "introAfter": ".",
-    "resumeCta": "Pozrite si môj životopis!"
+    "resumeCta": "Pozrite si môj životopis!",
+    "yearsExp": "Roky skúseností",
+    "projectsLabel": "Projekty"
   },
   "about": {
     "title": "O mne",
@@ -33,7 +35,12 @@
     "mapAlt": "Interaktívna mapa sveta so zvýraznením Španielska, Pakistanu, Saudskej Arábie, Kataru, Malajzie, Singapuru a Indonézie a údajmi: 10+ navštívených krajín a 2 preskúmané kontinenty.",
     "mapCaption": "Rád spoznávam rôzne krajiny a kultúry — tu je hrubá mapa toho, kam ma to zaviedlo.",
     "mapCountriesLabel": "Navštívené krajiny",
-    "mapContinentsLabel": "Preskúmané kontinenty"
+    "mapContinentsLabel": "Preskúmané kontinenty",
+    "skillsAi": "AI",
+    "skillsLanguages": "Jazyky",
+    "skillsBackend": "Backend a frontend",
+    "skillsSecurity": "Bezpečnosť a súkromie",
+    "skillsInfra": "Infraštruktúra a hardvér"
   },
   "jobs": {
     "title": "Kde som pracoval",
@@ -114,7 +121,8 @@
       "gotdial": "Web v štýle firemného adresára / inzerátov, postavený pre klienta, pokrývajúci front-end rozloženia a funkcie na PHP.",
       "qaraad": "Koncept ecommerce výkladu a UI zo skoršej osobnej portfolio ukážky.",
       "beluxury-collection": "Luxury homes, villa rentals, and concierge across The Bahamas, Turks and Caicos, and the wider Caribbean."
-    }
+    },
+    "slides": "Odporúčané snímky"
   },
   "projects": {
     "title": "Ďalšie pozoruhodné projekty",
@@ -129,7 +137,20 @@
     "sayHello": "Povedať ahoj",
     "whatsapp": "WhatsApp",
     "meeting": "Naplánovať stretnutie",
-    "upwork": "Upwork"
+    "upwork": "Upwork",
+    "formHint": "WhatsApp je najrýchlejší na krátku odpoveď. Na formálnejšiu správu použi e-mail.",
+    "formName": "Meno",
+    "formNamePlaceholder": "Tvoje meno",
+    "formReplyTo": "E-mail alebo telefón",
+    "formReplyToPlaceholder": "Aby som mohol odpovedať",
+    "formMessage": "Správa",
+    "formMessagePlaceholder": "Napíš stručne, čo potrebuješ…",
+    "formErrorMessage": "Napíš krátku správu.",
+    "sendWhatsApp": "Poslať cez WhatsApp",
+    "sendEmail": "Poslať e-mailom",
+    "emailSubject": "Ahoj z portfólia",
+    "emailSubjectNamed": "Ahoj od {name}",
+    "call": "Zavolať"
   },
   "footer": {
     "builtBy": "Vytvoril Nauman Ilyas",

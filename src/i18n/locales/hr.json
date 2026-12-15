@@ -12,7 +12,9 @@
     "headline": "Gradim stvari koje ostaju uspravne.",
     "introBefore": "Softverski sam inženjer usmjeren na pouzdane API-je, sigurne sustave i proizvode na koje se može računati. Trenutačno radim na eksperimentima i A/B testovima u",
     "introAfter": ".",
-    "resumeCta": "Pogledaj moj životopis!"
+    "resumeCta": "Pogledaj moj životopis!",
+    "yearsExp": "Godine iskustva",
+    "projectsLabel": "Projekti"
   },
   "about": {
     "title": "O meni",
@@ -33,7 +35,12 @@
     "mapAlt": "Interaktivna karta svijeta s istaknutim Španjolskom, Pakistanom, Saudijskom Arabijom, Katarom, Malezijom, Singapurom i Indonezijom te brojkama: 10+ posjećenih zemalja i 2 istražena kontinenta.",
     "mapCaption": "Volim istraživati različite zemlje i kulture — evo grube karte gdje me to odvelo.",
     "mapCountriesLabel": "Posjećene zemlje",
-    "mapContinentsLabel": "Istraženi kontinenti"
+    "mapContinentsLabel": "Istraženi kontinenti",
+    "skillsAi": "AI",
+    "skillsLanguages": "Jezici",
+    "skillsBackend": "Backend i frontend",
+    "skillsSecurity": "Sigurnost i privatnost",
+    "skillsInfra": "Infrastruktura i hardver"
   },
   "jobs": {
     "title": "Gdje sam radio",
@@ -114,7 +121,8 @@
       "gotdial": "Stranica u stilu poslovnog imenika / oglasa, izgrađena za klijenta, pokrivajući front-end rasporede i PHP značajke.",
       "qaraad": "Koncept ecommerce izloga i UI iz ranijeg osobnog portfolio showcasea.",
       "beluxury-collection": "Luxury homes, villa rentals, and concierge across The Bahamas, Turks and Caicos, and the wider Caribbean."
-    }
+    },
+    "slides": "Istaknuti slajdovi"
   },
   "projects": {
     "title": "Ostali vrijedni projekti",
@@ -129,7 +137,20 @@
     "sayHello": "Reci bok",
     "whatsapp": "WhatsApp",
     "meeting": "Zakaži sastanak",
-    "upwork": "Upwork"
+    "upwork": "Upwork",
+    "formHint": "WhatsApp je najbrži za kratak odgovor. E-mail koristite za formalniju poruku.",
+    "formName": "Ime",
+    "formNamePlaceholder": "Vaše ime",
+    "formReplyTo": "E-mail ili telefon",
+    "formReplyToPlaceholder": "Da vam mogu odgovoriti",
+    "formMessage": "Poruka",
+    "formMessagePlaceholder": "Ukratko recite što trebate…",
+    "formErrorMessage": "Napišite kratku poruku.",
+    "sendWhatsApp": "Pošalji na WhatsApp",
+    "sendEmail": "Pošalji e-mailom",
+    "emailSubject": "Pozdrav s portfelja",
+    "emailSubjectNamed": "Pozdrav od {name}",
+    "call": "Nazovi"
   },
   "footer": {
     "builtBy": "Napravio Nauman Ilyas",

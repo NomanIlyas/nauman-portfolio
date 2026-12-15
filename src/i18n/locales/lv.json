@@ -12,7 +12,9 @@
     "headline": "Būvēju lietas, kas paliek stāvus.",
     "introBefore": "Esmu programmatūras inženieris, kas koncentrējas uz uzticamiem API, drošām sistēmām un produktiem, uz kuriem var paļauties. Tagad strādāju pie eksperimentiem un A/B testiem uzņēmumā",
     "introAfter": ".",
-    "resumeCta": "Apskati manu CV!"
+    "resumeCta": "Apskati manu CV!",
+    "yearsExp": "Gadu pieredze",
+    "projectsLabel": "Projekti"
   },
   "about": {
     "title": "Par mani",
@@ -33,7 +35,12 @@
     "mapAlt": "Interaktīva pasaules karte, kas izceļ Spāniju, Pakistānu, Saūda Arābiju, Kataru, Malaiziju, Singapūru un Indonēziju, plus skaitļi: 10+ apmeklētas valstis un 2 izpētīti kontinenti.",
     "mapCaption": "Man patīk iepazīt dažādas valstis un kultūras — šeit ir aptuvena karte, kur tas mani aizvedis.",
     "mapCountriesLabel": "Apmeklētās valstis",
-    "mapContinentsLabel": "Izpētītie kontinenti"
+    "mapContinentsLabel": "Izpētītie kontinenti",
+    "skillsAi": "MI",
+    "skillsLanguages": "Valodas",
+    "skillsBackend": "Backend un frontend",
+    "skillsSecurity": "Drošība un privātums",
+    "skillsInfra": "Infrastruktūra un aparatūra"
   },
   "jobs": {
     "title": "Kur esmu strādājis",
@@ -114,7 +121,8 @@
       "gotdial": "Uzņēmumu kataloga / sludinājumu stila vietne, veidota klientam, aptverot front-end izkārtojumus un PHP funkcijas.",
       "qaraad": "Ecommerce vitrīnas koncepcija un UI no agrākā personīgā portfolio showcase.",
       "beluxury-collection": "Luxury homes, villa rentals, and concierge across The Bahamas, Turks and Caicos, and the wider Caribbean."
-    }
+    },
+    "slides": "Izceltie slaidi"
   },
   "projects": {
     "title": "Citi ievērības cienīgi projekti",
@@ -129,7 +137,20 @@
     "sayHello": "Sasveicinies",
     "whatsapp": "WhatsApp",
     "meeting": "Ieplānot tikšanos",
-    "upwork": "Upwork"
+    "upwork": "Upwork",
+    "formHint": "WhatsApp ir ātrākais īsai atbildei. Oficiālākai ziņai izmanto e-pastu.",
+    "formName": "Vārds",
+    "formNamePlaceholder": "Tavs vārds",
+    "formReplyTo": "E-pasts vai tālrunis",
+    "formReplyToPlaceholder": "Lai varu atbildēt",
+    "formMessage": "Ziņa",
+    "formMessagePlaceholder": "Īsi pastāsti, kas vajadzīgs…",
+    "formErrorMessage": "Lūdzu, uzraksti īsu ziņu.",
+    "sendWhatsApp": "Sūtīt WhatsApp",
+    "sendEmail": "Sūtīt e-pastā",
+    "emailSubject": "Sveiki no portfolio",
+    "emailSubjectNamed": "Sveiki no {name}",
+    "call": "Zvanīt"
   },
   "footer": {
     "builtBy": "Izveidoja Nauman Ilyas",

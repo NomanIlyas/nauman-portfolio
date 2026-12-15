@@ -12,7 +12,9 @@
     "headline": "Statau dalykus, kurie išlieka.",
     "introBefore": "Esu programinės įrangos inžinierius, sutelkęs dėmesį į patikimus API, saugias sistemas ir produktus, kuriais galima pasikliauti. Dabar dirbu su eksperimentais ir A/B testais įmonėje",
     "introAfter": ".",
-    "resumeCta": "Pažiūrėk mano CV!"
+    "resumeCta": "Pažiūrėk mano CV!",
+    "yearsExp": "Metų patirtis",
+    "projectsLabel": "Projektai"
   },
   "about": {
     "title": "Apie mane",
@@ -33,7 +35,12 @@
     "mapAlt": "Interaktyvus pasaulio žemėlapis, išryškinantis Ispaniją, Pakistaną, Saudo Arabiją, Katarą, Malaiziją, Singapūrą ir Indoneziją bei skaičiais: 10+ aplankytų šalių ir 2 tyrinėti žemynai.",
     "mapCaption": "Man patinka pažinti skirtingas šalis ir kultūras — štai apytikslis žemėlapis, kur tai mane nuvedė.",
     "mapCountriesLabel": "Aplankytos šalys",
-    "mapContinentsLabel": "Tyrinėti žemynai"
+    "mapContinentsLabel": "Tyrinėti žemynai",
+    "skillsAi": "DI",
+    "skillsLanguages": "Kalbos",
+    "skillsBackend": "Backend ir frontend",
+    "skillsSecurity": "Saugumas ir privatumas",
+    "skillsInfra": "Infrastruktūra ir įranga"
   },
   "jobs": {
     "title": "Kur dirbau",
@@ -114,7 +121,8 @@
       "gotdial": "Verslo katalogo / skelbimų stiliaus svetainė, sukurta klientui, apimanti front-end išdėstymus ir PHP funkcijas.",
       "qaraad": "Ecommerce vitrinos koncepcija ir UI iš ankstesnio asmeninio portfolio showcase.",
       "beluxury-collection": "Luxury homes, villa rentals, and concierge across The Bahamas, Turks and Caicos, and the wider Caribbean."
-    }
+    },
+    "slides": "Išskirtinės skaidrės"
   },
   "projects": {
     "title": "Kiti verti dėmesio projektai",
@@ -129,7 +137,20 @@
     "sayHello": "Sakyk labas",
     "whatsapp": "WhatsApp",
     "meeting": "Suplanuoti susitikimą",
-    "upwork": "Upwork"
+    "upwork": "Upwork",
+    "formHint": "WhatsApp greičiausias trumpam atsakymui. Oficialesnei žinutei naudok el. paštą.",
+    "formName": "Vardas",
+    "formNamePlaceholder": "Jūsų vardas",
+    "formReplyTo": "El. paštas arba telefonas",
+    "formReplyToPlaceholder": "Kad galėčiau atsakyti",
+    "formMessage": "Žinutė",
+    "formMessagePlaceholder": "Trumpai parašykite, ko reikia…",
+    "formErrorMessage": "Parašykite trumpą žinutę.",
+    "sendWhatsApp": "Siųsti per WhatsApp",
+    "sendEmail": "Siųsti el. paštu",
+    "emailSubject": "Sveiki iš portfolio",
+    "emailSubjectNamed": "Sveiki, {name}",
+    "call": "Skambinti"
   },
   "footer": {
     "builtBy": "Sukūrė Nauman Ilyas",

@@ -12,7 +12,9 @@
     "headline": "Ich baue Dinge, die stehen bleiben.",
     "introBefore": "Ich bin Softwareingenieur und konzentriere mich auf zuverlässige APIs, sichere Systeme und Produkte, auf die man sich verlassen kann. Zurzeit arbeite ich an Experimenten und A/B-Tests bei",
     "introAfter": ".",
-    "resumeCta": "Schau dir meinen Lebenslauf an!"
+    "resumeCta": "Schau dir meinen Lebenslauf an!",
+    "yearsExp": "Jahre Erfahrung",
+    "projectsLabel": "Projekte"
   },
   "about": {
     "title": "Über mich",
@@ -33,7 +35,12 @@
     "mapAlt": "Interaktive Weltkarte mit Hervorhebung von Spanien, Pakistan, Saudi-Arabien, Katar, Malaysia, Singapur und Indonesien sowie den Angaben: 10+ besuchte Länder und 2 erkundete Kontinente.",
     "mapCaption": "Ich liebe es, verschiedene Länder und Kulturen zu entdecken — hier eine grobe Karte, wohin mich das geführt hat.",
     "mapCountriesLabel": "Besuchte Länder",
-    "mapContinentsLabel": "Erkunderte Kontinente"
+    "mapContinentsLabel": "Erkunderte Kontinente",
+    "skillsAi": "KI",
+    "skillsLanguages": "Sprachen",
+    "skillsBackend": "Backend und Frontend",
+    "skillsSecurity": "Sicherheit und Datenschutz",
+    "skillsInfra": "Infrastruktur und Hardware"
   },
   "jobs": {
     "title": "Wo ich gearbeitet habe",
@@ -114,7 +121,8 @@
       "gotdial": "Business-Directory-/Listing-Site für einen Kunden, mit Front-End-Layouts und PHP-gestützten Funktionen.",
       "qaraad": "Ecommerce-Storefront-Konzept und UI aus dem früheren persönlichen Portfolio-Showcase.",
       "beluxury-collection": "Luxury homes, villa rentals, and concierge across The Bahamas, Turks and Caicos, and the wider Caribbean."
-    }
+    },
+    "slides": "Ausgewählte Folien"
   },
   "projects": {
     "title": "Weitere erwähnenswerte Projekte",
@@ -129,7 +137,20 @@
     "sayHello": "Sag Hallo",
     "whatsapp": "WhatsApp",
     "meeting": "Meeting planen",
-    "upwork": "Upwork"
+    "upwork": "Upwork",
+    "formHint": "WhatsApp ist am schnellsten für eine kurze Antwort. E-Mail eignet sich für eine formellere Nachricht.",
+    "formName": "Name",
+    "formNamePlaceholder": "Ihr Name",
+    "formReplyTo": "E-Mail oder Telefon",
+    "formReplyToPlaceholder": "Damit ich antworten kann",
+    "formMessage": "Nachricht",
+    "formMessagePlaceholder": "Schreiben Sie kurz, was Sie brauchen…",
+    "formErrorMessage": "Bitte schreiben Sie eine kurze Nachricht.",
+    "sendWhatsApp": "Per WhatsApp senden",
+    "sendEmail": "Per E-Mail senden",
+    "emailSubject": "Hallo aus dem Portfolio",
+    "emailSubjectNamed": "Hallo von {name}",
+    "call": "Anrufen"
   },
   "footer": {
     "builtBy": "Umgesetzt von Nauman Ilyas",

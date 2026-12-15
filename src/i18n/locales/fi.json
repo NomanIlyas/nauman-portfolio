@@ -12,7 +12,9 @@
     "headline": "Rakennan asioita, jotka pysyvät pystyssä.",
     "introBefore": "Olen ohjelmistosuunnittelija, joka keskittyy luotettaviin API-rajapintoihin, turvallisiin järjestelmiin ja tuotteisiin, joihin voi luottaa. Nyt teen kokeilua ja A/B-testausta yrityksessä",
     "introAfter": ".",
-    "resumeCta": "Katso CV:ni!"
+    "resumeCta": "Katso CV:ni!",
+    "yearsExp": "Vuotta kokemusta",
+    "projectsLabel": "Projektit"
   },
   "about": {
     "title": "Tietoa minusta",
@@ -33,7 +35,12 @@
     "mapAlt": "Interaktiivinen maailmankartta, joka korostaa Espanjaa, Pakistania, Saudi-Arabiaa, Qataria, Malesiaa, Singaporea ja Indonesiaa sekä luvuilla: 10+ vierailtua maata ja 2 tutkittua maanosaa.",
     "mapCaption": "Rakastan eri maiden ja kulttuurien tutkimista — tässä karkea kartta siitä, minne se on vienyt minut.",
     "mapCountriesLabel": "Vierailut maat",
-    "mapContinentsLabel": "Tutkitut maanosat"
+    "mapContinentsLabel": "Tutkitut maanosat",
+    "skillsAi": "AI",
+    "skillsLanguages": "Kielet",
+    "skillsBackend": "Backend ja frontend",
+    "skillsSecurity": "Tietoturva ja yksityisyys",
+    "skillsInfra": "Infrastruktuuri ja laitteisto"
   },
   "jobs": {
     "title": "Missä olen työskennellyt",
@@ -114,7 +121,8 @@
       "gotdial": "Yrityshakemisto- / ilmoitustyylinen sivusto asiakastoimitukseen, kattaen front-end-asettelut ja PHP-pohjaiset ominaisuudet.",
       "qaraad": "Ecommerce-myymäläkonsepti ja UI aiemmasta henkilökohtaisesta portfolio-showcase’sta.",
       "beluxury-collection": "Luxury homes, villa rentals, and concierge across The Bahamas, Turks and Caicos, and the wider Caribbean."
-    }
+    },
+    "slides": "Nostetut diat"
   },
   "projects": {
     "title": "Muita huomionarvoisia projekteja",
@@ -129,7 +137,20 @@
     "sayHello": "Moikkaa",
     "whatsapp": "WhatsApp",
     "meeting": "Varaa tapaaminen",
-    "upwork": "Upwork"
+    "upwork": "Upwork",
+    "formHint": "WhatsApp on nopein lyhyeen vastaukseen. Käytä sähköpostia virallisempaan viestiin.",
+    "formName": "Nimi",
+    "formNamePlaceholder": "Nimesi",
+    "formReplyTo": "Sähköposti tai puhelin",
+    "formReplyToPlaceholder": "Jotta voin vastata sinulle",
+    "formMessage": "Viesti",
+    "formMessagePlaceholder": "Kerro lyhyesti, mitä tarvitset…",
+    "formErrorMessage": "Kirjoita lyhyt viesti.",
+    "sendWhatsApp": "Lähetä WhatsAppissa",
+    "sendEmail": "Lähetä sähköpostilla",
+    "emailSubject": "Hei portfoliosta",
+    "emailSubjectNamed": "Hei, täällä {name}",
+    "call": "Soita"
   },
   "footer": {
     "builtBy": "Toteuttanut Nauman Ilyas",

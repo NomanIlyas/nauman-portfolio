@@ -12,7 +12,9 @@
     "headline": "Ehitan asju, mis püsivad püsti.",
     "introBefore": "Olen tarkvarainsener, kes keskendub usaldusväärsetele API-dele, turvalistele süsteemidele ja toodetele, millele saab loota. Praegu töötan eksperimentide ja A/B testidega ettevõttes",
     "introAfter": ".",
-    "resumeCta": "Vaata mu CV-d!"
+    "resumeCta": "Vaata mu CV-d!",
+    "yearsExp": "Aastat kogemust",
+    "projectsLabel": "Projektid"
   },
   "about": {
     "title": "Minust",
@@ -33,7 +35,12 @@
     "mapAlt": "Interaktiivne maailmakaart, mis tõstab esile Hispaania, Pakistani, Saudi Araabia, Katari, Malaisia, Singapuri ja Indoneesia ning numbritega: 10+ külastatud riiki ja 2 uuritud mandrit.",
     "mapCaption": "Mulle meeldib avastada erinevaid riike ja kultuure — siin on umbkaudne kaart, kuhu see mind on viinud.",
     "mapCountriesLabel": "Külastatud riigid",
-    "mapContinentsLabel": "Uuritud mandrid"
+    "mapContinentsLabel": "Uuritud mandrid",
+    "skillsAi": "AI",
+    "skillsLanguages": "Keeled",
+    "skillsBackend": "Backend ja frontend",
+    "skillsSecurity": "Turvalisus ja privaatsus",
+    "skillsInfra": "Taristu ja riistvara"
   },
   "jobs": {
     "title": "Kus olen töötanud",
@@ -114,7 +121,8 @@
       "gotdial": "Ärikataloogi / kuulutuste stiilis sait kliendile, hõlmates front-end paigutusi ja PHP-põhiseid funktsioone.",
       "qaraad": "Ecommerce vitriini kontseptsioon ja UI varasemast isiklikust portfoolio showcase’ist.",
       "beluxury-collection": "Luxury homes, villa rentals, and concierge across The Bahamas, Turks and Caicos, and the wider Caribbean."
-    }
+    },
+    "slides": "Esiletõstetud slaidid"
   },
   "projects": {
     "title": "Muud märkimisväärsed projektid",
@@ -129,7 +137,20 @@
     "sayHello": "Ütle tere",
     "whatsapp": "WhatsApp",
     "meeting": "Broneeri kohtumine",
-    "upwork": "Upwork"
+    "upwork": "Upwork",
+    "formHint": "WhatsApp on kiireim lühivastuseks. Ametlikuma sõnumi jaoks kasuta e-posti.",
+    "formName": "Nimi",
+    "formNamePlaceholder": "Sinu nimi",
+    "formReplyTo": "E-post või telefon",
+    "formReplyToPlaceholder": "Et saaksin vastata",
+    "formMessage": "Sõnum",
+    "formMessagePlaceholder": "Kirjuta lühidalt, mida vajad…",
+    "formErrorMessage": "Palun kirjuta lühike sõnum.",
+    "sendWhatsApp": "Saada WhatsAppis",
+    "sendEmail": "Saada e-kirjaga",
+    "emailSubject": "Tere portfooliost",
+    "emailSubjectNamed": "Tere kasutajalt {name}",
+    "call": "Helista"
   },
   "footer": {
     "builtBy": "Tegija: Nauman Ilyas",

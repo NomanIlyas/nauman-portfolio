@@ -12,7 +12,9 @@
     "headline": "Olyan dolgokat építek, amelyek talpon maradnak.",
     "introBefore": "Szoftvermérnök vagyok, megbízható API-kra, biztonságos rendszerekre és olyan termékekre fókuszálok, amelyekre számítani lehet. Most kísérletezéssel és A/B teszteléssel foglalkozom itt:",
     "introAfter": ".",
-    "resumeCta": "Nézd meg az önéletrajzom!"
+    "resumeCta": "Nézd meg az önéletrajzom!",
+    "yearsExp": "Év tapasztalat",
+    "projectsLabel": "Projektek"
   },
   "about": {
     "title": "Rólam",
@@ -33,7 +35,12 @@
     "mapAlt": "Interaktív világtérkép Spanyolország, Pakisztán, Szaúd-Arábia, Katar, Malajzia, Szingapúr és Indonézia kiemelésével, valamint a számokkal: 10+ meglátogatott ország és 2 felfedezett kontinens.",
     "mapCaption": "Szeretek különböző országokat és kultúrákat felfedezni — itt egy durva térkép arról, hova vezetett ez.",
     "mapCountriesLabel": "Meglátogatott országok",
-    "mapContinentsLabel": "Felfedezett kontinensek"
+    "mapContinentsLabel": "Felfedezett kontinensek",
+    "skillsAi": "MI",
+    "skillsLanguages": "Nyelvek",
+    "skillsBackend": "Backend és frontend",
+    "skillsSecurity": "Biztonság és adatvédelem",
+    "skillsInfra": "Infrastruktúra és hardver"
   },
   "jobs": {
     "title": "Hol dolgoztam",
@@ -114,7 +121,8 @@
       "gotdial": "Üzleti címtár / listázás stílusú oldal ügyfélszállításhoz, front-end elrendezésekkel és PHP-alapú funkciókkal.",
       "qaraad": "Ecommerce kirakatkoncepció és UI a korábbi személyes portfólió-bemutatóból.",
       "beluxury-collection": "Luxury homes, villa rentals, and concierge across The Bahamas, Turks and Caicos, and the wider Caribbean."
-    }
+    },
+    "slides": "Kiemelt diák"
   },
   "projects": {
     "title": "Egyéb említésre méltó projektek",
@@ -129,7 +137,20 @@
     "sayHello": "Mondj hellót",
     "whatsapp": "WhatsApp",
     "meeting": "Időpont egyeztetése",
-    "upwork": "Upwork"
+    "upwork": "Upwork",
+    "formHint": "A WhatsApp a leggyorsabb egy rövid válaszhoz. Formálisabb üzenethez az e-mailt használd.",
+    "formName": "Név",
+    "formNamePlaceholder": "A neved",
+    "formReplyTo": "E-mail vagy telefon",
+    "formReplyToPlaceholder": "Hogy vissza tudjak írni",
+    "formMessage": "Üzenet",
+    "formMessagePlaceholder": "Írd le röviden, mire van szükséged…",
+    "formErrorMessage": "Írj egy rövid üzenetet.",
+    "sendWhatsApp": "Küldés WhatsAppon",
+    "sendEmail": "Küldés e-mailben",
+    "emailSubject": "Helló a portfólióból",
+    "emailSubjectNamed": "Helló, {name}",
+    "call": "Hívás"
   },
   "footer": {
     "builtBy": "Készítette: Nauman Ilyas",

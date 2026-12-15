@@ -12,7 +12,9 @@
     "headline": "Nibni affarijiet li jibqgħu wieqfa.",
     "introBefore": "Jien inġinier tas-softwer iffukat fuq APIs affidabbli, sistemi siguri, u prodotti li n-nies jistgħu jiddependu fuqhom. Bħalissa qed naħdem fuq esperimentazzjoni u testijiet A/B għand",
     "introAfter": ".",
-    "resumeCta": "Ara l-CV tiegħi!"
+    "resumeCta": "Ara l-CV tiegħi!",
+    "yearsExp": "Snin esperjenza",
+    "projectsLabel": "Proġetti"
   },
   "about": {
     "title": "Dwarija",
@@ -33,7 +35,12 @@
     "mapAlt": "Mappa interattiva tad-dinja li tenfasizza Spanja, il-Pakistan, l-Arabja Sawdija, il-Qatar, il-Malasja, Singapor u l-Indoneżja, u ċ-ċifri: 10+ pajjiżi miżjura u 2 kontinenti esplorati.",
     "mapCaption": "Inħobb nesplora pajjiżi u kulturi differenti — hawn mappa approssimattiva ta’ fejn ħadni dan.",
     "mapCountriesLabel": "Pajjiżi miżjura",
-    "mapContinentsLabel": "Kontinenti esplorati"
+    "mapContinentsLabel": "Kontinenti esplorati",
+    "skillsAi": "AI",
+    "skillsLanguages": "Lingwi",
+    "skillsBackend": "Backend u frontend",
+    "skillsSecurity": "Sigurtà u privatezza",
+    "skillsInfra": "Infrastruttura u ħardwer"
   },
   "jobs": {
     "title": "Fejn ħdimt",
@@ -114,7 +121,8 @@
       "gotdial": "Sit stil direttorju tan-negozju / listing mibni għall-klijent, li jkopri layouts tal-front-end u karatteristiċi PHP.",
       "qaraad": "Kunċett ta’ ħanut ecommerce u UI mill-showcase tal-portfolio personali aktar kmieni.",
       "beluxury-collection": "Luxury homes, villa rentals, and concierge across The Bahamas, Turks and Caicos, and the wider Caribbean."
-    }
+    },
+    "slides": "Slajds ewlenin"
   },
   "projects": {
     "title": "Proġetti oħra notevoli",
@@ -129,7 +137,20 @@
     "sayHello": "Għid hello",
     "whatsapp": "WhatsApp",
     "meeting": "Iskeda laqgħa",
-    "upwork": "Upwork"
+    "upwork": "Upwork",
+    "formHint": "WhatsApp huwa l-aktar mgħaġġel għal risposta qasira. Uża l-email għal messaġġ aktar formali.",
+    "formName": "Isem",
+    "formNamePlaceholder": "Ismek",
+    "formReplyTo": "Email jew telefon",
+    "formReplyToPlaceholder": "Biex nista’ nwieġeb",
+    "formMessage": "Messaġġ",
+    "formMessagePlaceholder": "Għidli fil-qosor x’tieħu…",
+    "formErrorMessage": "Ikteb messaġġ qasir.",
+    "sendWhatsApp": "Ibgħat fuq WhatsApp",
+    "sendEmail": "Ibgħat bl-email",
+    "emailSubject": "Bonġu mill-portfolio",
+    "emailSubjectNamed": "Bonġu minn {name}",
+    "call": "Ċempel"
   },
   "footer": {
     "builtBy": "Mibni minn Nauman Ilyas",
