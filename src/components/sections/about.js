@@ -38,17 +38,15 @@ const StyledAboutSection = styled.section`
   }
 
   .skills-categories {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(140px, 1fr));
-    gap: 18px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 28px 64px;
+  }
 
-    @media (min-width: 700px) {
-      grid-template-columns: repeat(3, minmax(140px, 1fr));
-    }
-
-    @media (min-width: 1000px) {
-      grid-template-columns: repeat(5, minmax(120px, 1fr));
-    }
+  .skills-category {
+    flex: 0 1 210px;
+    max-width: 240px;
   }
 
   .skills-category__title {
@@ -184,21 +182,6 @@ const About = () => {
       ],
     },
     {
-      id: 'languages',
-      title: getCopy(t, 'about.skillsLanguages', 'Languages'),
-      items: [
-        'Python',
-        'JavaScript / TypeScript',
-        'PHP',
-        'SQL',
-        'Bash / Shell',
-        'C / C++',
-        'GraphQL',
-        'JSON / YAML',
-        'Dockerfile',
-      ],
-    },
-    {
       id: 'backend',
       title: getCopy(t, 'about.skillsBackend', 'Backend & frontend'),
       items: [
@@ -224,20 +207,6 @@ const About = () => {
         'PCI awareness',
         'Input validation',
         'Secrets management',
-      ],
-    },
-    {
-      id: 'infra',
-      title: getCopy(t, 'about.skillsInfra', 'Infrastructure & hardware'),
-      items: [
-        'AWS / Docker',
-        'Networking',
-        'Arduino programming',
-        'Linux servers',
-        'CI / CD',
-        'CDN / Cloudflare',
-        'Redis',
-        'Monitoring',
       ],
     },
   ];
