@@ -65,8 +65,8 @@ const StyledCredit = styled.div`
 
   .rail {
     display: block;
-    width: 1px;
-    height: 90px;
+    width: 90px;
+    height: 1px;
     flex: 0 0 auto;
     background-color: var(--light-slate);
   }
@@ -80,7 +80,7 @@ const StyledCredit = styled.div`
     }
 
     .rail {
-      height: 64px;
+      width: 36px;
     }
   }
 `;
