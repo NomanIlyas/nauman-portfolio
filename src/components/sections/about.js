@@ -206,7 +206,6 @@ const About = () => {
         'REST APIs',
         'Webhooks',
         'Web development',
-        'HTML / CSS',
       ],
     },
     {
