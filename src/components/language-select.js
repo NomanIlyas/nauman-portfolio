@@ -212,12 +212,7 @@ const Key = styled.button`
     box-shadow: 0 0 0 2px #ccfbf1, 0 0 14px 2px rgba(94, 234, 212, 0.85);
   }
 
-  &:hover {
-    background: ${props => (props.$selected ? 'var(--green)' : 'var(--light-navy)')};
-  }
-
   &:focus-visible {
-    background: ${props => (props.$selected ? 'var(--green)' : 'var(--light-navy)')};
     outline: 2px dashed var(--green);
     outline-offset: 3px;
   }
@@ -228,17 +223,17 @@ const Key = styled.button`
   }
 `;
 
-const HexMark = ({ code, filled }) => (
+const HexMark = ({ code }) => (
   <svg viewBox="0 0 84 96" aria-hidden="true" focusable="false">
     <g transform="translate(-8.000000, -2.000000)">
       <g transform="translate(11.000000, 5.000000)">
         <polygon
-          stroke="currentColor"
+          stroke="var(--green)"
           strokeWidth="5"
           strokeLinecap="round"
           strokeLinejoin="round"
           points="39 0 0 22 0 67 39 90 78 68 78 23"
-          fill={filled ? 'currentColor' : 'var(--navy)'}
+          fill="var(--green)"
         />
       </g>
     </g>
@@ -252,12 +247,10 @@ const HexMark = ({ code, filled }) => (
 
 HexMark.propTypes = {
   code: PropTypes.string,
-  filled: PropTypes.bool,
 };
 
 HexMark.defaultProps = {
   code: '',
-  filled: false,
 };
 
 const Hub = styled.button`
@@ -270,23 +263,9 @@ const Hub = styled.button`
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--green);
+  color: var(--navy);
   cursor: pointer;
   pointer-events: auto;
-
-  .hex-shadow,
-  .hex-face {
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-  }
-
-  .hex-shadow {
-    z-index: -1;
-  }
 
   svg {
     display: block;
@@ -295,7 +274,7 @@ const Hub = styled.button`
   }
 
   text {
-    fill: currentColor;
+    fill: var(--navy);
     font-family: var(--font-mono);
     font-size: 22px;
     font-weight: 700;
@@ -305,21 +284,13 @@ const Hub = styled.button`
   ${props =>
     props.$motion &&
     css`
-      transition: transform 0.25s var(--easing);
-
-      .hex-shadow {
-        transition: transform 0.25s var(--easing);
-      }
+      transition: filter 0.25s var(--easing);
     `};
 
   &:hover,
   &:focus-visible {
     outline: 0;
-    transform: translate(-4px, -4px);
-
-    .hex-shadow {
-      transform: translate(4px, 3px);
-    }
+    filter: drop-shadow(0 0 1px #ccfbf1) drop-shadow(0 0 8px rgba(94, 234, 212, 0.85));
   }
 `;
 
@@ -630,7 +601,7 @@ const LanguageSelect = ({ id }) => {
   const motion = !prefersReducedMotion;
   const topZone = polar(geo.keyRadius, 180);
   const rightZone = polar(geo.keyRadius, 90);
-  const indexSpot = polar(geo.innerArc * 0.64, 135);
+  const indexSpot = polar(geo.innerArc * 0.88, 146);
   const prevSpot = polar(geo.innerArc * 0.73, 167);
   const nextSpot = polar(geo.innerArc * 0.824, 114);
   const center = geo.tickOuter;
@@ -716,7 +687,6 @@ const LanguageSelect = ({ id }) => {
                   $size={geo.keySize}
                   $motion={motion}
                   $glide={gliding}
-                  $selected={code === lang}
                   data-browsed={index === browsedIndex ? 'true' : 'false'}
                   style={{
                     transform: `rotate(${angle}deg) translate(${
@@ -828,12 +798,7 @@ const LanguageSelect = ({ id }) => {
           close(true);
         }}
         onKeyDown={onHubKeyDown}>
-        <span className="hex-shadow">
-          <HexMark filled />
-        </span>
-        <span className="hex-face">
-          <HexMark code={lang.toUpperCase()} />
-        </span>
+        <HexMark code={lang.toUpperCase()} />
       </Hub>
     </DialRoot>,
     document.body,
