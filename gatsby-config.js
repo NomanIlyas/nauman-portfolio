@@ -30,6 +30,8 @@ module.exports = {
         // Head owns tab favicons via /brand/ni-* so Safari cannot keep the old "B" URL
         cache_busting_mode: 'query',
         include_favicon: false,
+        // Do not inject competing apple-touch-icon links from /icons/*
+        legacy: false,
       },
     },
     // Offline worker reloads the dev site while chunks compile ("Preparing requested page").
