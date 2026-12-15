@@ -132,6 +132,13 @@ const Stage = styled.div`
     white-space: nowrap;
   }
 
+  .spin-zone {
+    position: absolute;
+    z-index: 4;
+    pointer-events: auto;
+    background: transparent;
+  }
+
   .nudge {
     position: absolute;
     width: 28px;
@@ -192,18 +199,26 @@ const Key = styled.button`
   ${props =>
     props.$motion &&
     css`
-      transition: transform 280ms var(--easing);
+      transition: transform ${props.$glide ? '520ms' : '280ms'} var(--easing);
     `};
 
   &[data-selected='true'] {
     background: var(--green);
     color: var(--navy);
-    box-shadow: 0 0 0 4px rgba(94, 234, 212, 0.22);
   }
 
-  &:hover,
+  &[data-browsed='true'] {
+    box-shadow: 0 0 0 2px #ccfbf1, 0 0 14px 2px rgba(94, 234, 212, 0.85);
+  }
+
+  &:hover {
+    background: ${props => (props.$selected ? 'var(--green)' : 'var(--light-navy)')};
+  }
+
   &:focus-visible {
     background: ${props => (props.$selected ? 'var(--green)' : 'var(--light-navy)')};
+    outline: 2px dashed var(--green);
+    outline-offset: 3px;
   }
 
   &[data-hidden='true'] {
@@ -249,7 +264,9 @@ const LanguageSelect = ({ id }) => {
   const [open, setOpen] = useState(false);
   const [narrow, setNarrow] = useState(false);
   const [rotation, setRotation] = useState(0);
+  const [browsedIndex, setBrowsedIndex] = useState(0);
   const [dragging, setDragging] = useState(false);
+  const [gliding, setGliding] = useState(false);
   const [mounted, setMounted] = useState(false);
   const rootRef = useRef(null);
   const hubRef = useRef(null);
@@ -258,12 +275,17 @@ const LanguageSelect = ({ id }) => {
   const dragRef = useRef(null);
   const pendingFocus = useRef(false);
   const warmedRef = useRef(false);
+  const rotationRef = useRef(0);
+  const selectedIndexRef = useRef(0);
+  const autoRef = useRef(false);
+  const hoverTimers = useRef({ delay: null, interval: null });
 
   const geo = narrow ? MOBILE : DESKTOP;
   const selectedIndex = Math.max(0, LOCALE_CODES.indexOf(lang));
+  selectedIndexRef.current = selectedIndex;
   const total = LOCALE_CODES.length;
   const width = String(total).length;
-  const indexLabel = `${String(selectedIndex + 1).padStart(width, '0')}/${String(total).padStart(
+  const indexLabel = `${String(browsedIndex + 1).padStart(width, '0')}/${String(total).padStart(
     width,
     '0',
   )}`;
@@ -279,36 +301,84 @@ const LanguageSelect = ({ id }) => {
     ['es', 'en', 'de', 'fr'].forEach(code => prefetchLang(code));
   }, [prefetchLang]);
 
-  const close = useCallback(focusHub => {
-    setOpen(false);
-    setDragging(false);
-    dragRef.current = null;
-    if (focusHub && hubRef.current) {
-      hubRef.current.focus();
+  const stopHoverSpin = useCallback(() => {
+    autoRef.current = false;
+    setGliding(false);
+    if (hoverTimers.current.delay) {
+      clearTimeout(hoverTimers.current.delay);
+      hoverTimers.current.delay = null;
+    }
+    if (hoverTimers.current.interval) {
+      clearInterval(hoverTimers.current.interval);
+      hoverTimers.current.interval = null;
     }
   }, []);
 
+  const close = useCallback(
+    focusHub => {
+      stopHoverSpin();
+      setOpen(false);
+      setDragging(false);
+      dragRef.current = null;
+      if (focusHub && hubRef.current) {
+        hubRef.current.focus();
+      }
+    },
+    [stopHoverSpin],
+  );
+
   const openDial = useCallback(() => {
+    stopHoverSpin();
+    rotationRef.current = 0;
     setRotation(0);
+    setBrowsedIndex(selectedIndexRef.current);
     warmLocales();
     setOpen(true);
-  }, [warmLocales]);
+  }, [stopHoverSpin, warmLocales]);
 
   const choose = useCallback(
     code => {
       if (code) {
         setLang(code);
       }
+      rotationRef.current = 0;
       setRotation(0);
       close(true);
     },
     [close, setLang],
   );
 
-  const step = useCallback(direction => {
-    pendingFocus.current = true;
-    setRotation(current => snap(current) - direction * STEP);
+  const step = useCallback((direction, focus) => {
+    const next = snap(rotationRef.current) - direction * STEP;
+    const browse = focalIndex(next, selectedIndexRef.current);
+    rotationRef.current = next;
+    if (focus) {
+      pendingFocus.current = true;
+    }
+    setRotation(next);
+    setBrowsedIndex(browse);
   }, []);
+
+  const startHoverSpin = useCallback(
+    (event, direction) => {
+      if (prefersReducedMotion || dragging) {
+        return;
+      }
+      if (event.pointerType && event.pointerType !== 'mouse') {
+        return;
+      }
+      stopHoverSpin();
+      hoverTimers.current.delay = setTimeout(() => {
+        autoRef.current = true;
+        setGliding(true);
+        step(direction, false);
+        hoverTimers.current.interval = setInterval(() => {
+          step(direction, false);
+        }, 600);
+      }, 300);
+    },
+    [dragging, prefersReducedMotion, step, stopHoverSpin],
+  );
 
   useOnClickOutside(rootRef, () => {
     if (open) {
@@ -318,7 +388,8 @@ const LanguageSelect = ({ id }) => {
 
   useEffect(() => {
     setMounted(true);
-  }, []);
+    return () => stopHoverSpin();
+  }, [stopHoverSpin]);
 
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) {
@@ -376,6 +447,7 @@ const LanguageSelect = ({ id }) => {
     if (event.target.closest('[data-nudge]')) {
       return;
     }
+    stopHoverSpin();
     const keyNode = event.target.closest('[data-locale]');
     dragRef.current = {
       id: event.pointerId,
@@ -406,7 +478,9 @@ const LanguageSelect = ({ id }) => {
       return;
     }
     drag.moved = true;
-    setRotation(drag.rotation + delta);
+    const next = drag.rotation + delta;
+    rotationRef.current = next;
+    setRotation(next);
   };
 
   const onPointerUp = event => {
@@ -417,7 +491,10 @@ const LanguageSelect = ({ id }) => {
     dragRef.current = null;
     setDragging(false);
     if (drag.moved) {
-      setRotation(current => snap(current));
+      const snapped = snap(rotationRef.current);
+      rotationRef.current = snapped;
+      setRotation(snapped);
+      setBrowsedIndex(focalIndex(snapped, selectedIndexRef.current));
       return;
     }
     if (drag.code) {
@@ -462,7 +539,7 @@ const LanguageSelect = ({ id }) => {
       key === KEY_CODES.ARROW_DOWN_IE11
     ) {
       event.preventDefault();
-      step(1);
+      step(1, true);
     } else if (
       key === KEY_CODES.ARROW_LEFT ||
       key === KEY_CODES.ARROW_LEFT_IE11 ||
@@ -470,7 +547,7 @@ const LanguageSelect = ({ id }) => {
       key === KEY_CODES.ARROW_UP_IE11
     ) {
       event.preventDefault();
-      step(-1);
+      step(-1, true);
     }
   };
 
@@ -483,7 +560,7 @@ const LanguageSelect = ({ id }) => {
       key === KEY_CODES.ARROW_DOWN_IE11
     ) {
       event.preventDefault();
-      step(1);
+      step(1, true);
       return;
     }
     if (
@@ -493,7 +570,7 @@ const LanguageSelect = ({ id }) => {
       key === KEY_CODES.ARROW_UP_IE11
     ) {
       event.preventDefault();
-      step(-1);
+      step(-1, true);
       return;
     }
     if (key === KEY_CODES.ENTER || key === KEY_CODES.SPACE || key === KEY_CODES.SPACE_IE11) {
@@ -508,6 +585,8 @@ const LanguageSelect = ({ id }) => {
   }
 
   const motion = !prefersReducedMotion && !dragging;
+  const topZone = polar(geo.keyRadius, 180);
+  const rightZone = polar(geo.keyRadius, 90);
   const indexSpot = polar(geo.innerArc * 0.78, 140);
   const prevSpot = polar(geo.innerArc * 0.84, 164);
   const nextSpot = polar(Math.min(geo.keyRadius - geo.keySize / 2 - 24, geo.innerArc + 8), 126);
@@ -591,11 +670,23 @@ const LanguageSelect = ({ id }) => {
                   tabIndex={open && inView && !hidden ? 0 : -1}
                   $size={geo.keySize}
                   $motion={motion}
+                  $glide={gliding}
                   $selected={code === lang}
+                  data-browsed={index === browsedIndex ? 'true' : 'false'}
                   style={{
                     transform: `rotate(${angle}deg) translate(${
                       geo.keyRadius
                     }px) rotate(${-angle}deg)`,
+                  }}
+                  onPointerEnter={event => {
+                    if (event.pointerType !== 'mouse' || autoRef.current) {
+                      return;
+                    }
+                    setBrowsedIndex(index);
+                  }}
+                  onFocus={() => {
+                    stopHoverSpin();
+                    setBrowsedIndex(index);
                   }}
                   onKeyDown={onKeyKeyDown}>
                   {code}
@@ -610,7 +701,7 @@ const LanguageSelect = ({ id }) => {
             data-nudge="prev"
             style={{ top: prevSpot.top, right: prevSpot.right }}
             aria-label={getCopy(t, 'languagePrevious', 'Previous languages')}
-            onClick={() => step(-1)}>
+            onClick={() => step(-1, true)}>
             <Chevron direction="prev" />
           </button>
           <button
@@ -619,9 +710,35 @@ const LanguageSelect = ({ id }) => {
             data-nudge="next"
             style={{ top: nextSpot.top, right: nextSpot.right }}
             aria-label={getCopy(t, 'languageNext', 'Next languages')}
-            onClick={() => step(1)}>
+            onClick={() => step(1, true)}>
             <Chevron direction="next" />
           </button>
+          <div
+            className="spin-zone"
+            data-spin="top"
+            aria-hidden="true"
+            style={{
+              top: 0,
+              right: topZone.right - 40,
+              width: 80,
+              height: 22,
+            }}
+            onPointerEnter={event => startHoverSpin(event, 1)}
+            onPointerLeave={stopHoverSpin}
+          />
+          <div
+            className="spin-zone"
+            data-spin="right"
+            aria-hidden="true"
+            style={{
+              right: 0,
+              top: rightZone.top - 40,
+              width: 22,
+              height: 80,
+            }}
+            onPointerEnter={event => startHoverSpin(event, -1)}
+            onPointerLeave={stopHoverSpin}
+          />
         </Stage>
       ) : null}
 
