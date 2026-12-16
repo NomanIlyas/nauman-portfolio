@@ -8,7 +8,6 @@ import React, {
   useState,
 } from 'react';
 import PropTypes from 'prop-types';
-import { detectVisitorLanguage } from '../i18n/detectCountry';
 import { en, isLocale, loadLocale, prefetchLocale } from '../i18n/loadLocale';
 
 const STORAGE_KEY = 'portfolio-lang';
@@ -81,17 +80,10 @@ export const LanguageProvider = ({ children }) => {
     let cancelled = false;
 
     const boot = async () => {
-      const stored = readStoredLanguage();
-      let next = stored;
-      if (!next) {
-        try {
-          next = detectVisitorLanguage() || 'en';
-        } catch (e) {
-          next = 'en';
-        }
-      }
-
-      if (cancelled || next === 'en') {
+      // Default is English for everyone. Only restore a locale the visitor
+      // already chose — never auto-detect from browser/timezone/IP.
+      const next = readStoredLanguage();
+      if (cancelled || !next || next === 'en') {
         return;
       }
 
