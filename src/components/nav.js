@@ -81,7 +81,7 @@ const StyledHeader = styled.header`
   position: fixed;
   top: 0;
   z-index: 11;
-  padding: 0px 86px 0 40px;
+  padding: 0px 50px 0 40px;
   width: 100%;
   height: var(--nav-height);
   /* Home: same colour as the page so the cursor glow reads as one surface */
@@ -94,7 +94,7 @@ const StyledHeader = styled.header`
   transition: var(--transition);
 
   @media (max-width: 1080px) {
-    padding: 0 80px 0 30px;
+    padding: 0 40px 0 30px;
   }
   @media (max-width: 768px) {
     padding: 0 25px;
@@ -306,7 +306,7 @@ const StyledLinks = styled.div`
 
   .resume-button {
     ${({ theme }) => theme.mixins.smallButton};
-    margin-left: 15px;
+    margin-left: 0;
     font-size: var(--fz-xs);
     font-weight: 400;
   }
@@ -314,6 +314,8 @@ const StyledLinks = styled.div`
   .header-actions {
     display: flex;
     align-items: center;
+    gap: 12px;
+    margin-left: 15px;
   }
 
   ${props =>
@@ -370,6 +372,7 @@ const StyledLinks = styled.div`
         gap: 12px;
         width: 100%;
         margin-top: 16px;
+        margin-left: 0;
         animation: ${linkTurn} 0.55s var(--easing) 0.42s both;
       }
 
@@ -467,9 +470,12 @@ const Nav = ({ isHome }) => {
     );
   };
 
+  const LanguageControl = (
+    <LanguageSelect id="nav-language" size="small" placement="down" align="right" />
+  );
+
   return (
     <StyledHeader scrolledToTop={scrolledToTop} $rail={!isHome}>
-      <LanguageSelect id="nav-language" />
       <StyledNav $rail={!isHome}>
         {prefersReducedMotion ? (
           <>
@@ -477,7 +483,10 @@ const Nav = ({ isHome }) => {
 
             <StyledLinks $rail={!isHome}>
               <ol>{navLinks && navLinks.map(renderNavLink)}</ol>
-              <div className="header-actions">{ResumeLink}</div>
+              <div className="header-actions">
+                {LanguageControl}
+                {ResumeLink}
+              </div>
             </StyledLinks>
 
             <Menu activeId={activeId} onNavClick={setActiveFromHref} />
@@ -537,6 +546,7 @@ const Nav = ({ isHome }) => {
                       style={{
                         transitionDelay: `${isHome && playIntro ? navLinks.length * 100 : 0}ms`,
                       }}>
+                      {LanguageControl}
                       {ResumeLink}
                     </div>
                   </CSSTransition>

@@ -396,7 +396,8 @@ const StyledProject = styled.li.attrs({ className: 'focus-item' })`
     @media (max-width: 768px) {
       grid-column: 1 / -1;
       height: 100%;
-      opacity: 0.25;
+      /* Brighter than the old 0.25 so cover photos read clearly under the copy */
+      opacity: 0.55;
     }
 
     a {
