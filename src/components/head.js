@@ -9,7 +9,7 @@ import { getCopy } from '../i18n/getCopy';
 
 // https://www.gatsbyjs.com/docs/add-seo-component/
 
-const ICON_V = 'ni-text-20261217';
+const ICON_V = 'ni-dark-20261217';
 
 const Head = ({ title, description, image }) => {
   const { pathname } = useLocation();
